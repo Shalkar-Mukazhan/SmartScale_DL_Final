@@ -24,7 +24,7 @@ MANUAL REVIEW) reduce potential losses?
 | `data/private/` | original iPhone photos with EXIF/GPS | **no** |
 | `results/` | tables, figures, run logs, saved predictions, frozen evaluation settings | yes |
 | `results/figures/{contact_sheets,final_review,label_noise_examples,dataset_samples}/` | review galleries with third-party photos | **no** (local only) |
-| `weights/` | model weights (external links only) | **no** |
+| `weights/` | model weights ([GitHub release v1.0-weights](https://github.com/Shalkar-Mukazhan/SmartScale_DL_Final/releases/tag/v1.0-weights)) | **no** |
 
 ## Environment
 
@@ -42,10 +42,10 @@ Tkinter, the camera, the trackpad or any macOS-specific API, and it never downlo
 inference time. All paths are relative to the project root. The `.venv` folder is not published:
 create your own.
 
-**Inference on a new photo** (weights from the link in `weights/README.md`, put into `weights/`):
+**Inference on a new photo** (download [SmartScale_weights.zip](https://github.com/Shalkar-Mukazhan/SmartScale_DL_Final/releases/download/v1.0-weights/SmartScale_weights.zip) and unzip it in the project root; details in `weights/README.md`):
 
 ```bash
-python -m src.inference --checkpoint weights/E2_resnet18_seed42.pt --image my_photo.jpg --device cpu
+python -m src.inference --checkpoint weights/E2_resnet18_seed123.pt --image my_photo.jpg --device cpu
 ```
 
 The frozen temperature and threshold are used when `results/frozen/evaluation_freeze.json` lists
@@ -161,9 +161,13 @@ Documentation: `docs/model_architecture.md`, `docs/training_protocol.md`, `docs/
 `docs/capture_protocol.md`, `docs/phone_photo_review.md`, `docs/analysis_plan.md`,
 `docs/code_walkthrough.md`, `docs/github_publication_checklist.md`.
 
-**Weights.** The checkpoints (`weights/*.pt`, 1.6 MB for E1, 45 MB for E2/E3) are not stored in Git
-and are **not published yet**; see `weights/README.md`. Inference with a local checkpoint:
+**Weights.** The nine checkpoints (`weights/*.pt`, 1.6 MB for E1, 45 MB for E2/E3) are not stored in
+Git; they are published in the release [v1.0-weights](https://github.com/Shalkar-Mukazhan/SmartScale_DL_Final/releases/tag/v1.0-weights):
+[SmartScale_weights.zip](https://github.com/Shalkar-Mukazhan/SmartScale_DL_Final/releases/download/v1.0-weights/SmartScale_weights.zip) (SHA-256 `5cdd195d5507b233fb370f58e0ba8463b0f39339835a555621602dfc8c4dd030`).
+Unzip it in the project root, check the hashes with `shasum -a 256 -c weights/SHA256SUMS.txt`
+(they equal `checkpoint_sha256` in `results/frozen/evaluation_freeze.json`), then run on a new photo:
 `python -m src.inference --checkpoint weights/E2_resnet18_seed123.pt --image photo.jpg --device cpu`.
+Details: `weights/README.md`.
 
 ## Use of AI tools
 
