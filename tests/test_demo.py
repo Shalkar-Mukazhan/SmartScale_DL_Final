@@ -11,7 +11,7 @@ from PIL import Image
 
 from demo.camera import PERMISSION_HINT, bgr_to_rgb, load_image_file
 from demo.checkout import (MIXED, NO_PRODUCT, History, PredictionStore, PriceBook, RegionResult, decide,
-                           grams_to_kg, money, parse_weight_g, price_summary, round_money)
+                           grams_to_kg, money, money_difference, parse_weight_g, price_summary, round_money)
 from demo.engine import ModelRegistry
 from demo.multi_product import (DetectionParams, ViewGeometry, canvas_box_to_image_box, classify_regions,
                                 detect_regions, Region)
@@ -31,7 +31,8 @@ class TestWeightAndPrice(unittest.TestCase):
     def test_parse(self):
         self.assertEqual(parse_weight_g("250"), 250.0)
         self.assertEqual(parse_weight_g("12,5"), 12.5)
-        for bad in ["", "abc", "-1", "nan", "inf", "-inf", None]:
+        self.assertEqual(parse_weight_g(" 0,75 "), 0.75)
+        for bad in ["", "   ", "abc", "-1", "0", "0,0", "nan", "inf", "-inf", None, "25%", "12 g", "1,2,3", True]:
             with self.assertRaises(ValueError, msg=str(bad)):
                 parse_weight_g(bad)
 
@@ -42,6 +43,14 @@ class TestWeightAndPrice(unittest.TestCase):
         self.assertEqual(money(374.5, "KZT"), "375 KZT")                       # tenge: whole units
         self.assertEqual(money(1.005, "USD"), "1.01 USD")
         self.assertEqual(money(None, "KZT"), "—")
+
+    def test_tiny_difference_never_shown_as_zero(self):
+        self.assertEqual(money_difference(0.004, "EXAMPLE", "DEMO"), "< 0.01 DEMO")
+        self.assertEqual(money_difference(-0.004, "EXAMPLE", "DEMO"), "< 0.01 DEMO")
+        self.assertEqual(money_difference(0.3, "KZT"), "< 1 KZT")
+        self.assertEqual(money_difference(0.0, "EXAMPLE", "DEMO"), "0.00 DEMO")
+        self.assertEqual(money_difference(-0.35, "EXAMPLE", "DEMO"), "0.35 DEMO")
+        self.assertEqual(money_difference(None, "EXAMPLE"), "—")
 
     def test_price_summary(self):
         s = price_summary("banana", "tomato", 500, PRICES)
@@ -58,6 +67,14 @@ class TestDecisions(unittest.TestCase):
         self.assertIsNone(decide(None, [R("apple", 0.9)], 100).status)
         for w in [None, 0, -5, float("nan"), float("inf")]:
             self.assertIsNone(decide("apple", [R("apple", 0.9)], w).status, w)
+
+    def test_messages_are_neutral(self):
+        ok = decide("apple", [R("apple", 0.95)], 100).message
+        self.assertIn("not a guarantee", ok)
+        bad = decide("banana", [R("apple", 0.95)], 100).message.lower()
+        self.assertIn("please check", bad)
+        for word in ("fraud", "theft", "steal", "cheat"):
+            self.assertNotIn(word, bad)
 
     def test_single_product(self):
         self.assertEqual(decide("apple", [R("apple", 0.95)], 100).status, APPROVED)
@@ -115,9 +132,14 @@ class TestScale(unittest.TestCase):
         for _ in range(n):
             s.feed({"connected": True, "touches": touches, "raw_pressure": raw})
 
-    def test_uncalibrated_never_shows_grams(self):
-        s = ScaleModel()
+    def trackpad(self, cal=None):
+        s = ScaleModel(cal)
+        s.set_mode("trackpad")
         s.set_sensor_enabled(True)
+        return s
+
+    def test_uncalibrated_never_shows_grams(self):
+        s = self.trackpad()
         self.frames(s, 50.0)
         self.assertIsNone(s.live_grams())
         self.assertEqual(s.tare(), "Zero set.")
@@ -125,8 +147,7 @@ class TestScale(unittest.TestCase):
         self.assertIsNone(s.weight_g)
 
     def test_tare_calibrate_lock(self):
-        s = ScaleModel()
-        s.set_sensor_enabled(True)
+        s = self.trackpad()
         self.frames(s, 50.0)
         s.tare()
         self.frames(s, 90.0)                                   # reference object adds 40 raw units
@@ -142,8 +163,7 @@ class TestScale(unittest.TestCase):
         self.assertIsNone(s.weight_g)
 
     def test_unstable_blocks_lock_and_tare(self):
-        s = ScaleModel(Calibration(0.0, 1.0))
-        s.set_sensor_enabled(True)
+        s = self.trackpad(Calibration(0.0, 1.0))
         for v in [10, 80, 15, 90, 20, 70, 11, 85, 14, 60, 30, 75]:
             s.feed({"connected": True, "touches": 1, "raw_pressure": float(v)})
         self.assertIn("not stable", s.tare())
@@ -152,6 +172,7 @@ class TestScale(unittest.TestCase):
     def test_no_contact_and_unavailable(self):
         s = ScaleModel()
         self.assertEqual(s.source, "UNAVAILABLE")
+        s.set_mode("trackpad")
         s.set_sensor_enabled(True)
         s.feed({"connected": False})
         self.assertEqual(s.status(), "Disconnected")
@@ -165,6 +186,41 @@ class TestScale(unittest.TestCase):
         s = ScaleModel()
         s.set_manual(123.0)
         self.assertEqual((s.source, s.weight_g, s.status()), ("MANUAL", 123.0, "Manual input"))
+
+    def test_source_switch_drops_old_weight_keeps_calibration(self):
+        """Regression: Manual 25 g -> Trackpad used to keep showing MANUAL and 25 g."""
+        cal = Calibration(0.0, 2.0)
+        s = ScaleModel(cal)
+        s.set_manual(25.0)
+        self.assertEqual((s.source, s.weight_g), ("MANUAL", 25.0))
+        self.assertTrue(s.set_mode("trackpad"))
+        self.assertIsNone(s.weight_g)
+        self.assertNotEqual(s.source, "MANUAL")
+        self.assertEqual(s.display_state(), "NO SENSOR")
+        self.assertIs(s.calibration, cal)                      # device calibration kept
+        self.assertFalse(s.set_mode("trackpad"))               # not a real change: nothing reset
+        s.set_sensor_enabled(True)
+        self.frames(s, 10.0, touches=0)
+        self.assertEqual(s.display_state(), "NO CONTACT")
+        s.zeroed = True
+        self.frames(s, 10.0)
+        self.assertEqual(s.display_state(), "LIVE")
+        s.lock()
+        self.assertEqual(s.display_state(), "LOCKED")
+        self.assertTrue(s.set_mode("manual"))                  # the locked value is dropped too
+        self.assertIsNone(s.weight_g)
+        u = ScaleModel()
+        u.set_mode("trackpad")
+        u.set_sensor_enabled(True)
+        self.frames(u, 40.0)
+        self.assertEqual(u.display_state(), "RAW")              # uncalibrated: raw, never grams
+        self.assertIsNone(u.live_grams())
+
+    def test_manual_edit_withdraws_applied_weight(self):
+        s = ScaleModel()
+        s.set_manual(300.0)
+        s.clear_manual()
+        self.assertIsNone(s.weight_g)
 
     def test_calibration_validation_and_file(self):
         with self.assertRaises(ValueError):
@@ -182,8 +238,7 @@ class TestScale(unittest.TestCase):
             self.assertFalse(Calibration.load(Path(d) / "missing.json").calibrated)
 
     def test_container_tare(self):
-        s = ScaleModel(Calibration(0.0, 2.0))
-        s.set_sensor_enabled(True)
+        s = self.trackpad(Calibration(0.0, 2.0))
         s.zeroed = True
         self.frames(s, 10.0)                                   # container 20 g
         s.set_container_tare()
@@ -348,9 +403,9 @@ class TestAppFlows(unittest.TestCase):
         a.apply_manual_weight()
         a.set_image(self.img)
         a.verify()
-        self.assertIn("not trained", a.metric_vars["Predicted product"].get())
+        self.assertIn("unavailable", a.metric_vars["Predicted product"].get())
         self.assertEqual(a.metric_vars["Calibrated confidence"].get(), "unavailable")
-        self.assertIn("verification disabled", a.banner.cget("text").lower())
+        self.assertIn("verification disabled", a.banner.text().lower())
         self.assertEqual(a.price_vars["Selected total"].get(), "0.40 DEMO")
         self.assertEqual(a.scale.source, "MANUAL")
         self.assertEqual(a.source_label.cget("text"), "MANUAL")
@@ -448,16 +503,19 @@ class TestLayoutGeometry(unittest.TestCase):
         from demo.app import SmartScaleApp
         _TK_ROOT = _TK_ROOT or tk.Tk()
         a = SmartScaleApp(_TK_ROOT, preview=True)
+        a.reader.start = lambda: False                      # never launch the real trackpad helper in tests
         try:
             for source in ("Manual", "Trackpad"):
                 a.source_var.set(source)
                 a.on_source()
-                for size in ("1100x700", "1200x760", "1350x820"):
+                sw, sh = _TK_ROOT.winfo_screenwidth(), _TK_ROOT.winfo_screenheight()
+                for size in ("1000x640", "1100x700", "1200x760", f"{sw}x{sh - 60}"):
                     _TK_ROOT.geometry(size)
                     _TK_ROOT.update_idletasks()
                     _TK_ROOT.update()
                     ess = {"start": a.camera_btn, "capture": a.capture_btn, "upload": a.upload_btn, "reset": a.reset_btn,
-                           "verify": a.verify_btn, "banner": a.banner, "detect": a.detect_label}
+                           "verify": a.verify_btn, "banner": a.banner, "detect": a.detect_label,
+                           "total": a.total_label, "difference": a.diff_label, "confirm": a.confirm_btn}
                     ess.update({f"product_{k}": v for k, v in a.product_buttons.items()})
                     for name, w in ess.items():
                         msg = f"{name} @ {size} ({source})"
@@ -469,6 +527,35 @@ class TestLayoutGeometry(unittest.TestCase):
         finally:
             a.shutdown()
 
+    def test_no_widget_clipped_on_any_tab(self):
+        global _TK_ROOT
+        from demo.app import SmartScaleApp
+        _TK_ROOT = _TK_ROOT or tk.Tk()
+        a = SmartScaleApp(_TK_ROOT, preview=True)
+        a.reader.start = lambda: False
+
+        def walk(w):
+            yield w
+            for c in w.winfo_children():
+                yield from walk(c)
+        try:
+            for tab in ("Checkout", "Research", "History", "Settings"):
+                a.show_tab(tab)
+                for size in ("1000x640", "1200x760"):
+                    _TK_ROOT.geometry(size)
+                    _TK_ROOT.update_idletasks()
+                    _TK_ROOT.update()
+                    for w in walk(a.tab_frames[tab]):
+                        if not w.winfo_ismapped() or isinstance(w, tk.Canvas):
+                            continue
+                        if isinstance(w, tk.Label) and int(str(w.cget("wraplength")) or 0) > 0:
+                            continue                              # wrapping labels adapt their height
+                        msg = f"{tab} {size} {w.winfo_class()} {w}"
+                        self.assertGreaterEqual(w.winfo_width() + 1, w.winfo_reqwidth(), msg)
+                        self.assertGreaterEqual(w.winfo_height() + 1, w.winfo_reqheight(), msg)
+        finally:
+            a.shutdown()
+
     def test_selected_product_is_high_contrast_and_camera_controls_enabled(self):
         global _TK_ROOT
         from demo.app import SmartScaleApp
@@ -477,12 +564,220 @@ class TestLayoutGeometry(unittest.TestCase):
         try:
             a.select_product("tomato")
             b = a.product_buttons["tomato"]
-            self.assertEqual((b.cget("bg"), b.cget("fg")), ("#2563eb", "white"))
-            self.assertEqual(a.product_buttons["apple"].cget("fg"), "#14213d")
+            from demo import ui_components as ui
+            self.assertEqual((b.cget("bg"), b.cget("fg")), (ui.ACCENT, "white"))
+            self.assertEqual(a.product_buttons["apple"].cget("fg"), ui.TEXT)
+            self.assertFalse(a.camera.running)                     # the camera never starts by itself
             for w in (a.camera_btn, a.capture_btn, a.upload_btn, a.reset_btn):
                 self.assertTrue(w.enabled)
         finally:
             a.shutdown()
+
+
+def _contrast(c1: str, c2: str) -> float:
+    def lum(c):
+        rgb = [int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        rgb = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in rgb]
+        return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]
+    a, b = sorted((lum(c1), lum(c2)), reverse=True)
+    return (a + 0.05) / (b + 0.05)
+
+
+class TestTheme(unittest.TestCase):
+    def test_text_contrast_at_least_aa(self):
+        from demo import ui_components as ui
+        pairs = [(ui.TEXT, ui.PANEL), (ui.MUTED, ui.PANEL), (ui.TEXT, ui.BG), (ui.MUTED, ui.BG), (ui.AI, ui.PANEL),
+                 ("#ffffff", ui.ACCENT), ("#ffffff", ui.HEADER), (ui.HEADER_SUB, ui.HEADER), (ui.TEXT, ui.SECONDARY),
+                 (ui.AMBER, ui.PANEL), (ui.RED, ui.PANEL)]
+        pairs += [("#ffffff", c) for c, _ in ui.STATUS_STYLE.values()]
+        for fg, bg in pairs:
+            self.assertGreaterEqual(_contrast(fg, bg), 4.5, (fg, bg))
+
+
+@unittest.skipUnless(HAVE_TK, "Tkinter not available")
+class TestDefenseFixes(unittest.TestCase):
+    """Regressions for the defence version (real Tk window, no camera, no trackpad, test doubles)."""
+
+    def setUp(self):
+        global _TK_ROOT
+        from demo.app import SmartScaleApp
+        _TK_ROOT = _TK_ROOT or tk.Tk()
+        self.root = _TK_ROOT
+        self.app = SmartScaleApp(self.root, preview=True)
+        self.app.reader.start = lambda: False            # never launch the real trackpad helper in tests
+        self.root.update()
+        self.img = Image.fromarray(scene([(60, 80, 220, 260, (200, 30, 30)), (380, 150, 560, 330, (40, 150, 60))]))
+
+    def tearDown(self):
+        self.app.shutdown()
+
+    def trained(self, predictor, threshold=0.8):
+        a = self.app
+        a.preview = False
+        a.registry.entries = {"E2": {"run_id": "E2_x", "seed": 123, "model": "resnet18", "val_macro_f1": 0.99}}
+        a.registry._loaded = {"E2": predictor}
+        a.registry.info = lambda exp: {"label": "E2 — ResNet-18", "seed": 123, "device": "cpu", "architecture": "resnet18",
+                                       "run_id": "E2_x", "parameters": 1, "input_size": 224, "temperature": 0.44,
+                                       "threshold": threshold, "val_macro_f1": 0.99}
+        a.model_var.set("E2 — ResNet-18")
+        a.set_image(self.img)
+
+    def test_switch_manual_to_trackpad_resets_weight(self):
+        a = self.app
+        a.select_product("apple")
+        a.weight_entry.insert(0, "25")
+        a.apply_manual_weight()
+        self.assertEqual(a.source_label.cget("text"), "MANUAL")
+        a.source_var.set("Trackpad")
+        a.on_source()
+        self.assertIsNone(a.scale.weight_g)
+        self.assertNotEqual(a.source_label.cget("text"), "MANUAL")
+        self.assertNotIn("25", a.weight_label.cget("text"))
+        self.assertEqual(a.price_vars["Selected total"].get(), "—")
+        self.assertFalse(a.confirm_btn.enabled)
+        a.source_var.set("Manual")
+        a.on_source()
+        self.assertEqual(a.weight_entry.get(), "")
+        self.assertEqual(a.price_vars["Selected total"].get(), "—")
+
+    def test_editing_applied_weight_withdraws_total(self):
+        a = self.app
+        a.select_product("banana")
+        a.weight_entry.insert(0, "500")
+        a.apply_manual_weight()
+        self.assertEqual(a.price_vars["Selected total"].get(), "0.40 DEMO")
+        a.weight_entry.insert("end", "0")                       # now "5000", not applied yet
+        a.on_weight_typing()
+        self.assertIsNone(a.scale.weight_g)
+        self.assertEqual(a.price_vars["Selected total"].get(), "—")
+        a.weight_entry.delete(0, "end")
+        a.weight_entry.insert(0, "12,5")                       # decimal comma
+        a.apply_manual_weight()
+        self.assertEqual(a.scale.weight_g, 12.5)
+        a.weight_entry.delete(0, "end")
+        a.weight_entry.insert(0, "25%")
+        a.apply_manual_weight()
+        self.assertIsNone(a.scale.weight_g)                     # an invalid value never keeps the old total
+
+    def test_confirm_once_despite_double_click_and_redraw(self):
+        a, p = self.app, FakePredictor("apple", 0.95)
+        self.trained(p)
+        a.select_product("apple")
+        a.scale.set_manual(300)
+        self.assertTrue(a.history_empty.winfo_ismapped() or not a.history.rows)
+        a.verify()
+        self.assertTrue(a.confirm_btn.enabled)
+        a.confirm()
+        a.refresh_all()                                         # redraw must not allow a 2nd row
+        a.confirm()
+        a.select_product("banana")
+        a.confirm()
+        self.assertEqual(len(a.history.rows), 1)
+        self.assertFalse(a.confirm_btn.enabled)
+        a.new_transaction()
+        self.assertEqual(len(a.history.rows), 1)                # history kept
+        self.assertIsNone(a.image)
+        self.assertIsNone(a.selected)
+        self.assertIsNone(a.scale.weight_g)
+        with tempfile.TemporaryDirectory() as d:
+            from unittest import mock
+            import demo.app as app_module
+            with mock.patch.object(app_module, "HISTORY_DIR", Path(d)):
+                path = a.export_history()
+            header = path.read_text().splitlines()[0]
+            self.assertNotIn("image", header.lower())
+            self.assertEqual(len(path.read_text().splitlines()), 2)
+
+    def test_selection_change_reuses_prediction_and_compare_goes_stale(self):
+        a, p = self.app, FakePredictor("banana", 0.998)
+        self.trained(p)
+        a.scale.set_manual(200)
+        a.compare_models()
+        self.assertEqual(len(a.compare_tree.get_children()), 3)
+        calls = p.calls
+        a.select_product("orange")                              # decision only
+        self.assertEqual(p.calls, calls)
+        self.assertEqual(len(a.compare_tree.get_children()), 3)
+        a.mode_var.set("Manual Regions")
+        a.on_mode()                                             # input changed: comparison removed
+        self.assertEqual(len(a.compare_tree.get_children()), 0)
+
+    def test_frame_vs_crop_requires_one_box_and_changes_nothing(self):
+        a, p = self.app, FakePredictor("orange", 0.995)
+        self.trained(p)
+        a.mode_var.set("Manual Regions")
+        a.on_mode()
+        self.assertIsNone(a.open_frame_vs_crop())               # no rectangle yet
+        a.manual_regions[:] = [(60, 80, 220, 260), (380, 150, 560, 330)]
+        self.assertIsNone(a.open_frame_vs_crop())               # two rectangles: refused
+        a.manual_regions[:] = [(60, 80, 220, 260)]
+        a.select_product("orange")
+        a.scale.set_manual(150)
+        a.verify()
+        before = (a.store._key, a.store._value, a.current_decision.status, len(a.history.rows))
+        res = a.open_frame_vs_crop()
+        self.assertEqual(res["crop"]["size"], (160, 180))
+        self.assertEqual(res["frame"]["size"], self.img.size)
+        self.assertEqual(len(res["crop"]["top3"]), 3)
+        self.assertEqual((a.store._key, a.store._value, a.current_decision.status, len(a.history.rows)), before)
+        a._close_diag()
+
+    def test_threshold_zero_is_explained(self):
+        a = self.app
+        self.trained(FakePredictor("apple", 0.6), threshold=0.0)
+        a.refresh_research()
+        self.assertIn("rejection is disabled", a.threshold_note.cget("text"))
+
+    def test_shutdown_releases_timers(self):
+        a = self.app
+        a.shutdown()
+        self.assertEqual(a._after, {})
+        self.assertFalse(a.camera.running)
+
+    def test_page_scrolls_below_minimum_size(self):
+        a = self.app
+        self.root.geometry("900x560")
+        self.root.update_idletasks()
+        self.root.update()
+        if a.viewport.winfo_width() < 1000:                    # the window manager may refuse < minsize
+            self.assertTrue(a.viewport.hbar.winfo_ismapped())
+            self.assertGreaterEqual(a.verify_btn.winfo_width(), a.verify_btn.winfo_reqwidth())
+        self.root.geometry("1200x760")
+        self.root.update()
+
+
+class TestRegistryMissingWeights(unittest.TestCase):
+    def test_missing_checkpoint_reported_not_guessed(self):
+        with tempfile.TemporaryDirectory() as d:
+            freeze = Path(d) / "f.json"
+            freeze.write_text(json.dumps({"runs": {"E2_resnet18_seed1": {
+                "experiment_id": "E2", "model": "resnet18", "seed": 1, "checkpoint": "weights/does_not_exist.pt"}}}))
+            reg = ModelRegistry(freeze, Path(d) / "log.csv")
+            self.assertFalse(reg.available)
+            self.assertIn("E2", reg.missing)
+            self.assertIn("missing", reg.problem)
+
+
+class TestPercentages(unittest.TestCase):
+    @unittest.skipUnless(HAVE_TK, "Tkinter not available")
+    def test_never_rounds_to_certainty(self):
+        from demo.app import pct
+        self.assertEqual(pct(0.99996), "> 99.9%")
+        self.assertEqual(pct(1.0), "100.0%")
+        self.assertEqual(pct(0.00001), "< 0.1%")
+        self.assertEqual(pct(0.998), "99.8%")
+
+
+class TestFrameVsCrop(unittest.TestCase):
+    def test_coordinates_and_top3(self):
+        from demo.multi_product import frame_vs_crop, top_k
+        img = Image.new("RGB", (400, 300))
+        res = frame_vs_crop(FakePredictor("orange", 0.9), img, (10, 20, 110, 220))
+        self.assertEqual(res["crop"]["size"], (100, 200))
+        self.assertEqual(res["crop"]["top3"][0][0], "orange")
+        self.assertEqual([n for n, _ in top_k({"a": 0.1, "b": 0.7, "c": 0.2, "d": 0.0})], ["b", "c", "a"])
+        with self.assertRaises(ValueError):
+            frame_vs_crop(FakePredictor(), img, (300, 0, 500, 100))
 
 
 if __name__ == "__main__":

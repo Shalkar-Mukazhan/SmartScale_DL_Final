@@ -1,10 +1,13 @@
-"""SmartScale AI - Intelligent Self-Checkout System (local desktop demo).
+"""SmartScale AI - Intelligent Self-Checkout System (local desktop demo, DSSC5113).
 
-    python -m demo.app --preview     # works now: camera, weight, regions, no AI predictions
-    python -m demo.app               # after training: real frozen models E1/E2/E3
+    .venv/bin/python -m demo.app               # real frozen models E1/E2/E3 (weights/ + results/frozen/)
+    .venv/bin/python -m demo.app --preview     # no AI predictions (camera, weight, price, regions work)
+    .venv/bin/python -m demo.app --selftest    # open the window, process events for 1 s, close
 
 The customer's selected product never enters the neural network; it is compared with the
-independent prediction afterwards (src/business.verify). Nothing is saved or uploaded.
+independent prediction afterwards (demo.checkout.decide -> src.business.verify).
+Camera frames stay in memory: nothing is saved or uploaded. The camera starts only when the
+user presses Start Camera.
 """
 from __future__ import annotations
 
@@ -16,22 +19,35 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageTk
 
 from demo import ui_components as ui
 from demo.camera import Camera, frame_to_pil, load_image_file
-from demo.checkout import (History, PredictionStore, PriceBook, RegionResult, decide, money, parse_weight_g,
-                           price_summary)
+from demo.checkout import (History, PredictionStore, PriceBook, RegionResult, decide, money, money_difference,
+                           parse_weight_g, price_summary)
 from demo.engine import LABELS, ModelRegistry
 from demo.multi_product import (DetectionParams, Region, canvas_box_to_image_box, classify_regions,
-                                detect_regions)
-from demo.scale import Calibration, ScaleModel, TrackpadReader, MANUAL, UNAVAILABLE
-from src.utils import CLASS_NAMES, ROOT
+                                detect_regions, frame_vs_crop, pad_box)
+from demo.scale import (LIVE, LOCKED, NO_CONTACT, NO_SENSOR, RAW, Calibration, ScaleModel, TrackpadReader)
+from src.utils import CLASS_NAMES
 
+AUTHOR = "Shalkar Mukazhan"
 HISTORY_DIR = Path(__file__).resolve().parent / "local"          # git-ignored
 MODES = {"Single Product": "single", "Automatic Multi-Product": "auto", "Manual Regions": "manual"}
 EXPERIMENTS = ["E1", "E2", "E3"]
-SCALE_WARNING = "EXPERIMENTAL SCALE — NOT FOR COMMERCIAL MEASUREMENTS"
+TABS = ["Checkout", "Research", "History", "Settings"]
+MIN_W, MIN_H = 1000, 640
+SCALE_WARNING = "Experimental scale — not for commercial measurements."
+INPUT_NOTE = "letterboxed to 224×224, ImageNet normalisation (same preprocessing as the research)"
+
+
+def pct(p: float) -> str:
+    """Probability as a percentage; never shows 100.0 % for a value below 1 (or 0.0 % above 0)."""
+    if 0.999 <= p < 1.0:
+        return "> 99.9%"
+    if 0.0 < p < 0.0005:
+        return "< 0.1%"
+    return f"{100 * p:.1f}%"
 
 
 class SmartScaleApp:
@@ -39,6 +55,7 @@ class SmartScaleApp:
         self.root = root
         self.registry = ModelRegistry()
         self.preview = preview or not self.registry.available
+        self.forced_preview = preview
         self.prices = PriceBook()
         self.history = History()
         self.store = PredictionStore()
@@ -47,325 +64,406 @@ class SmartScaleApp:
         self.reader = TrackpadReader(self.frames.put)
         self.camera = Camera()
         self.params = DetectionParams()
-        self.image: Image.Image | None = None            # the exact image the model classifies
-        self.live = False                                # show live preview (no frozen image)
+        self.image: Image.Image | None = None            # the exact (un-mirrored) image the model classifies
+        self.image_source = ""                           # "camera" or "upload"
+        self.live = False                                # showing the live preview (no frozen image)
         self.background: np.ndarray | None = None
         self.manual_regions: list[tuple] = []
         self._auto_regions: list[Region] = []
         self._auto_ok = True
         self.selected: str | None = None
-        self.result_id = 0
+        self.verify_id = 0                               # one id per VERIFY press (history uses it)
+        self.confirmed_id: int | None = None
+        self.compare_rows: list[dict] | None = None
+        self.compare_key = None
+        self.current_decision = decide(None, [], None)
         self.closing = False
+        self._after: dict[str, str] = {}
+        self._diag_window = None
 
-        root.title("SmartScale AI — Intelligent Self-Checkout System")
+        root.title(f"SmartScale AI — Intelligent Self-Checkout · {AUTHOR}")
         sw, sh = root.winfo_screenwidth(), root.winfo_screenheight()
-        root.geometry(f"{min(1200, sw - 40)}x{min(780, sh - 100)}+20+20")
-        root.minsize(1000, 640)
+        root.geometry(f"{min(1200, sw - 40)}x{min(760, sh - 90)}+20+20")
+        root.minsize(min(MIN_W, sw - 40), min(MIN_H, sh - 90))  # smaller screens: the page scrolls
         ui.setup_style(root)
         self._build()
         root.protocol("WM_DELETE_WINDOW", self.close)
-        self.root.bind_all("<Command-t>", lambda e: self.tare())
-        self.root.bind_all("<Command-l>", lambda e: self.lock_weight())
-        self.root.bind_all("<Key-t>", lambda e: self._plain_key(e, self.tare))
-        self.root.bind_all("<Key-l>", lambda e: self._plain_key(e, self.lock_weight))
+        try:
+            root.createcommand("::tk::mac::Quit", self.close)  # Cmd+Q releases camera and helper too
+        except tk.TclError:
+            pass
+        root.bind_all("<Command-t>", lambda e: self.tare())
+        root.bind_all("<Command-l>", lambda e: self.lock_weight())
+        root.bind_all("<Key-t>", lambda e: self._plain_key(e, self.tare))
+        root.bind_all("<Key-l>", lambda e: self._plain_key(e, self.lock_weight))
+        self.show_tab("Checkout")
         self.refresh_all()
-        root.after(100, self._tick_camera)
-        root.after(100, self._tick_scale)
-        if self.preview and not preview:
-            messagebox.showinfo("Preview mode", self.registry.problem + "\n\nThe application continues in PREVIEW "
-                                "mode: camera, weight, price and region extraction work; AI predictions do not.")
+        self._schedule("camera", 100, self._tick_camera)
+        self._schedule("scale", 100, self._tick_scale)
+
+    # ================================================================== timers
+    def _schedule(self, name: str, ms: int, fn) -> None:
+        if not self.closing:
+            self._after[name] = self.root.after(ms, fn)
 
     # ================================================================== layout
     def _build(self) -> None:
         r = self.root
         r.columnconfigure(0, weight=1)
-        r.rowconfigure(2, weight=1)
-        head = tk.Frame(r, bg=ui.NAVY, padx=14, pady=6)
+        r.rowconfigure(0, weight=1)
+        self.viewport = ui.Viewport(r, MIN_W, MIN_H)
+        self.viewport.grid(row=0, column=0, sticky="nsew")
+        page = self.viewport.page
+        page.columnconfigure(0, weight=1)
+        page.rowconfigure(2, weight=1)
+
+        head = tk.Frame(page, bg=ui.HEADER, padx=16, pady=8)
         head.grid(row=0, column=0, sticky="ew")
-        tk.Label(head, text="SmartScale AI", bg=ui.NAVY, fg="white", font=(ui.FONT, 18, "bold")).pack(side="left")
-        tk.Label(head, text="  Intelligent Self-Checkout System", bg=ui.NAVY, fg="#bfdbfe",
-                 font=(ui.FONT, 11)).pack(side="left", pady=(5, 0))
-        chips = tk.Frame(head, bg=ui.NAVY)
+        tk.Label(head, text="SmartScale AI", bg=ui.HEADER, fg="white", font=(ui.FONT, 18, "bold")).pack(side="left")
+        tk.Label(head, text=f"   Intelligent Self-Checkout  ·  {AUTHOR}", bg=ui.HEADER, fg=ui.HEADER_SUB,
+                 font=(ui.FONT, 12)).pack(side="left", pady=(4, 0))
+        chips = tk.Frame(head, bg=ui.HEADER)
         chips.pack(side="right")
-        self.chips = {n: ui.StatusChip(chips, n) for n in ["Camera", "Scale", "Model", "Device", "Mode"]}
+        self.chips = {n: ui.StatusChip(chips, n) for n in ["Camera", "Scale", "Model", "Device"]}
         for c in self.chips.values():
-            c.pack(side="left", padx=(12, 0))
-        self.preview_banner = tk.Label(r, text="PREVIEW MODE — MODELS NOT TRAINED   ·   camera, weight and regions work; "
-                                       "AI predictions are off", bg=ui.AMBER, fg="white", font=(ui.FONT, 11, "bold"), pady=2)
-        self.preview_banner.grid(row=1, column=0, sticky="ew")
-        if not self.preview:
-            self.preview_banner.grid_remove()
-        self.tabs = ttk.Notebook(r)
-        self.tabs.grid(row=2, column=0, sticky="nsew", padx=8, pady=6)
-        self.tab_checkout, self.tab_research = ttk.Frame(self.tabs), ttk.Frame(self.tabs)
-        self.tab_history, self.tab_settings = ttk.Frame(self.tabs), ttk.Frame(self.tabs)
-        for t, name in [(self.tab_checkout, "Checkout"), (self.tab_research, "Research"),
-                        (self.tab_history, "History"), (self.tab_settings, "Settings")]:
-            self.tabs.add(t, text=name)
+            c.pack(side="left", padx=(14, 0))
+
+        bar = tk.Frame(page, bg=ui.BG, padx=12)
+        bar.grid(row=1, column=0, sticky="ew", pady=(8, 0))
+        self.tabbar = ui.TabBar(bar, TABS, self.show_tab)
+        self.tabbar.pack(side="left")
+        self.preview_note = tk.Label(bar, text="", bg=ui.BG, fg=ui.AMBER, font=(ui.FONT, 11, "bold"))
+        self.preview_note.pack(side="right")
+
+        self.content = tk.Frame(page, bg=ui.BG, padx=12, pady=8)
+        self.content.grid(row=2, column=0, sticky="nsew")
+        self.content.columnconfigure(0, weight=1)
+        self.content.rowconfigure(0, weight=1)
+        self.tab_checkout, self.tab_research = tk.Frame(self.content, bg=ui.BG), tk.Frame(self.content, bg=ui.BG)
+        self.tab_history, self.tab_settings = tk.Frame(self.content, bg=ui.BG), tk.Frame(self.content, bg=ui.BG)
+        self.tab_frames = dict(zip(TABS, [self.tab_checkout, self.tab_research, self.tab_history, self.tab_settings]))
+        for f in self.tab_frames.values():
+            f.grid(row=0, column=0, sticky="nsew")
         self._build_checkout()
         self._build_research()
         self._build_history()
         self._build_settings()
 
-    def panel(self, parent, title: str) -> tk.Frame:
-        f = tk.Frame(parent, bg=ui.PANEL, padx=10, pady=8, highlightbackground="#dbe1ec", highlightthickness=1)
-        tk.Label(f, text=title, bg=ui.PANEL, fg=ui.NAVY, font=(ui.FONT, 13, "bold")).grid(row=0, column=0, sticky="w")
-        f.columnconfigure(0, weight=1)
-        return f
+    def show_tab(self, name: str) -> None:
+        for n, f in self.tab_frames.items():
+            (f.grid() if n == name else f.grid_remove())
+        if self.tabbar.active != name:
+            self.tabbar.select(name)
 
-    def step(self, parent, row: int, text: str) -> None:
-        tk.Label(parent, text=text, bg=ui.PANEL, fg=ui.BLUE, font=(ui.FONT, 11, "bold")).grid(
-            row=row, column=0, sticky="w", pady=(8, 2))
+    def _label(self, parent, text="", size=12, colour=None, bold=False, **kw) -> tk.Label:
+        kw.setdefault("anchor", "w")
+        kw.setdefault("justify", "left")
+        return tk.Label(parent, text=text, bg=ui._bg_of(parent), fg=colour or ui.TEXT,
+                        font=(ui.FONT, size, "bold" if bold else "normal"), **kw)
 
+    # ------------------------------------------------------------------ Checkout
     def _build_checkout(self) -> None:
         t = self.tab_checkout
-        t.columnconfigure(0, weight=3, minsize=400)
-        t.columnconfigure(1, weight=2, minsize=430)
+        t.columnconfigure(0, weight=3, minsize=500)       # 500 + 450 + gap fit the 1000 px minimum
+        t.columnconfigure(1, weight=2, minsize=450)
         t.rowconfigure(0, weight=1)
-        # ---------------- left: camera (grid: the canvas takes ONLY what the controls leave over)
-        left = self.panel(t, "Product Camera")
-        left.grid(row=0, column=0, sticky="nsew", padx=(0, 6), pady=(0, 6))
-        left.rowconfigure(1, weight=1)
+
+        # ---- left: camera
+        left = ui.Card(t)
+        left.grid(row=0, column=0, sticky="nsew", padx=(0, 8))
+        left.rowconfigure(0, weight=1)
         self.canvas = ui.ImageCanvas(left)
-        self.canvas.grid(row=1, column=0, sticky="nsew", pady=4)
+        self.canvas.grid(row=0, column=0, sticky="nsew")
         self.canvas.on_box = self.add_manual_region
         self.canvas.bind("<Configure>", lambda e: self.draw_view())
-        self.camera_msg = tk.Label(left, text="Camera off. Press Start Camera or Upload Image.", bg=ui.PANEL,
-                                   fg=ui.MUTED, font=(ui.FONT, 11), anchor="w", justify="left")
-        self.camera_msg.grid(row=2, column=0, sticky="ew")
-        ui.autowrap(self.camera_msg, left, 20)
+        self.camera_msg = self._label(left, "Camera off. Press Start Camera or Upload Image.", 11, ui.MUTED)
+        self.camera_msg.grid(row=1, column=0, sticky="ew", pady=(6, 0))
+        ui.autowrap(self.camera_msg, left, 26)
         controls = tk.Frame(left, bg=ui.PANEL)
-        controls.grid(row=3, column=0, sticky="ew", pady=(4, 2))
-        self.camera_btn = ui.Btn(controls, "Start Camera", self.toggle_camera, "primary")
-        self.capture_btn = ui.Btn(controls, "Capture", self.capture)
-        self.upload_btn = ui.Btn(controls, "Upload Image", self.upload)
-        self.reset_btn = ui.Btn(controls, "Reset", self.reset_image)
+        controls.grid(row=2, column=0, sticky="ew", pady=(6, 0))
+        self.camera_btn = ui.Btn(controls, "Start Camera", self.toggle_camera, "primary", font_size=11, padx=8)
+        self.capture_btn = ui.Btn(controls, "Capture", self.capture, font_size=11, padx=8)
+        self.upload_btn = ui.Btn(controls, "Upload Image", self.upload, font_size=11, padx=8)
+        self.reset_btn = ui.Btn(controls, "Reset", self.reset_image, font_size=11, padx=8)
         for i, b in enumerate([self.camera_btn, self.capture_btn, self.upload_btn, self.reset_btn]):
-            b.grid(row=0, column=i, padx=(0, 5), sticky="ew")
+            b.grid(row=0, column=i, padx=(0, 4), sticky="ew")
             controls.columnconfigure(i, weight=1, uniform="cam")
-        tk.Label(left, text="Recognition mode", bg=ui.PANEL, fg=ui.MUTED, font=(ui.FONT, 11)).grid(row=4, column=0, sticky="w", pady=(4, 0))
         self.mode_var = tk.StringVar(value="Single Product")
-        ui.Segmented(left, list(MODES), self.mode_var, self.on_mode).grid(row=5, column=0, sticky="ew")
+        ui.Segmented(left, list(MODES), self.mode_var, self.on_mode, padx=6).grid(row=3, column=0, sticky="ew", pady=(8, 0))
         self.manual_row = tk.Frame(left, bg=ui.PANEL)
-        self.manual_row.grid(row=6, column=0, sticky="ew", pady=(4, 0))
-        ui.Btn(self.manual_row, "Remove Last Region", self.remove_last_region, font_size=11, pady=5).pack(side="left", padx=(0, 5))
-        ui.Btn(self.manual_row, "Clear Regions", self.clear_regions, font_size=11, pady=5).pack(side="left")
-        self.mode_note = tk.Label(left, text="", bg=ui.PANEL, fg=ui.MUTED, font=(ui.FONT, 10), justify="left", anchor="w")
-        self.mode_note.grid(row=7, column=0, sticky="ew")
-        ui.autowrap(self.mode_note, left, 20)
+        self.manual_row.grid(row=4, column=0, sticky="ew", pady=(6, 0))
+        ui.Btn(self.manual_row, "Remove Last Region", self.remove_last_region, font_size=11, pady=4).pack(side="left", padx=(0, 4))
+        ui.Btn(self.manual_row, "Clear Regions", self.clear_regions, font_size=11, pady=4).pack(side="left", padx=(0, 4))
+        self.diag_btn = ui.Btn(self.manual_row, "Frame vs crop", self.open_frame_vs_crop, font_size=11, pady=4)
+        self.diag_btn.pack(side="left")
+        self.mode_note = self._label(left, "", 11, ui.MUTED)
+        self.mode_note.grid(row=5, column=0, sticky="ew", pady=(4, 0))
+        ui.autowrap(self.mode_note, left, 26)
 
-        # ---------------- right: steps (scrollable) + pinned action buttons
-        right = self.panel(t, "Checkout")
-        right.grid(row=0, column=1, sticky="nsew", pady=(0, 6))
-        right.rowconfigure(1, weight=1)
+        # ---- right: steps (scrollable) + pinned total and actions
+        right = ui.Card(t, pad=(12, 8))
+        right.grid(row=0, column=1, sticky="nsew")
+        right.rowconfigure(0, weight=1)
         scroll = ui.ScrollFrame(right)
-        scroll.grid(row=1, column=0, sticky="nsew")
+        scroll.grid(row=0, column=0, sticky="nsew")
         body = scroll.body
         body.columnconfigure(0, weight=1)
-        self.step(body, 0, "STEP 1 — SELECT PRODUCT")
+
+        ui.section(body, "1 · Product (your selection)").grid(row=0, column=0, sticky="w")
         grid = tk.Frame(body, bg=ui.PANEL)
-        grid.grid(row=1, column=0, sticky="ew")
+        grid.grid(row=1, column=0, sticky="ew", pady=(4, 0))
         self.product_buttons: dict[str, ui.Btn] = {}
+        self.ai_marks: dict[str, tk.Label] = {}
         for i, name in enumerate(CLASS_NAMES):
-            b = ui.Btn(grid, name.capitalize(), lambda n=name: self.select_product(n), font_size=11, padx=2, pady=9)
+            b = ui.Btn(grid, name.capitalize(), lambda n=name: self.select_product(n), font_size=11, padx=0, pady=8)
             b.grid(row=0, column=i, padx=2, sticky="ew")
+            mark = tk.Label(grid, text=" ", bg=ui.PANEL, fg=ui.AI, font=(ui.FONT, 10, "bold"))
+            mark.grid(row=1, column=i)
             grid.columnconfigure(i, weight=1, uniform="prod")
-            self.product_buttons[name] = b
+            self.product_buttons[name], self.ai_marks[name] = b, mark
+        self.selection_label = self._label(body, "", 11, ui.MUTED)
+        self.selection_label.grid(row=2, column=0, sticky="ew")
+        ui.autowrap(self.selection_label, body, 12)
 
-        self.step(body, 2, "STEP 2 — WEIGHT")
-        wrow = tk.Frame(body, bg=ui.PANEL)
-        wrow.grid(row=3, column=0, sticky="ew")
-        self.weight_label = tk.Label(wrow, text="— g", bg=ui.PANEL, fg=ui.NAVY, font=(ui.FONT, 30, "bold"))
-        self.weight_label.pack(side="left")
-        self.source_label = tk.Label(wrow, text="", bg=ui.GRAY, fg="white", font=(ui.FONT, 10, "bold"), padx=8, pady=2)
-        self.source_label.pack(side="left", padx=10)
+        ui.section(body, "2 · Weight").grid(row=3, column=0, sticky="w", pady=(10, 0))
+        wtop = tk.Frame(body, bg=ui.PANEL)
+        wtop.grid(row=4, column=0, sticky="ew", pady=(4, 0))
         self.source_var = tk.StringVar(value="Manual")
-        ui.Segmented(body, ["Manual", "Trackpad"], self.source_var, self.on_source).grid(row=4, column=0, sticky="w", pady=4)
-        self.scale_msg = tk.Label(body, text="", bg=ui.PANEL, fg=ui.RED, font=(ui.FONT, 11), anchor="w", justify="left")
-        self.scale_msg.grid(row=5, column=0, sticky="ew")
-        ui.autowrap(self.scale_msg, body, 10)
-        self.weight_error = self.scale_msg                  # one line for scale messages and weight errors
+        ui.Segmented(wtop, ["Manual", "Trackpad"], self.source_var, self.on_source).pack(side="left")
+        self.source_label = ui.Badge(wtop, "MANUAL", ui.ACCENT)
+        self.source_label.pack(side="right")
+        self.weight_label = self._label(body, "— g", 26, bold=True)
+        self.weight_label.grid(row=5, column=0, sticky="w", pady=(4, 0))
+        self.weight_state = self._label(body, "", 11, ui.MUTED)
+        self.weight_state.grid(row=6, column=0, sticky="ew")
+        ui.autowrap(self.weight_state, body, 12)
         self.manual_frame = tk.Frame(body, bg=ui.PANEL)
-        self.manual_frame.grid(row=6, column=0, sticky="ew")
-        self.weight_entry = tk.Entry(self.manual_frame, width=8, font=(ui.FONT, 16), justify="right")
+        self.manual_frame.grid(row=7, column=0, sticky="ew", pady=(4, 0))
+        self.weight_entry = tk.Entry(self.manual_frame, width=9, font=(ui.FONT, 15), justify="right", bg=ui.PANEL,
+                                     fg=ui.TEXT, insertbackground=ui.TEXT, relief="solid", bd=1,
+                                     highlightthickness=2, highlightcolor=ui.FOCUS, highlightbackground=ui.BORDER)
         self.weight_entry.pack(side="left")
-        tk.Label(self.manual_frame, text="g", bg=ui.PANEL, fg=ui.NAVY, font=(ui.FONT, 14)).pack(side="left", padx=(3, 8))
+        self._label(self.manual_frame, "g", 14).pack(side="left", padx=(4, 8))
         self.weight_entry.bind("<Return>", lambda e: self.apply_manual_weight())
-        ui.Btn(self.manual_frame, "Apply Weight", self.apply_manual_weight, "primary", font_size=11, pady=6).pack(side="left", padx=(0, 5))
-        ui.Btn(self.manual_frame, "Reset", self.reset_weight, font_size=11, pady=6).pack(side="left")
+        self.weight_entry.bind("<KeyRelease>", self.on_weight_typing)
+        ui.Btn(self.manual_frame, "Apply Weight", self.apply_manual_weight, "primary", font_size=11, pady=5).pack(side="left", padx=(0, 4))
+        ui.Btn(self.manual_frame, "Clear", self.reset_weight, font_size=11, pady=5).pack(side="left")
         self.track_frame = tk.Frame(body, bg=ui.PANEL)
-        self.track_frame.grid(row=6, column=0, sticky="ew")
-        self.sensor_status = tk.Label(self.track_frame, text="", bg=ui.PANEL, fg=ui.NAVY, font=(ui.FONT, 12, "bold"), anchor="w")
-        self.sensor_status.grid(row=0, column=0, sticky="ew")
-        self.raw_label = tk.Label(self.track_frame, text="", bg=ui.PANEL, fg=ui.MUTED, font=(ui.FONT, 11), anchor="w")
-        self.raw_label.grid(row=1, column=0, sticky="ew")
-        brow = tk.Frame(self.track_frame, bg=ui.PANEL)
-        brow.grid(row=2, column=0, sticky="ew", pady=4)
-        for i, (text, cmd) in enumerate([("Zero / Tare  ⌘T", self.tare), ("Calibrate", self.open_calibration),
-                                         ("Lock Weight  ⌘L", self.lock_weight)]):
-            ui.Btn(brow, text, cmd, font_size=11, pady=6).grid(row=0, column=i, padx=(0, 4), sticky="ew")
-            brow.columnconfigure(i, weight=1)
-        self.track_help = tk.Label(self.track_frame, text=(
-            "1. Rest one finger lightly on the trackpad.\n2. Wait for the sensor reading (raw value).\n"
-            "3. Press Command+T to zero the sensor.\n4. Calibrate with a known reference mass.\n"
-            "5. Gently place an object.\n6. Press Command+L to lock the weight."), bg=ui.PANEL, fg=ui.MUTED,
-            font=(ui.FONT, 10), justify="left", anchor="w")
-        self.track_help.grid(row=3, column=0, sticky="ew")
-        ui.autowrap(self.track_help, self.track_frame, 6)
-        tk.Label(self.track_frame, text=SCALE_WARNING, bg=ui.PANEL, fg=ui.RED, font=(ui.FONT, 10, "bold"),
-                 justify="left", anchor="w", wraplength=380).grid(row=4, column=0, sticky="ew", pady=(3, 0))
+        self.track_frame.grid(row=7, column=0, sticky="ew", pady=(4, 0))
         self.track_frame.columnconfigure(0, weight=1)
+        self.raw_label = self._label(self.track_frame, "", 11, ui.MUTED)
+        self.raw_label.grid(row=0, column=0, sticky="ew")
+        brow = tk.Frame(self.track_frame, bg=ui.PANEL)
+        brow.grid(row=1, column=0, sticky="ew", pady=4)
+        for i, (text, cmd) in enumerate([("Zero / Tare ⌘T", self.tare), ("Calibrate", self.open_calibration),
+                                         ("Lock Weight ⌘L", self.lock_weight)]):
+            ui.Btn(brow, text, cmd, font_size=11, pady=5).grid(row=0, column=i, padx=(0, 4), sticky="ew")
+            brow.columnconfigure(i, weight=1)
+        self.track_help = self._label(self.track_frame, "Rest one finger lightly → ⌘T zero → Calibrate once with a "
+                                      "known mass → place the object → ⌘L lock. " + SCALE_WARNING, 10, ui.MUTED)
+        self.track_help.grid(row=2, column=0, sticky="ew")
+        ui.autowrap(self.track_help, self.track_frame, 6)
         self.track_frame.grid_remove()
+        self.scale_msg = self._label(body, "", 11, ui.RED)
+        self.scale_msg.grid(row=8, column=0, sticky="ew")
+        ui.autowrap(self.scale_msg, body, 12)
+        self.weight_error = self.scale_msg               # one line for weight errors and scale messages
 
-        self.step(body, 7, "STEP 3 — PRICE")
+        ui.section(body, "3 · Price").grid(row=9, column=0, sticky="w", pady=(10, 0))
         self.price_vars = {k: tk.StringVar(value="—") for k in
                            ["Selected product", "Price per kg", "Selected total", "Predicted product price",
                             "Predicted total", "Potential difference"]}
         self.weight_var = tk.StringVar(value="—")
         pg = tk.Frame(body, bg=ui.PANEL)
-        pg.grid(row=8, column=0, sticky="ew")
-        for i, (k, v) in enumerate([("Product", self.price_vars["Selected product"]), ("Price per kg", self.price_vars["Price per kg"]),
-                                    ("Weight", self.weight_var), ("Total", self.price_vars["Selected total"])]):
-            tk.Label(pg, text=k, bg=ui.PANEL, fg=ui.MUTED, font=(ui.FONT, 11), anchor="w").grid(row=i // 2 * 2, column=i % 2, sticky="w", padx=(0, 14))
-            tk.Label(pg, textvariable=v, bg=ui.PANEL, fg=ui.NAVY, font=(ui.FONT, 14, "bold"), anchor="w").grid(row=i // 2 * 2 + 1, column=i % 2, sticky="w", padx=(0, 14))
-        pg.columnconfigure((0, 1), weight=1)
-        self.diff_label = tk.Label(body, text="", bg=ui.PANEL, fg=ui.NAVY, font=(ui.FONT, 11), anchor="w", justify="left")
-        self.diff_label.grid(row=9, column=0, sticky="ew", pady=(4, 0))
-        ui.autowrap(self.diff_label, body, 10)
-        self.price_note = tk.Label(body, text="", bg=ui.PANEL, fg=ui.MUTED, font=(ui.FONT, 10), anchor="w", justify="left")
-        self.price_note.grid(row=10, column=0, sticky="ew")
-        ui.autowrap(self.price_note, body, 10)
+        pg.grid(row=10, column=0, sticky="ew", pady=(2, 0))
+        for i, (k, v) in enumerate([("Product", self.price_vars["Selected product"]),
+                                    ("Price per kg", self.price_vars["Price per kg"]), ("Weight", self.weight_var)]):
+            self._label(pg, k, 11, ui.MUTED).grid(row=0, column=i, sticky="w", padx=(0, 12))
+            tk.Label(pg, textvariable=v, bg=ui.PANEL, fg=ui.TEXT, font=(ui.FONT, 13, "bold"), anchor="w").grid(
+                row=1, column=i, sticky="w", padx=(0, 12))
+            pg.columnconfigure(i, weight=1)
+        self.price_note = self._label(body, "", 10, ui.MUTED)
+        self.price_note.grid(row=11, column=0, sticky="ew", pady=(2, 0))
+        ui.autowrap(self.price_note, body, 12)
 
-        # pinned: STEP 4 buttons are never inside the scroll area
+        # pinned: total, difference and the actions are never inside the scroll area
         act = tk.Frame(right, bg=ui.PANEL)
-        act.grid(row=2, column=0, sticky="ew", pady=(6, 0))
-        act.columnconfigure(0, weight=1)
-        tk.Label(act, text="STEP 4 — VERIFICATION", bg=ui.PANEL, fg=ui.BLUE, font=(ui.FONT, 11, "bold")).grid(row=0, column=0, columnspan=2, sticky="w")
-        self.verify_btn = ui.Btn(act, "VERIFY PRODUCT", self.capture_and_verify, "primary", font_size=15, pady=11)
-        self.verify_btn.grid(row=1, column=0, columnspan=2, sticky="ew", pady=3)
-        ui.Btn(act, "NEW TRANSACTION", self.new_transaction, font_size=11, pady=7).grid(row=2, column=0, sticky="ew", padx=(0, 4))
-        ui.Btn(act, "Confirm Transaction", self.confirm, font_size=11, pady=7).grid(row=2, column=1, sticky="ew")
-        act.columnconfigure(1, weight=1)
+        act.grid(row=1, column=0, sticky="ew", pady=(6, 0))
+        act.columnconfigure((0, 1), weight=1)
+        tk.Frame(act, bg=ui.BORDER, height=1).grid(row=0, column=0, columnspan=2, sticky="ew", pady=(0, 6))
+        self._label(act, "Total", 13, ui.MUTED).grid(row=1, column=0, sticky="w")
+        self.total_label = tk.Label(act, textvariable=self.price_vars["Selected total"], bg=ui.PANEL, fg=ui.TEXT,
+                                    font=(ui.FONT, 22, "bold"), anchor="e")
+        self.total_label.grid(row=1, column=1, sticky="e")
+        self.diff_label = self._label(act, "", 11, ui.MUTED)
+        self.diff_label.grid(row=2, column=0, columnspan=2, sticky="ew")
+        ui.autowrap(self.diff_label, act, 6)
+        self.verify_btn = ui.Btn(act, "Verify Product", self.capture_and_verify, "primary", font_size=15, pady=9)
+        self.verify_btn.grid(row=3, column=0, columnspan=2, sticky="ew", pady=(6, 4))
+        ui.Btn(act, "New Transaction", self.new_transaction, font_size=12, pady=6).grid(row=4, column=0, sticky="ew", padx=(0, 4))
+        self.confirm_btn = ui.Btn(act, "Confirm Transaction", self.confirm, font_size=12, pady=6)
+        self.confirm_btn.grid(row=4, column=1, sticky="ew")
 
-        # ---------------- bottom: essential AI result only
+        # ---- bottom: AI result and decision (always visible)
         bottom = tk.Frame(t, bg=ui.BG)
-        bottom.grid(row=1, column=0, columnspan=2, sticky="ew")
+        bottom.grid(row=1, column=0, columnspan=2, sticky="ew", pady=(8, 0))
         bottom.columnconfigure(0, weight=1)
-        self.detect_label = tk.Label(bottom, text="", bg=ui.BG, fg=ui.NAVY, font=(ui.FONT, 13, "bold"), anchor="w", justify="left")
-        self.detect_label.grid(row=0, column=0, sticky="ew", pady=(0, 3))
+        self.detect_label = tk.Label(bottom, text="", bg=ui.BG, fg=ui.AI, font=(ui.FONT, 13, "bold"),
+                                     anchor="w", justify="left")
+        self.detect_label.grid(row=0, column=0, sticky="ew", pady=(0, 4))
         ui.autowrap(self.detect_label, bottom, 10)
         self.banner = ui.Banner(bottom)
         self.banner.grid(row=1, column=0, sticky="ew")
-        ui.autowrap(self.banner, bottom, 24)
 
+    # ------------------------------------------------------------------ Research
     def _build_research(self) -> None:
         sf = ui.ScrollFrame(self.tab_research, bg=ui.BG)
         sf.pack(fill="both", expand=True)
         t = sf.body
         t.columnconfigure(0, weight=1)
-        top = self.panel(t, "Model (frozen settings)")
+        top = ui.Card(t, "Model (frozen settings)")
         top.grid(row=0, column=0, sticky="ew", pady=(0, 8))
         self.model_var = tk.StringVar(value=LABELS["E2"])
-        ui.Segmented(top, [LABELS[e] for e in EXPERIMENTS], self.model_var, self.on_model).grid(row=1, column=0, sticky="w", pady=4)
-        self.research_info = tk.Label(top, text="", bg=ui.PANEL, fg=ui.NAVY, font=(ui.FONT, 12), justify="left", anchor="w")
+        ui.Segmented(top, [LABELS[e] for e in EXPERIMENTS], self.model_var, self.on_model).grid(row=1, column=0, sticky="w", pady=6)
+        self.research_info = self._label(top, "", 12)
         self.research_info.grid(row=2, column=0, sticky="ew")
-        ui.autowrap(self.research_info, top, 24)
-        mid = self.panel(t, "Last analysis")
+        ui.autowrap(self.research_info, top, 30)
+        self.threshold_note = self._label(top, "", 11, ui.AMBER)
+        self.threshold_note.grid(row=3, column=0, sticky="ew", pady=(4, 0))
+        ui.autowrap(self.threshold_note, top, 30)
+
+        mid = ui.Card(t, "Last analysis (the Checkout image)")
         mid.grid(row=1, column=0, sticky="ew", pady=(0, 8))
+        self.input_label = self._label(mid, "", 11, ui.MUTED)
+        self.input_label.grid(row=1, column=0, sticky="ew", pady=(2, 6))
+        ui.autowrap(self.input_label, mid, 30)
         body = tk.Frame(mid, bg=ui.PANEL)
-        body.grid(row=1, column=0, sticky="ew")
+        body.grid(row=2, column=0, sticky="ew")
+        body.columnconfigure(1, weight=1)
         self.metric_vars = {k: tk.StringVar(value="—") for k in
                             ["Predicted product", "Raw confidence", "Calibrated confidence", "Frozen threshold",
                              "Temperature", "Inference latency", "Device", "Model"]}
         mg = tk.Frame(body, bg=ui.PANEL)
-        mg.pack(side="left", anchor="n")
+        mg.grid(row=0, column=0, sticky="nw")
         for i, (k, v) in enumerate(self.metric_vars.items()):
-            tk.Label(mg, text=k, bg=ui.PANEL, fg=ui.MUTED, font=(ui.FONT, 11)).grid(row=i, column=0, sticky="w")
-            tk.Label(mg, textvariable=v, bg=ui.PANEL, fg=ui.NAVY, font=(ui.FONT, 12, "bold"), wraplength=300,
-                     justify="left").grid(row=i, column=1, sticky="w", padx=10)
-        self.bars = ui.ProbabilityBars(body, CLASS_NAMES)
-        self.bars.pack(side="left", fill="x", expand=True, padx=14, anchor="n")
-        self.region_text = tk.Label(body, text="", bg=ui.PANEL, fg=ui.NAVY, font=(ui.FONT, 11), justify="left", anchor="nw", width=30)
-        self.region_text.pack(side="left", anchor="n")
-        cmp_ = self.panel(t, "Compare E1 / E2 / E3 on the SAME captured image")
-        cmp_.grid(row=2, column=0, sticky="ew")
-        ui.Btn(cmp_, "Compare All Models", self.compare_models, "primary").grid(row=1, column=0, sticky="w", pady=4)
-        cols = ("Model", "Prediction", "Raw confidence", "Calibrated confidence", "Decision", "Latency")
-        self.compare_tree = ttk.Treeview(cmp_, columns=cols, show="headings", height=4)
-        for c in cols:
-            self.compare_tree.heading(c, text=c)
-            self.compare_tree.column(c, width=130, anchor="center")
-        self.compare_tree.grid(row=2, column=0, sticky="ew")
-        pw = tk.Label(cmp_, text="Predicted product price / total (model-based estimate):", bg=ui.PANEL, fg=ui.MUTED, font=(ui.FONT, 11))
-        pw.grid(row=3, column=0, sticky="w", pady=(6, 0))
-        tk.Label(cmp_, textvariable=self.price_vars["Predicted product price"], bg=ui.PANEL, fg=ui.NAVY, font=(ui.FONT, 12, "bold")).grid(row=4, column=0, sticky="w")
-        tk.Label(cmp_, textvariable=self.price_vars["Predicted total"], bg=ui.PANEL, fg=ui.NAVY, font=(ui.FONT, 12, "bold")).grid(row=5, column=0, sticky="w")
-        note = tk.Label(cmp_, text="Confidence is a model estimate, not a guarantee of correctness. Real experiment metrics "
-                        "are shown only after the evaluation has produced result files.", bg=ui.PANEL, fg=ui.MUTED,
-                        font=(ui.FONT, 11), justify="left", anchor="w")
-        note.grid(row=6, column=0, sticky="ew", pady=6)
-        ui.autowrap(note, cmp_, 24)
+            self._label(mg, k, 11, ui.MUTED).grid(row=i, column=0, sticky="w")
+            tk.Label(mg, textvariable=v, bg=ui.PANEL, fg=ui.TEXT, font=(ui.FONT, 12, "bold"), wraplength=260,
+                     justify="left", anchor="w").grid(row=i, column=1, sticky="w", padx=10)
+        bars = tk.Frame(body, bg=ui.PANEL)
+        bars.grid(row=0, column=1, sticky="new", padx=14)
+        bars.columnconfigure(0, weight=1)
+        self._label(bars, "Calibrated probabilities (five classes)", 11, ui.MUTED).grid(row=0, column=0, sticky="w")
+        self.bars = ui.ProbabilityBars(bars, CLASS_NAMES)
+        self.bars.grid(row=1, column=0, sticky="ew")
+        self.region_text = self._label(bars, "", 11, anchor="nw")
+        self.region_text.grid(row=2, column=0, sticky="nw", pady=(6, 0))
 
+        cmp_ = ui.Card(t, "Compare all models on the same image")
+        cmp_.grid(row=2, column=0, sticky="ew")
+        row = tk.Frame(cmp_, bg=ui.PANEL)
+        row.grid(row=1, column=0, sticky="ew", pady=6)
+        ui.Btn(row, "Compare All Models", self.compare_models, "primary").pack(side="left")
+        self.compare_input = self._label(row, "", 11, ui.MUTED)
+        self.compare_input.pack(side="left", padx=10)
+        cols = ("Model", "Seed", "Input", "Prediction", "Raw conf.", "Calibrated conf.", "Threshold", "Decision", "Time")
+        self.compare_tree = ttk.Treeview(cmp_, columns=cols, show="headings", height=4)
+        for c, w in zip(cols, (150, 50, 140, 90, 75, 100, 70, 150, 60)):
+            self.compare_tree.heading(c, text=c)
+            self.compare_tree.column(c, width=w, minwidth=50, anchor="center", stretch=True)
+        self.compare_tree.grid(row=2, column=0, sticky="ew")
+        self.predicted_price_label = self._label(cmp_, "", 11, ui.MUTED)
+        self.predicted_price_label.grid(row=3, column=0, sticky="ew", pady=(6, 0))
+        note = self._label(cmp_, "Confidence is the model's own estimate for this one image — it is not accuracy and "
+                           "not a guarantee. Accuracy and macro-F1 come only from the evaluation files "
+                           "(results/tables/evaluation/).", 11, ui.MUTED)
+        note.grid(row=4, column=0, sticky="ew", pady=6)
+        ui.autowrap(note, cmp_, 30)
+
+    # ------------------------------------------------------------------ History
     def _build_history(self) -> None:
         t = self.tab_history
         t.columnconfigure(0, weight=1)
         t.rowconfigure(0, weight=1)
-        box = self.panel(t, "Demonstration session history (not research results; not real financial losses)")
+        box = ui.Card(t, "Session history")
         box.grid(row=0, column=0, sticky="nsew")
-        box.rowconfigure(1, weight=1)
-        cols = ("No.", "Time", "Selected", "Predicted", "Weight g", "Source", "Selected total", "Difference",
-                "Decision", "Model", "Confidence")
+        box.rowconfigure(2, weight=1)
+        self._label(box, "Demonstration only: not research results and not real financial losses. "
+                    "Kept in memory; closing the app clears it.", 11, ui.MUTED).grid(row=1, column=0, sticky="w")
+        cols = ("No.", "Time", "Selected", "AI result", "Weight g", "Source", "Total", "Difference",
+                "Decision", "Model", "Calibrated conf.")
         self.history_tree = ttk.Treeview(box, columns=cols, show="headings", height=10)
         for c in cols:
             self.history_tree.heading(c, text=c)
-            self.history_tree.column(c, width=80, anchor="center", stretch=True)
-        self.history_tree.grid(row=1, column=0, sticky="nsew", pady=6)
-        self.history_summary = tk.Label(box, text="", bg=ui.PANEL, fg=ui.NAVY, font=(ui.FONT, 12), anchor="w")
-        self.history_summary.grid(row=2, column=0, sticky="ew")
+            self.history_tree.column(c, width=85, minwidth=50, anchor="center", stretch=True)
+        self.history_tree.grid(row=2, column=0, sticky="nsew", pady=6)
+        self.history_empty = tk.Label(box, text="No confirmed transactions yet.\nVerify a product on the Checkout tab, "
+                                      "then press Confirm Transaction.", bg=ui.PANEL, fg=ui.MUTED, font=(ui.FONT, 13))
+        self.history_empty.grid(row=2, column=0)
+        self.history_summary = self._label(box, "", 12)
+        self.history_summary.grid(row=3, column=0, sticky="ew")
         row = tk.Frame(box, bg=ui.PANEL)
-        row.grid(row=3, column=0, sticky="w", pady=6)
-        ui.Btn(row, "Clear History", self.clear_history, font_size=11).pack(side="left", padx=(0, 6))
-        ui.Btn(row, "Export CSV (local)", self.export_history, font_size=11).pack(side="left")
+        row.grid(row=4, column=0, sticky="ew", pady=6)
+        ui.Btn(row, "Export CSV (no images)", self.export_history, font_size=11).pack(side="left", padx=(0, 6))
+        ui.Btn(row, "Clear History", self.clear_history, "danger", font_size=11).pack(side="left")
+        self.export_label = self._label(row, "", 11, ui.MUTED)
+        self.export_label.pack(side="left", padx=10)
 
+    # ------------------------------------------------------------------ Settings
     def _build_settings(self) -> None:
         sf = ui.ScrollFrame(self.tab_settings, bg=ui.BG)
         sf.pack(fill="both", expand=True)
         t = sf.body
         t.columnconfigure(0, weight=1)
-        box = self.panel(t, "Region extraction (Automatic Multi-Product)")
+        box = ui.Card(t, "Region extraction (Automatic Multi-Product)")
         box.grid(row=0, column=0, sticky="ew", pady=(0, 8))
+        box.columnconfigure(1, weight=1)
         self.sens_var = tk.DoubleVar(value=self.params.sensitivity)
         self.area_var = tk.DoubleVar(value=100 * self.params.min_area_frac)
         self.pad_var = tk.DoubleVar(value=100 * self.params.padding_frac)
         self.split_var = tk.BooleanVar(value=False)
-        for i, (text, var, lo, hi) in enumerate([("Sensitivity (colour distance from background)", self.sens_var, 8, 80),
-                                                 ("Minimum region size (% of image)", self.area_var, 0.5, 15),
-                                                 ("Crop padding (%)", self.pad_var, 0, 25)]):
-            tk.Label(box, text=text, bg=ui.PANEL, fg=ui.NAVY, anchor="w", font=(ui.FONT, 12)).grid(row=1 + i, column=0, sticky="w")
-            tk.Scale(box, variable=var, from_=lo, to=hi, resolution=0.5, orient="horizontal", length=260, bg=ui.PANEL,
-                     highlightthickness=0, command=lambda v: self.on_params()).grid(row=1 + i, column=1, sticky="e")
-        tk.Checkbutton(box, text="Split touching objects (watershed, experimental)", variable=self.split_var, bg=ui.PANEL,
-                       fg=ui.NAVY, font=(ui.FONT, 12), command=self.on_params, activebackground=ui.PANEL).grid(row=4, column=0, sticky="w")
+        self.slider_values: dict[str, tk.Label] = {}
+        sliders = [("Sensitivity", self.sens_var, 8, 80, 1, "{:.0f} Lab ΔE",
+                    "Minimum colour difference from the background. Higher = fewer, cleaner regions."),
+                   ("Minimum region size", self.area_var, 0.5, 15, 0.5, "{:.1f} % of image",
+                    "Smaller blobs are ignored (noise, crumbs, reflections)."),
+                   ("Crop padding", self.pad_var, 0, 25, 1, "{:.0f} % of box",
+                    "Margin added around each region before it is classified.")]
+        for i, (name, var, lo, hi, res, fmt, hint) in enumerate(sliders):
+            r0 = 1 + 2 * i
+            self._label(box, name, 12, bold=True).grid(row=r0, column=0, sticky="w", pady=(8, 0))
+            val = self._label(box, fmt.format(var.get()), 12, ui.ACCENT, bold=True)
+            val.grid(row=r0, column=2, sticky="e", pady=(8, 0))
+            tk.Scale(box, variable=var, from_=lo, to=hi, resolution=res, orient="horizontal", showvalue=0,
+                     bg=ui.PANEL, troughcolor=ui.SECONDARY, activebackground=ui.ACCENT, highlightthickness=0,
+                     bd=0, sliderrelief="flat", command=lambda v, val=val, fmt=fmt: (
+                         val.config(text=fmt.format(float(v))), self.on_params())).grid(
+                row=r0, column=1, sticky="ew", padx=12, pady=(8, 0))
+            self._label(box, hint, 10, ui.MUTED).grid(row=r0 + 1, column=0, columnspan=3, sticky="w")
+            self.slider_values[name] = val
+        tk.Checkbutton(box, text="Split touching objects (watershed, experimental)", variable=self.split_var,
+                       bg=ui.PANEL, fg=ui.TEXT, selectcolor=ui.PANEL, activebackground=ui.PANEL,
+                       activeforeground=ui.TEXT, highlightthickness=0, font=(ui.FONT, 12),
+                       command=self.on_params).grid(row=7, column=0, columnspan=3, sticky="w", pady=(10, 0))
         r = tk.Frame(box, bg=ui.PANEL)
-        r.grid(row=5, column=0, columnspan=2, sticky="w", pady=6)
+        r.grid(row=8, column=0, columnspan=3, sticky="w", pady=6)
         ui.Btn(r, "Capture Empty Background", self.capture_background, font_size=11).pack(side="left", padx=(0, 6))
         ui.Btn(r, "Clear Background", self.clear_background, font_size=11).pack(side="left")
-        self.bg_label = tk.Label(box, text="No background reference: the image border is assumed to be plain background.",
-                                 bg=ui.PANEL, fg=ui.MUTED, font=(ui.FONT, 11), justify="left", anchor="w")
-        self.bg_label.grid(row=6, column=0, columnspan=2, sticky="ew")
-        ui.autowrap(self.bg_label, box, 24)
-        hint = tk.Label(box, text="Background reference: capture the EMPTY scene, then place the products WITHOUT moving the "
-                        "camera, and capture again. Experimental: transparent bags, reflections, overlapping or touching "
-                        "objects and hands can produce wrong regions.", bg=ui.PANEL, fg=ui.MUTED, font=(ui.FONT, 11),
-                        justify="left", anchor="w")
-        hint.grid(row=7, column=0, columnspan=2, sticky="ew", pady=4)
-        ui.autowrap(hint, box, 24)
-        box.columnconfigure(1, weight=1)
-        box2 = self.panel(t, "Display")
+        self.bg_label = self._label(box, "No background reference: the image border is assumed to be plain background.",
+                                    11, ui.MUTED)
+        self.bg_label.grid(row=9, column=0, columnspan=3, sticky="ew")
+        ui.autowrap(self.bg_label, box, 30)
+        hint = self._label(box, "Capture the EMPTY scene, then place the products without moving the camera. "
+                           "Transparent bags, reflections, touching objects and hands can produce wrong regions.",
+                           10, ui.MUTED)
+        hint.grid(row=10, column=0, columnspan=3, sticky="ew", pady=4)
+        ui.autowrap(hint, box, 30)
+        box2 = ui.Card(t, "Display")
         box2.grid(row=1, column=0, sticky="ew")
         self.mirror_var = tk.BooleanVar(value=True)
-        tk.Checkbutton(box2, text="Mirror the LIVE preview (the captured image and the AI input are never mirrored)",
-                       variable=self.mirror_var, bg=ui.PANEL, fg=ui.NAVY, font=(ui.FONT, 12), activebackground=ui.PANEL).grid(row=1, column=0, sticky="w")
+        tk.Checkbutton(box2, text="Mirror the live preview (captured images and the AI input are never mirrored)",
+                       variable=self.mirror_var, bg=ui.PANEL, fg=ui.TEXT, selectcolor=ui.PANEL,
+                       activebackground=ui.PANEL, activeforeground=ui.TEXT, highlightthickness=0,
+                       font=(ui.FONT, 12)).grid(row=1, column=0, sticky="w", pady=(6, 0))
 
     # ================================================================== state helpers
     @property
@@ -380,7 +478,7 @@ class SmartScaleApp:
         return money(value, self.prices.currency, self.prices.display_currency)
 
     def _plain_key(self, event, action) -> None:
-        if not isinstance(event.widget, (tk.Entry, ttk.Entry, ttk.Combobox)):
+        if self.scale.mode == "trackpad" and not isinstance(event.widget, (tk.Entry, ttk.Entry, ttk.Combobox)):
             action()
 
     def _region_sig(self) -> tuple:
@@ -393,8 +491,12 @@ class SmartScaleApp:
     def _key(self) -> tuple:
         return self.store.key(self.exp, self.mode, self._region_sig())
 
-    def _model_ready(self) -> bool:
-        return (not self.preview) and self.exp in self.registry.entries
+    def _model_ready(self, exp: str | None = None) -> bool:
+        return (not self.preview) and (exp or self.exp) in self.registry.entries
+
+    def _params_sig(self) -> tuple:
+        p = self.params
+        return (p.sensitivity, p.min_area_frac, p.padding_frac, p.split_touching, id(self.background))
 
     # ================================================================== camera and images
     def toggle_camera(self) -> None:
@@ -421,18 +523,19 @@ class SmartScaleApp:
             if frame is not None:
                 img = frame_to_pil(frame)
                 if self.mirror_var.get():
-                    img = img.transpose(Image.FLIP_LEFT_RIGHT)
-                self.canvas.show(img, guide=True)
+                    img = img.transpose(Image.FLIP_LEFT_RIGHT)       # display only
+                self.canvas.show(img, guide=True, badge=("● LIVE", ui.RED),
+                                 note="Live preview. Press Capture: the whole frame becomes the model input.")
         elif self.camera.error:
             self.refresh_header()
-        self.root.after(40, self._tick_camera)
+        self._schedule("camera", 40, self._tick_camera)
 
     def capture(self) -> bool:
         frame = self.camera.latest() if self.camera.running else None
         if frame is None:
             self.camera_msg.config(text="No camera frame. Press Start Camera, or use Upload Image.", fg=ui.RED)
             return False
-        self.set_image(frame_to_pil(frame))                    # un-mirrored: exactly what the sensor saw
+        self.set_image(frame_to_pil(frame), source="camera")      # un-mirrored: exactly what the sensor saw
         return True
 
     def upload(self) -> None:
@@ -440,38 +543,57 @@ class SmartScaleApp:
                                           filetypes=[("Images", "*.jpg *.jpeg *.png *.heic *.heif"), ("All files", "*.*")])
         if path:
             try:
-                self.set_image(load_image_file(path))
+                self.set_image(load_image_file(path), source="upload")
             except ValueError as e:
                 messagebox.showerror("Invalid image", str(e))
 
-    def set_image(self, img: Image.Image) -> None:
-        self.image, self.live = img, False
+    def _invalidate(self) -> None:
+        """Image/region/settings changed: no old prediction, comparison or confirmation remains."""
+        self.store.clear()
+        self.compare_rows, self.compare_key = None, None
+        self.confirmed_id = None
+        self._close_diag()
+
+    def set_image(self, img: Image.Image, source: str = "upload") -> None:
+        self.image, self.image_source, self.live = img, source, False
         self.manual_regions.clear()
         self._auto_regions, self._auto_ok = [], True
         self.store.new_image()
-        self.camera_msg.config(text=f"Image ready ({img.width}×{img.height}). The whole image is analysed.", fg=ui.MUTED)
+        self._invalidate()
+        self.camera_msg.config(text=f"Image ready ({img.width}×{img.height} px).", fg=ui.MUTED)
         self.on_mode(clear=False)
-        self.refresh_all()
 
     def reset_image(self) -> None:
-        self.image = None
+        self.image, self.image_source = None, ""
         self.manual_regions.clear()
         self._auto_regions = []
         self.store.new_image()
+        self._invalidate()
         self.live = self.camera.running
-        self.camera_msg.config(text="Camera live" if self.live else "Camera off", fg=ui.MUTED)
+        self.camera_msg.config(text="Camera live. Press Capture to freeze a frame." if self.live else
+                               "Camera off. Press Start Camera or Upload Image.", fg=ui.MUTED)
         self.refresh_all()
 
     def draw_view(self) -> None:
         if self.live and self.image is None:
             return
-        boxes = None
-        if self.image is not None:
-            boxes = (self.manual_regions if self.mode == "manual" else [r.box for r in self._auto_regions]
-                     if self.mode == "auto" else None)
         self.canvas.draw_enabled = self.mode == "manual" and self.image is not None
-        self.canvas.show(self.image, boxes=boxes,
-                         message="No image.\nStart the camera and press Capture, or Upload Image.")
+        if self.image is None:
+            self.canvas.show(None, message="No image.\nStart the camera and press Capture, or Upload Image.")
+            return
+        badge = ("CAPTURED" if self.image_source == "camera" else "UPLOADED", ui.ACCENT)
+        if self.mode == "single":
+            self.canvas.show(self.image, whole_input=True, badge=badge,
+                             note=f"Model input: the whole image ({self.image.width}×{self.image.height}), {INPUT_NOTE}.")
+        elif self.mode == "manual":
+            n = len(self.manual_regions)
+            self.canvas.show(self.image, boxes=self.manual_regions, badge=badge,
+                             note=("Drag on the image to draw a rectangle." if n == 0 else
+                                   f"Model input: {n} selected rectangle(s), each classified separately."))
+        else:
+            padded = [pad_box(r.box, self.params.padding_frac, self.image.size) for r in self._auto_regions]
+            self.canvas.show(self.image, boxes=padded, badge=badge,
+                             note=f"Model input: {len(padded)} detected region(s) with {100 * self.params.padding_frac:.0f} % padding.")
 
     def capture_background(self) -> None:
         frame = self.camera.latest() if self.camera.running else None
@@ -490,17 +612,14 @@ class SmartScaleApp:
     # ================================================================== modes / regions
     def on_mode(self, clear: bool = True) -> None:
         notes = {"single": "Single Product: the whole image is classified as one product.",
-                 "auto": "EXPERIMENTAL automatic extraction (OpenCV). Needs a plain background; each region is "
-                         "classified separately.",
-                 "manual": "MANUAL REGION SELECTION: drag on the image to draw boxes; each box is classified separately."}
+                 "auto": "Experimental: OpenCV finds regions on a plain background; each region is classified separately.",
+                 "manual": "Manual Regions: drag rectangles on the captured image. Frame vs crop compares the whole "
+                           "frame with ONE rectangle (diagnostic only)."}
         self.mode_note.config(text=notes[self.mode])
-        if self.mode == "manual":
-            self.manual_row.grid()
-        else:
-            self.manual_row.grid_remove()
+        (self.manual_row.grid() if self.mode == "manual" else self.manual_row.grid_remove())
         if self.mode == "auto" and self.image is not None:
             self.run_detection()
-        self.store.clear()
+        self._invalidate()
         self.refresh_all()
 
     def run_detection(self) -> None:
@@ -514,9 +633,9 @@ class SmartScaleApp:
     def on_params(self) -> None:
         self.params = DetectionParams(sensitivity=self.sens_var.get(), min_area_frac=self.area_var.get() / 100,
                                       padding_frac=self.pad_var.get() / 100, split_touching=self.split_var.get())
-        self.store.clear()
         if self.mode == "auto" and self.image is not None:
             self.run_detection()
+        self._invalidate()
         self.refresh_all()
 
     def add_manual_region(self, c0, c1) -> None:
@@ -527,34 +646,55 @@ class SmartScaleApp:
             self.camera_msg.config(text="Region too small or outside the image: ignored.", fg=ui.AMBER)
             return
         self.manual_regions.append(box)
+        self._invalidate()
         self.refresh_all()
 
     def remove_last_region(self) -> None:
         if self.manual_regions:
             self.manual_regions.pop()
+            self._invalidate()
             self.refresh_all()
 
     def clear_regions(self) -> None:
         self.manual_regions.clear()
+        self._invalidate()
         self.refresh_all()
 
     # ================================================================== product and weight
     def select_product(self, name: str) -> None:
+        """Only the decision and the price change; the network's prediction is reused as it is."""
         self.selected = name
-        self.refresh_all()                                    # reuses the stored prediction if still valid
+        self.refresh_all()
 
     def on_model(self) -> None:
+        self._close_diag()
+        self.confirmed_id = None
         self.refresh_all()
 
     def apply_manual_weight(self) -> None:
         try:
             grams = parse_weight_g(self.weight_entry.get())
         except ValueError as e:
+            self.scale.clear_manual()                       # an invalid value never keeps the old total
             self.weight_error.config(text=str(e))
+            self.refresh_all()
             return
         self.weight_error.config(text="")
         self.scale.set_manual(grams)
         self.refresh_all()
+
+    def on_weight_typing(self, _event=None) -> None:
+        """Editing an applied weight withdraws it until Apply Weight is pressed again."""
+        if self.scale.manual_g is None:
+            return
+        try:
+            same = parse_weight_g(self.weight_entry.get()) == self.scale.manual_g
+        except ValueError:
+            same = False
+        if not same:
+            self.scale.clear_manual()
+            self.weight_error.config(text="Weight changed — press Apply Weight to use the new value.")
+            self.refresh_all()
 
     def reset_weight(self) -> None:
         self.scale.reset_weight()
@@ -563,18 +703,21 @@ class SmartScaleApp:
         self.refresh_all()
 
     def on_source(self) -> None:
-        """Manual / Trackpad selector: the trackpad helper runs only while 'Trackpad' is selected."""
-        self.scale_msg.config(text="")
-        if self.source_var.get() == "Trackpad":
+        """Manual / Trackpad. A real change drops the previous manual or locked weight (calibration kept);
+        the trackpad helper runs only while 'Trackpad' is selected."""
+        wanted = "trackpad" if self.source_var.get() == "Trackpad" else "manual"
+        changed = self.scale.set_mode(wanted)
+        if changed:
+            self.weight_entry.delete(0, "end")
+            self.scale_msg.config(text="")
+        if wanted == "trackpad":
             self.manual_frame.grid_remove()
             self.track_frame.grid()
             self.scale.set_sensor_enabled(True)
             if not self.reader.start():
                 self.scale.set_sensor_enabled(False)
-                self.source_var.set("Manual")
-                self.manual_frame.grid()
-                self.track_frame.grid_remove()
-                self.scale_msg.config(text=f"Trackpad sensor unavailable: {self.reader.error or 'helper failed'}. Use manual weight.")
+                self.scale_msg.config(text=f"Trackpad sensor unavailable: {self.reader.error or 'helper failed'}. "
+                                           "Switch to Manual to type a weight.")
         else:
             self.reader.stop()
             self.scale.set_sensor_enabled(False)
@@ -583,10 +726,14 @@ class SmartScaleApp:
         self.refresh_all()
 
     def tare(self) -> None:
+        if self.scale.mode != "trackpad":
+            return
         self.scale_msg.config(text=self.scale.tare())
-        self.refresh_header()
+        self.refresh_all()
 
     def lock_weight(self) -> None:
+        if self.scale.mode != "trackpad":
+            return
         self.scale_msg.config(text=self.scale.lock())
         self.refresh_all()
 
@@ -602,23 +749,22 @@ class SmartScaleApp:
             pass
         if changed:
             self.refresh_weight(decision=False)
-        self.root.after(80, self._tick_scale)
+        self._schedule("scale", 80, self._tick_scale)
 
     def open_calibration(self) -> None:
         if not self.scale.sensor_enabled:
-            messagebox.showinfo("Calibration", "Enable the experimental trackpad scale first.")
+            messagebox.showinfo("Calibration", "Select Trackpad first (the sensor must be running).")
             return
         win = tk.Toplevel(self.root, bg=ui.PANEL, padx=16, pady=12)
         win.title("Calibrate trackpad scale")
-        text = ("Calibration needs a REAL object of known mass (e.g. a sealed 100 g weight or a calibrated item).\n\n"
+        text = ("Calibration needs a REAL object of known mass (e.g. a sealed 100 g item).\n\n"
                 "1. Rest one finger lightly, keep it still, press Zero / Tare.\n"
-                "2. Keep the finger there and gently place the reference object on the trackpad.\n"
-                "3. Wait for 'Stable reading', enter the true mass in grams, press Add measurement.\n"
-                "4. Repeat with other masses if you have them, then press Apply calibration.\n\n"
-                + SCALE_WARNING)
-        tk.Label(win, text=text, bg=ui.PANEL, fg=ui.NAVY, justify="left", font=(ui.FONT, 12)).pack(anchor="w")
+                "2. Keep the finger there and gently place the reference object.\n"
+                "3. Wait for a stable reading, enter the true mass in grams, press Add measurement.\n"
+                "4. Optionally repeat with other masses, then press Apply calibration.\n\n" + SCALE_WARNING)
+        tk.Label(win, text=text, bg=ui.PANEL, fg=ui.TEXT, justify="left", font=(ui.FONT, 12)).pack(anchor="w")
         pairs: list[tuple[float, float]] = []
-        entry = tk.Entry(win, width=10, font=(ui.FONT, 14))
+        entry = tk.Entry(win, width=10, font=(ui.FONT, 14), bg=ui.PANEL, fg=ui.TEXT, insertbackground=ui.TEXT)
         entry.pack(anchor="w", pady=6)
         info = tk.Label(win, text="No measurements yet.", bg=ui.PANEL, fg=ui.MUTED, font=(ui.FONT, 11))
         info.pack(anchor="w")
@@ -629,7 +775,7 @@ class SmartScaleApp:
                 if self.scale.raw is None or not self.scale.detector.stable:
                     raise ValueError("Reading is not stable (or no finger contact).")
                 pairs.append((mass, self.scale.raw))
-                info.config(text=f"{len(pairs)} measurement(s): " + ", ".join(f"{m:g} g" for m, _ in pairs), fg=ui.NAVY)
+                info.config(text=f"{len(pairs)} measurement(s): " + ", ".join(f"{m:g} g" for m, _ in pairs), fg=ui.TEXT)
             except ValueError as e:
                 info.config(text=str(e), fg=ui.RED)
 
@@ -645,7 +791,7 @@ class SmartScaleApp:
         def reset():
             self.scale.reset_calibration()
             pairs.clear()
-            info.config(text="Calibration reset.", fg=ui.NAVY)
+            info.config(text="Calibration reset.", fg=ui.TEXT)
             self.refresh_all()
 
         row = tk.Frame(win, bg=ui.PANEL)
@@ -669,6 +815,8 @@ class SmartScaleApp:
             self.run_detection()
         regions = self._regions_for_mode()
         key = self._key()
+        self.verify_id += 1
+        self.confirmed_id = None
         if self._model_ready():
             pad = self.params.padding_frac if self.mode == "auto" else 0.0
             self.banner.set(None, "Analysing…")
@@ -676,11 +824,15 @@ class SmartScaleApp:
             try:
                 preds = classify_regions(self.registry.predictor(self.exp), self.image, regions, pad)
             except Exception as e:                                # noqa: BLE001
-                self.banner.set(None, f"Model error: {type(e).__name__}. Switch to preview or check the checkpoint.")
+                self.store.clear()
+                self.refresh_all()
+                self.banner.set(None, f"Model unavailable ({type(e).__name__}: {e}). No prediction is shown.")
                 return
-            self.store.put(key, {"preds": preds, "seg_ok": self._auto_ok if self.mode == "auto" else True})
+            self.store.put(key, {"preds": preds, "seg_ok": self._auto_ok if self.mode == "auto" else True,
+                                 "verify_id": self.verify_id})
         else:
-            self.store.put(key, {"preds": None, "n_regions": len(regions), "seg_ok": self._auto_ok})
+            self.store.put(key, {"preds": None, "n_regions": len(regions), "seg_ok": self._auto_ok,
+                                 "verify_id": self.verify_id})
         self.refresh_all()
 
     def _regions_for_mode(self) -> list[Region]:
@@ -690,40 +842,157 @@ class SmartScaleApp:
             return self._auto_regions
         return [Region(b, source="manual") for b in self.manual_regions]
 
+    def _input_description(self) -> str:
+        if self.image is None:
+            return "Input: no image yet."
+        size = f"{self.image.width}×{self.image.height} px"
+        if self.mode == "single":
+            return f"Input: the whole frame ({size}) — {INPUT_NOTE}."
+        if self.mode == "manual":
+            boxes = "; ".join(f"#{i} ({b[0]},{b[1]})–({b[2]},{b[3]})" for i, b in enumerate(self.manual_regions, 1))
+            return f"Input: {len(self.manual_regions)} selected rectangle(s) of the {size} frame {boxes}".strip() + "."
+        return (f"Input: {len(self._auto_regions)} automatically detected region(s) of the {size} frame, "
+                f"{100 * self.params.padding_frac:.0f} % padding.")
+
+    # ------------------------------------------------------------------ compare all models
+    def _compare_input(self) -> tuple[Image.Image, str]:
+        if self.mode == "manual" and len(self.manual_regions) == 1:
+            b = self.manual_regions[0]
+            return self.image.crop(b), f"rectangle {b[2] - b[0]}×{b[3] - b[1]}"
+        return self.image, f"whole frame {self.image.width}×{self.image.height}"
+
+    def _compare_sig(self) -> tuple:
+        return (self.store.image_version, self.mode, self._region_sig(), self._params_sig())
+
     def compare_models(self) -> None:
+        if self.image is None:
+            self.compare_rows, self.compare_key = [], None
+            self.compare_input.config(text="Capture or upload an image first.")
+            self._render_compare()
+            return
+        img, what = self._compare_input()
+        rows = []
+        for exp in EXPERIMENTS:
+            row = {"exp": exp, "input": what, "pred": None, "seed": "—", "note": ""}
+            if self.forced_preview:
+                row["note"] = "preview mode"
+            elif exp in self.registry.missing:
+                row["note"] = "checkpoint missing"
+            elif exp not in self.registry.entries:
+                row["note"] = "not available"
+            else:
+                try:
+                    row["pred"] = self.registry.predictor(exp).predict(img)      # the same image for every model
+                    row["seed"] = self.registry.entries[exp]["seed"]
+                except Exception as e:                                           # noqa: BLE001
+                    row["note"] = f"error: {type(e).__name__}"
+            rows.append(row)
+        self.compare_rows, self.compare_key = rows, self._compare_sig()
+        self.compare_input.config(text=f"Input for all models: {what}" +
+                                  (" (one rectangle selected)" if "rectangle" in what else ""))
+        self._render_compare()
+
+    def _render_compare(self) -> None:
         for i in self.compare_tree.get_children():
             self.compare_tree.delete(i)
-        if self.image is None:
-            self.compare_tree.insert("", "end", values=("—", "Capture or upload an image first", "", "", "", ""))
-            return
-        weight = self.scale.weight_g
-        for exp in EXPERIMENTS:
-            if self.preview or exp not in self.registry.entries:
-                self.compare_tree.insert("", "end", values=(LABELS[exp], "Model not trained", "unavailable",
-                                                            "unavailable", "Verification disabled", "—"))
+        for r in self.compare_rows or []:
+            p = r["pred"]
+            if p is None:
+                self.compare_tree.insert("", "end", values=(LABELS[r["exp"]], r["seed"], r["input"], r["note"] or "—",
+                                                            "—", "—", "—", "—", "—"))
                 continue
-            p = self.registry.predictor(exp).predict(self.image)             # same image for every model
-            d = decide(self.selected, [RegionResult(p["predicted_product"], p["calibrated_confidence"], p["threshold"])], weight)
-            self.compare_tree.insert("", "end", values=(LABELS[exp], p["predicted_product"].capitalize(),
-                                                        f"{p['raw_confidence']:.3f}", f"{p['calibrated_confidence']:.3f}",
-                                                        d.status or "n/a (select product, weight)", f"{p['latency_ms']:.1f} ms"))
+            d = decide(self.selected, [RegionResult(p["predicted_product"], p["calibrated_confidence"], p["threshold"])],
+                       self.scale.weight_g)
+            self.compare_tree.insert("", "end", values=(
+                LABELS[r["exp"]], r["seed"], r["input"], p["predicted_product"].capitalize(),
+                pct(p['raw_confidence']), pct(p['calibrated_confidence']),
+                f"{p['threshold']:.2f}", (d.status or "needs product + weight").replace("_", " "),
+                f"{p['latency_ms']:.0f} ms"))
+
+    # ------------------------------------------------------------------ frame vs crop (diagnostic)
+    def frame_vs_crop_problem(self) -> str:
+        if self.image is None or self.live:
+            return "Capture (or upload) one frame first."
+        if self.mode != "manual" or len(self.manual_regions) != 1:
+            return "Manual Regions: draw exactly ONE rectangle around the product."
+        if not self._model_ready():
+            return "The active model is not available (preview mode or missing checkpoint)."
+        return ""
+
+    def open_frame_vs_crop(self) -> dict | None:
+        problem = self.frame_vs_crop_problem()
+        if problem:
+            self.camera_msg.config(text="Frame vs crop: " + problem, fg=ui.AMBER)
+            return None
+        res = frame_vs_crop(self.registry.predictor(self.exp), self.image, self.manual_regions[0])
+        self._show_diag(res)
+        return res
+
+    def _close_diag(self) -> None:
+        if self._diag_window is not None:
+            try:
+                self._diag_window.destroy()
+            except tk.TclError:
+                pass
+            self._diag_window = None
+
+    def _show_diag(self, res: dict) -> None:
+        self._close_diag()
+        win = tk.Toplevel(self.root, bg=ui.BG, padx=14, pady=12)
+        self._diag_window = win
+        win.title("Frame vs crop — diagnostic (no transaction change, nothing saved)")
+        info = self.registry.entries[self.exp]
+        self._label(win, f"Same model for both: {LABELS[self.exp]} · seed {info['seed']} · frozen temperature and "
+                         "threshold. The selected product is not passed to the model.", 12, ui.TEXT).grid(
+            row=0, column=0, columnspan=2, sticky="w")
+        photos = []
+        x0, y0, x1, y1 = res["box"]
+        titles = {"frame": f"Whole frame  {res['frame']['size'][0]}×{res['frame']['size'][1]} px",
+                  "crop": f"Selected rectangle  ({x0},{y0})–({x1},{y1}),  {x1 - x0}×{y1 - y0} px"}
+        for col, key in enumerate(("frame", "crop")):
+            r = res[key]
+            card = ui.Card(win, titles[key])
+            card.grid(row=1, column=col, sticky="nsew", padx=(0, 8) if col == 0 else 0, pady=8)
+            thumb = r["image"].copy()
+            thumb.thumbnail((360, 270))
+            ph = ImageTk.PhotoImage(thumb)
+            photos.append(ph)
+            tk.Label(card, image=ph, bg=ui.PANEL).grid(row=1, column=0, pady=6)
+            self._label(card, f"Prediction: {r['predicted'].capitalize()}", 14, ui.AI, bold=True).grid(row=2, column=0, sticky="w")
+            self._label(card, f"Raw confidence {pct(r['raw_confidence'])}   ·   "
+                              f"Calibrated {pct(r['calibrated_confidence'])}", 12).grid(row=3, column=0, sticky="w")
+            self._label(card, "Top 3: " + ",  ".join(f"{n} {pct(p)}" for n, p in r["top3"]), 12).grid(
+                row=4, column=0, sticky="w")
+        win._photos = photos                                     # keep references (in memory only)
+        self._label(win, "Checks: class order apple, banana, orange, tomato, cucumber (from the checkpoint, verified at "
+                         "load) · camera frames converted BGR → RGB · same letterbox 224 + ImageNet normalisation as the "
+                         "research. This comparison is not part of the scientific results.", 10, ui.MUTED,
+                    wraplength=760).grid(row=2, column=0, columnspan=2, sticky="w")
+        ui.Btn(win, "Close", win.destroy, font_size=11).grid(row=3, column=1, sticky="e", pady=(8, 0))
+
+    # ------------------------------------------------------------------ confirmation and history
+    def can_confirm(self) -> bool:
+        stored = self.store.get(self._key()) if self.image is not None else None
+        return bool(stored and stored.get("preds") and self.current_decision.status is not None
+                    and self.confirmed_id != stored.get("verify_id"))
 
     def confirm(self) -> None:
-        stored = self.store.get(self._key())
-        if not stored or not stored.get("preds") or self.current_decision.status is None:
-            messagebox.showinfo("Confirm", "Nothing verified to confirm yet.")
+        stored = self.store.get(self._key()) if self.image is not None else None
+        if not self.can_confirm():
+            if stored and self.confirmed_id == stored.get("verify_id"):
+                self.banner.set(self.current_decision.status, "Already confirmed. Press New Transaction for the next customer.")
             return
         preds, d = stored["preds"], self.current_decision
         ps = price_summary(self.selected, self._single_prediction(preds), self.scale.weight_g, self.prices)
-        added = self.history.add(self.result_id, {
+        added = self.history.add(stored["verify_id"], {
             "selected": self.selected, "predicted": ", ".join(sorted({p["predicted_product"] for p in preds})),
             "weight_g": round(self.scale.weight_g, 1), "weight_source": self.scale.source,
             "selected_total": self.m(ps["selected_total"]),
-            "potential_difference": self.m(ps["difference"]),
+            "potential_difference": money_difference(ps["difference"], self.prices.currency, self.prices.display_currency),
             "decision": d.status, "model": self.exp, "confidence": f"{min(p['calibrated_confidence'] for p in preds):.3f}"})
-        if not added:
-            messagebox.showinfo("Confirm", "This verification result was already added to the history.")
-        self.refresh_history()
+        if added:
+            self.confirmed_id = stored["verify_id"]
+        self.refresh_all()
 
     def new_transaction(self) -> None:
         """Clear image, product, weight and results for the next customer (history is kept)."""
@@ -735,85 +1004,100 @@ class SmartScaleApp:
         self.refresh_all()
 
     def clear_history(self) -> None:
+        if self.history.rows and not messagebox.askyesno("Clear history", "Remove all confirmed demo transactions?"):
+            return
         self.history.clear()
         self.refresh_history()
 
-    def export_history(self) -> None:
+    def export_history(self) -> Path | None:
         if not self.history.rows:
-            messagebox.showinfo("Export", "History is empty.")
-            return
+            self.export_label.config(text="History is empty — nothing to export.")
+            return None
         path = self.history.export_csv(HISTORY_DIR)
-        messagebox.showinfo("Export", f"Saved to demo/local/{path.name} (git-ignored; no photographs, no personal data).")
+        self.export_label.config(text=f"Saved demo/local/{path.name} (table only, no images).")
+        return path
 
     # ================================================================== rendering
-    current_decision = None
-
     def _single_prediction(self, preds) -> str | None:
         names = {p["predicted_product"] for p in preds}
         return next(iter(names)) if len(names) == 1 else None
 
     def refresh_all(self) -> None:
+        if self.closing:
+            return
         self.draw_view()
-        self.refresh_header()
         self.refresh_weight(decision=True)
-        self.refresh_research()
+        self.refresh_research()                      # loads the active model once (cached)
         self.refresh_history()
-        for n, b in self.product_buttons.items():
-            sel = n == self.selected
-            b.set_style("selected" if sel else "secondary")
+        self.refresh_header()
 
     def refresh_header(self) -> None:
         cam = self.camera
-        self.chips["Camera"].set("on" if cam.running else ("error" if cam.error else "off"),
-                                 ui.GREEN if cam.running else (ui.RED if cam.error else ui.GRAY))
+        self.chips["Camera"].set("live" if cam.running else ("error" if cam.error else "off"),
+                                 ui.RED if cam.running else (ui.AMBER if cam.error else ui.GRAY))
         if cam.error:
             self.camera_msg.config(text=cam.error, fg=ui.RED)
         self.camera_btn.config(text="Stop Camera" if cam.running else "Start Camera")
         self.camera_btn.set_style("secondary" if cam.running else "primary")
-        self.chips["Scale"].set(self.scale.source, ui.GREEN if self.scale.source == "TRACKPAD" else
-                                ui.BLUE if self.scale.source == MANUAL else ui.GRAY)
+        state = self.scale.display_state()
+        self.chips["Scale"].set(state.lower(), ui.GREEN if state in (LOCKED, "MANUAL") and self.scale.weight_g
+                                else ui.AMBER if state in (RAW, LIVE) else ui.GRAY)
         if self.preview:
-            self.chips["Model"].set("not trained", ui.AMBER)
-            self.chips["Mode"].set("PREVIEW", ui.AMBER)
+            self.chips["Model"].set("preview", ui.AMBER)
             self.chips["Device"].set("—", ui.GRAY)
+            self.preview_note.config(text="PREVIEW — AI predictions are off" if self.forced_preview else
+                                     "PREVIEW — " + (self.registry.problem or "models unavailable")[:90])
         else:
-            self.chips["Model"].set(self.exp if self._model_ready() else "unavailable", ui.GREEN if self._model_ready() else ui.RED)
-            self.chips["Mode"].set("TRAINED", ui.GREEN)
-            dev = str(self.registry.predictor(self.exp).device) if self._model_ready() and self.exp in self.registry._loaded else "—"
-            self.chips["Device"].set(dev, ui.BLUE)
+            ready = self._model_ready()
+            seed = self.registry.entries[self.exp]["seed"] if ready else ""
+            self.chips["Model"].set(f"{self.exp} · seed {seed}" if ready else f"{self.exp} missing",
+                                    ui.GREEN if ready else ui.RED)
+            dev = str(self.registry._loaded[self.exp].device) if ready and self.exp in self.registry._loaded else "—"
+            self.chips["Device"].set(dev, ui.HEADER_SUB if dev != "—" else ui.GRAY)
+            self.preview_note.config(text="")
 
     def refresh_weight(self, decision: bool) -> None:
         s = self.scale
         w = s.weight_g
-        if w is not None:
-            self.weight_label.config(text=f"{w:,.1f} g")
+        state = s.display_state()
+        if s.mode == "manual":
+            self.weight_label.config(text=f"{w:,.1f} g" if w is not None else "— g", fg=ui.TEXT)
+            self.source_label.set("MANUAL" if w is not None else "NO WEIGHT", ui.ACCENT if w is not None else ui.GRAY)
+            self.weight_state.config(text="" if w is not None else "Type the weight in grams and press Apply Weight.")
         else:
             live = s.live_grams()
-            if live is not None:
-                self.weight_label.config(text=f"{live:,.1f} g (live)")
-            elif s.raw is not None:
-                self.weight_label.config(text=f"raw {s.raw:.1f}")          # uncalibrated: NOT grams
+            if state == LOCKED:
+                text, colour, badge, msg = f"{w:,.1f} g", ui.TEXT, (LOCKED, ui.GREEN), "Weight locked. Clear it with New Transaction."
+            elif state == LIVE:
+                text, colour, badge, msg = f"{live:,.1f} g", ui.MUTED, (LIVE, ui.AMBER), "Live reading — press ⌘L to lock (live values are not priced)."
+            elif state == RAW:
+                text, colour, badge = f"raw {s.raw:.1f}", ui.MUTED, (RAW, ui.AMBER)
+                msg = ("Not zeroed — press ⌘T with one finger resting." if not s.zeroed else
+                       "Not calibrated — grams appear only after calibration with a known mass.")
+            elif state == NO_CONTACT:
+                text, colour, badge, msg = "— g", ui.MUTED, (NO_CONTACT, ui.GRAY), "Sensor found, no contact. Rest one finger lightly on the trackpad."
             else:
-                self.weight_label.config(text="— g")
-        colour = {"TRACKPAD": ui.GREEN, "MANUAL": ui.BLUE, "UNAVAILABLE": ui.GRAY}[s.source]
-        self.source_label.config(text=s.source, bg=colour)
+                text, colour, badge, msg = "— g", ui.MUTED, (NO_SENSOR, ui.GRAY), "No sensor signal (helper not running or no Force Touch trackpad)."
+            self.weight_label.config(text=text, fg=colour)
+            self.source_label.set(*badge)
+            self.weight_state.config(text=msg)
         self.weight_var.set(f"{w:,.1f} g" if w is not None else "—")
-        self.sensor_status.config(text=f"Sensor: {s.status()}")
-        if s.last_raw is not None:
-            self.raw_label.config(text=f"Raw sensor reading: {s.last_raw:.2f}" + ("" if s.touches else "  (no touch)"))
-        else:
-            self.raw_label.config(text="Raw sensor reading: —")
-        self.verify_btn.set_enabled(True)
+        self.raw_label.config(text=f"Raw sensor reading: {s.last_raw:.2f}" + ("" if s.touches else "  (no contact)")
+                              if s.last_raw is not None else "Raw sensor reading: —")
         if decision:
             self.refresh_decision()
+        else:
+            self.refresh_header()
 
     def refresh_decision(self) -> None:
         stored = self.store.get(self._key()) if self.image is not None else None
         sel = self.selected
+        for n, b in self.product_buttons.items():
+            b.set_style("selected" if n == sel else "secondary")
         self.price_vars["Selected product"].set(sel.capitalize() if sel else "—")
         self.price_vars["Price per kg"].set(self.m(self.prices.per_kg[sel]) if sel else "—")
-        self.price_note.config(text="DEMO prices are simulated placeholders; amounts are model-based estimates."
-                               if self.prices.simulated else "Amounts are model-based estimates.")
+        self.price_note.config(text="DEMO prices are placeholders from configs/prices.yaml, not real store prices."
+                               if self.prices.simulated else "Prices from configs/prices.yaml.")
         weight = self.scale.weight_g
         preds = stored.get("preds") if stored else None
         pred_name = self._single_prediction(preds) if preds else None
@@ -822,34 +1106,51 @@ class SmartScaleApp:
         self.price_vars["Selected total"].set(self.m(ps["selected_total"]))
         self.price_vars["Predicted product price"].set(self.m(self.prices.per_kg[pred_name]) if pred_name else "—")
         self.price_vars["Predicted total"].set(self.m(ps["predicted_total"]))
-        self.price_vars["Potential difference"].set(
-            "—" if ps["difference"] is None else f"{self.m(abs(ps['difference']))} ({ps['kind']})")
-        self.result_id += 1
+        diff_text = money_difference(ps["difference"], self.prices.currency, self.prices.display_currency)
+        self.price_vars["Potential difference"].set("—" if ps["difference"] is None else f"{diff_text} ({ps['kind']})")
+        self.diff_label.config(text="Difference vs AI result: —" if ps["difference"] is None else
+                               f"Difference vs AI result: {diff_text} ({ps['kind']})")
+        self.predicted_price_label.config(
+            text="AI-based estimate: —" if not pred_name else
+            f"AI-based estimate: {pred_name.capitalize()} at {self.m(self.prices.per_kg[pred_name])}/kg → "
+            f"{self.m(ps['predicted_total'])}")
+        for n, mark in self.ai_marks.items():
+            mark.config(text="▲ AI result" if preds and n in {p["predicted_product"] for p in preds} else " ")
+        self.selection_label.config(text=f"Your selection: {sel.capitalize()} (green)  ·  AI result: blue marker"
+                                    if sel else "Tap the product you put on the scale.")
         for v in self.metric_vars.values():
             v.set("—")
         self.bars.show(None)
         self.region_text.config(text="")
-        self.diff_label.config(text="" if ps["difference"] is None else
-                               f"Potential price difference: {self.m(abs(ps['difference']))} ({ps['kind']})")
+        self.input_label.config(text=self._input_description())
         self.current_decision = decide(None, [], None)
+        try:
+            self._fill_decision(stored, preds, sel, weight)
+        finally:
+            self.confirm_btn.set_enabled(self.can_confirm())
+            self.confirm_btn.set_style("primary" if self.can_confirm() else "secondary")
+            if stored and self.confirmed_id is not None and self.confirmed_id == stored.get("verify_id"):
+                self.diff_label.config(text=self.diff_label.cget("text") + "   ·   Confirmed and added to History.")
+
+    def _fill_decision(self, stored, preds, sel, weight) -> None:
         if stored is None:
-            self.detect_label.config(text="Detected product: —")
+            self.detect_label.config(text="AI result: —", fg=ui.MUTED)
             if self.image is None:
                 self.banner.set(None, "Capture or upload an image, select a product and enter a weight.")
             else:
-                self.banner.set(None, "Press VERIFY PRODUCT (the image, model, mode or regions changed).")
-            self.metric_vars["Model"].set(LABELS[self.exp] + ("" if self._model_ready() else " (not trained)"))
+                self.banner.set(None, "Press Verify Product (the image, model, mode, regions or settings changed).")
+            self.metric_vars["Model"].set(LABELS[self.exp] + ("" if self._model_ready() else " (unavailable)"))
             return
         if preds is None:                                          # PREVIEW: honest, no fake prediction
-            self.metric_vars["Predicted product"].set("Model not trained — prediction unavailable")
+            self.metric_vars["Predicted product"].set("Model not loaded — prediction unavailable")
             for k in ["Raw confidence", "Calibrated confidence", "Frozen threshold", "Temperature"]:
                 self.metric_vars[k].set("unavailable")
-            self.metric_vars["Model"].set(LABELS[self.exp] + " (not trained)")
+            self.metric_vars["Model"].set(LABELS[self.exp] + " (not loaded)")
             n = stored["n_regions"]
             self.region_text.config(text=f"{n} region(s) extracted" if self.mode != "single" else "")
-            self.detect_label.config(text="Detected product: model not trained" +
-                                     (f"   ·   {n} region(s) found" if self.mode != "single" else ""))
-            self.banner.set(None, "PREVIEW MODE — verification disabled (model not trained)")
+            self.detect_label.config(text="AI result: model not loaded" +
+                                     (f"   ·   {n} region(s) found" if self.mode != "single" else ""), fg=ui.MUTED)
+            self.banner.set(None, "PREVIEW MODE — verification disabled (no AI prediction).")
             return
         results = [RegionResult(p["predicted_product"], p["calibrated_confidence"], p["threshold"], p["region_id"]) for p in preds]
         d = decide(sel, results, weight, stored["seg_ok"])
@@ -858,38 +1159,56 @@ class SmartScaleApp:
         self.metric_vars["Predicted product"].set(", ".join(n.capitalize() for n in names) if preds else "none")
         if preds:
             first = min(preds, key=lambda p: p["calibrated_confidence"])
-            self.metric_vars["Raw confidence"].set(f"{first['raw_confidence']:.3f}")
-            self.metric_vars["Calibrated confidence"].set(f"{first['calibrated_confidence']:.3f}")
+            self.metric_vars["Raw confidence"].set(pct(first['raw_confidence']))
+            self.metric_vars["Calibrated confidence"].set(pct(first['calibrated_confidence']))
             self.metric_vars["Frozen threshold"].set(f"{first['threshold']:.2f}")
-            self.metric_vars["Inference latency"].set(f"{sum(p['latency_ms'] for p in preds):.1f} ms")
+            self.metric_vars["Inference latency"].set(f"{sum(p['latency_ms'] for p in preds):.0f} ms")
             info = self.registry.info(self.exp)
             self.metric_vars["Temperature"].set(f"{info['temperature']:.3f}")
             self.metric_vars["Device"].set(str(info["device"]))
             self.metric_vars["Model"].set(f"{info['label']} · seed {info['seed']}")
             if len(preds) == 1:
                 self.bars.show(preds[0]["probabilities"], preds[0]["predicted_product"])
-            self.detect_label.config(text="Detected product: " + ", ".join(n.capitalize() for n in names) +
-                                     f"   ·   Calibrated confidence: {100 * first['calibrated_confidence']:.1f}%")
+            where = "whole frame" if self.mode == "single" else f"{len(preds)} region(s)"
+            self.detect_label.config(text="AI result: " + ", ".join(n.capitalize() for n in names) +
+                                     f"   ·   {LABELS[self.exp]}   ·   calibrated confidence "
+                                     f"{pct(first['calibrated_confidence'])}   ·   input: {where}", fg=ui.AI)
         else:
-            self.detect_label.config(text="Detected product: none")
+            self.detect_label.config(text="AI result: no product region", fg=ui.MUTED)
         if len(preds) > 1 or self.mode != "single":
             self.region_text.config(text="\n".join(
-                f"Object {p['region_id']} — {p['predicted_product'].capitalize()} — {100 * p['calibrated_confidence']:.1f}%"
+                f"Object {p['region_id']} — {p['predicted_product'].capitalize()} — {pct(p['calibrated_confidence'])}"
                 + ("" if p["calibrated_confidence"] >= p["threshold"] else " (uncertain)") for p in preds))
-        self.banner.set(d.status, d.message + (f"\n{d.detail}" if d.detail else ""))
+        self.banner.set(d.status, d.message + (f"  {d.detail}" if d.detail else ""))
 
     def refresh_research(self) -> None:
+        if self.compare_rows is not None and self.compare_key != self._compare_sig():
+            self.compare_rows, self.compare_key = None, None          # image/region/settings changed
+            self.compare_input.config(text="")
+        self._render_compare()
+        exp = self.exp
         if self.preview or not self._model_ready():
-            self.research_info.config(text=f"{LABELS[self.exp]}\nModel not trained — no frozen temperature, threshold or "
-                                           "checkpoint yet.\n" + (self.registry.problem or ""))
+            why = (self.registry.missing.get(exp) or self.registry.problem or
+                   ("Started with --preview." if self.forced_preview else "Model unavailable."))
+            self.research_info.config(text=f"{LABELS[exp]}\nNo prediction can be shown: {why}")
+            self.threshold_note.config(text="")
             return
-        i = self.registry.info(self.exp)
+        try:
+            i = self.registry.info(exp)
+        except Exception as e:                                       # noqa: BLE001 (sha / class order / file)
+            self.research_info.config(text=f"{LABELS[exp]}\nCheckpoint refused: {type(e).__name__}: {e}")
+            self.threshold_note.config(text="")
+            return
         f1 = "n/a" if i["val_macro_f1"] is None else f"{i['val_macro_f1']:.3f}"
         self.research_info.config(text=(
-            f"{i['label']}   (architecture {i['architecture']}, run {i['run_id']}, seed {i['seed']})\n"
-            f"Trainable parameters: {i['parameters']:,}   Input size: {i['input_size']}×{i['input_size']}   Device: {i['device']}\n"
-            f"Temperature (frozen, validation): {i['temperature']:.3f}   Acceptance threshold (frozen): {i['threshold']:.2f}\n"
-            f"Demonstration seed chosen by best VALIDATION macro-F1: {f1}"))
+            f"{i['label']}  ·  run {i['run_id']}  ·  seed {i['seed']} (best validation macro-F1 {f1}, chosen before the test)\n"
+            f"Architecture {i['architecture']}  ·  {i['parameters']:,} trainable parameters  ·  input "
+            f"{i['input_size']}×{i['input_size']}  ·  device {i['device']}\n"
+            f"Frozen on validation data: temperature {i['temperature']:.3f}, acceptance threshold {i['threshold']:.2f}\n"
+            f"Checkpoint SHA-256 matches the evaluation freeze; class order: {i.get('class_order', ', '.join(CLASS_NAMES))}"))
+        self.threshold_note.config(text="Threshold 0.00: confidence-based rejection is disabled for this model (the frozen "
+                                        "validation rule accepted every image). Low confidence will NOT trigger Manual Review."
+                                   if i["threshold"] <= 0 else "")
 
     def refresh_history(self) -> None:
         for i in self.history_tree.get_children():
@@ -897,34 +1216,61 @@ class SmartScaleApp:
         for r in self.history.rows:
             self.history_tree.insert("", "end", values=(r["number"], r["time"], r["selected"], r["predicted"], r["weight_g"],
                                                         r["weight_source"], r["selected_total"], r["potential_difference"],
-                                                        r["decision"], r["model"], r["confidence"]))
+                                                        r["decision"].replace("_", " "), r["model"], r["confidence"]))
+        if self.history.rows:
+            self.history_empty.grid_remove()
+        else:
+            self.history_empty.grid()
         c = self.history.counts()
         self.history_summary.config(text=f"Approved {c['approved']}   ·   Mismatches {c['mismatch']}   ·   "
-                                         f"Manual reviews {c['manual_review']}   ·   Mixed-product warnings {c['mixed']}")
+                                         f"Manual reviews {c['manual_review']}   ·   Mixed products {c['mixed']}")
 
     # ================================================================== shutdown
     def shutdown(self) -> None:
-        """Release camera and sensor helper, remove all widgets (the Tk root stays alive)."""
+        """Release camera, sensor helper and timers; remove all widgets (the Tk root stays alive)."""
+        if self.closing:
+            return
         self.closing = True
+        for after_id in self._after.values():
+            try:
+                self.root.after_cancel(after_id)
+            except tk.TclError:
+                pass
+        self._after.clear()
         self.camera.stop()
         self.reader.stop()
+        self._close_diag()
+        try:
+            self.root.unbind_all("<MouseWheel>")
+        except tk.TclError:
+            pass
         for w in self.root.winfo_children():
             w.destroy()
 
     def close(self) -> None:
+        already = self.closing
         self.shutdown()
-        self.root.destroy()
+        if not already:
+            try:
+                self.root.destroy()
+            except tk.TclError:
+                pass
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="SmartScale AI desktop demo")
-    ap.add_argument("--preview", action="store_true", help="run without trained models (no AI predictions)")
+    ap.add_argument("--preview", action="store_true", help="run without AI predictions")
     ap.add_argument("--selftest", action="store_true", help="open the window, process events for 1 s, close")
     args = ap.parse_args(argv)
     root = tk.Tk()
     app = SmartScaleApp(root, preview=args.preview)
     if args.selftest:
-        root.after(1000, app.close)
+        def check_and_close():
+            print(f"selftest: window {root.winfo_width()}x{root.winfo_height()}, mode "
+                  f"{'preview' if app.preview else 'models'}, model {app.chips['Model'].value()}, "
+                  f"device {app.chips['Device'].value()}, camera {'on' if app.camera.running else 'off'}")
+            app.close()
+        root.after(1000, check_and_close)
     root.mainloop()
     return 0
 

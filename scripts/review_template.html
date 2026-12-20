@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Private photo review - smartphone test set</title>
+<style>
+  :root { --navy:#14213d; --blue:#2563eb; --line:#d9dee8; --bg:#f4f6fa; --amber:#b45309; --red:#b91c1c; --green:#15803d; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; background:var(--bg); color:var(--navy); }
+  header { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line); padding:10px 16px; }
+  header h1 { font-size:18px; margin:0 0 6px; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  button, select, input[type=text] { font:inherit; }
+  button { border:1px solid var(--line); background:#fff; border-radius:6px; padding:5px 10px; cursor:pointer; color:var(--navy); }
+  button.primary { background:var(--blue); color:#fff; border-color:var(--blue); }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .tab.on { background:var(--navy); color:#fff; }
+  .note { color:#4b5563; font-size:12px; }
+  main { padding:12px 16px 60px; }
+  section.group { background:#fff; border:1px solid var(--line); border-radius:10px; margin:0 0 14px; padding:10px; }
+  section.group h2 { font-size:15px; margin:0 0 8px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .lanes { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px; }
+  .lane h3 { font-size:13px; margin:0 0 6px; padding:4px 6px; background:#eef2f8; border-radius:6px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px,1fr)); gap:8px; }
+  .lane .cards { grid-template-columns:1fr; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:6px; background:#fff; }
+  .card.confirmed { border-color:var(--green); box-shadow:0 0 0 2px #bbf7d0 inset; }
+  .card.viewed .thumb { outline:2px solid #93c5fd; }
+  .thumb { width:100%; height:180px; object-fit:contain; background:#eef0f4; border-radius:6px; cursor:zoom-in; }
+  .id { font-weight:700; }
+  .ai { font-size:12px; color:#374151; margin:3px 0; }
+  .warn { font-size:12px; color:var(--amber); }
+  .priv { color:var(--red); font-weight:600; }
+  .row { display:grid; grid-template-columns:62px 1fr; gap:3px 4px; align-items:center; font-size:12px; margin-top:4px; }
+  .row select, .row input { width:100%; padding:2px; font-size:12px; }
+  .confirm { margin-top:5px; font-weight:600; font-size:12px; }
+  #modal { position:fixed; inset:0; background:rgba(10,15,30,.85); display:none; align-items:center; justify-content:center; z-index:10; }
+  #modal img { max-width:92vw; max-height:86vh; object-fit:contain; background:#222; }
+  #modal .cap { color:#fff; text-align:center; margin-top:6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Private review: smartphone test photographs <span class="note">(generated {{GENERATED}}; AI suggestions are provisional)</span></h1>
+  <div class="bar">
+    <span id="tabs"></span>
+    <span class="note" id="progress"></span>
+    <button class="primary" onclick="exportCsv()">Export decisions (CSV)</button>
+    <label class="note">Restore from export: <input type="file" accept=".csv" onchange="importCsv(this.files[0])"></label>
+  </div>
+  <div class="note">Click a photo to enlarge it (this marks it as viewed). Fill or copy the fields, then tick
+    <b>Confirmed by me</b>. "Confirm group" works only after every photo in the group was enlarged.
+    Decisions autosave in this browser; export the CSV and import it with
+    <code>python scripts/review_phone_photos.py import ~/Downloads/human_confirmation_export.csv</code>.</div>
+</header>
+<main id="main"></main>
+<div id="modal" onclick="this.style.display='none'"><div><img id="big" alt=""><div class="cap" id="bigcap"></div></div></div>
+<script>
+const DATA = /*DATA*/[];
+const CLASSES = {{CLASSES}};
+const LABELS = CLASSES.concat(["multiple_same_class","mixed_products","uncertain","unrelated","technical_issue"]);
+const KEY = "phone_review_v1";
+const FIELDS = ["human_label","human_lighting","human_packaging","human_object_id","human_series_id","human_dataset","human_reshoot","human_notes","human_confirmed","human_confirmed_at"];
+let state = JSON.parse(localStorage.getItem(KEY) || "{}");      // id -> {fields..., viewed}
+let tab = "classes";
+const byId = Object.fromEntries(DATA.map(d => [d.source_id, d]));
+function st(id) { return state[id] || (state[id] = {}); }
+function save() { localStorage.setItem(KEY, JSON.stringify(state)); progress(); }
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+const SECTIONS = {
+  classes: ["Primary candidates by class (A | B | C | D)", d => d.ai_proposed_dataset.startsWith("primary")],
+  groups:  ["Same-class groups", d => d.ai_proposed_dataset === "stress_same_class_group"],
+  mixed:   ["Mixed products", d => d.ai_proposed_dataset === "stress_mixed_products"],
+  review:  ["Review required", d => d.ai_proposed_dataset === "review_required"],
+  all:     ["All photos (capture order)", d => true],
+};
+function tabs() {
+  document.getElementById("tabs").innerHTML = Object.entries(SECTIONS).map(([k, [t, f]]) =>
+    `<button class="tab ${k===tab?"on":""}" onclick="tab='${k}';render()">${t} (${DATA.filter(f).length})</button>`).join(" ");
+}
+function opt(list, v) { return list.map(x => `<option ${x===v?"selected":""} value="${x}">${x||"-"}</option>`).join(""); }
+function card(d) {
+  const s = st(d.source_id);
+  const priv = d.ai_flags.includes("private_document");
+  return `<div class="card ${s.human_confirmed?"confirmed":""} ${s.viewed?"viewed":""}" id="c_${d.source_id}">
+    <img class="thumb" loading="lazy" src="thumbs/${d.source_id}.jpg" onclick="zoom('${d.source_id}')" alt="${d.source_id}">
+    <div><span class="id">${d.source_id}</span> <span class="note">#${d.capture_order} ${esc(d.original_filename)}</span></div>
+    <div class="ai">AI: <b>${esc(d.ai_suggested_label)}</b> (${esc(d.ai_product_classes)}, n=${esc(d.ai_object_count)}) ·
+      ${esc(d.ai_suggested_lighting)}/${esc(d.ai_suggested_packaging)} → ${esc(d.ai_suggested_condition)} ·
+      conf ${esc(d.ai_review_confidence)}<br>${esc(d.ai_background)}, ${esc(d.ai_angle)} ·
+      series ${esc(d.ai_series_candidate)||"-"} · object ${esc(d.ai_object_candidate)||"unassigned"}</div>
+    ${d.review_reasons ? `<div class="warn ${priv?"priv":""}">⚠ ${esc(d.review_reasons)}</div>` : ""}
+    ${d.ai_notes ? `<div class="note">${esc(d.ai_notes)}</div>` : ""}
+    <div class="row">
+      <span>Label</span><select onchange="setf('${d.source_id}','human_label',this.value)">${opt([""].concat(LABELS), s.human_label||"")}</select>
+      <span>Lighting</span><select onchange="setf('${d.source_id}','human_lighting',this.value)">${opt(["","normal","low"], s.human_lighting||"")}</select>
+      <span>Packaging</span><select onchange="setf('${d.source_id}','human_packaging',this.value)">${opt(["","none","transparent","other"], s.human_packaging||"")}</select>
+      <span>Dataset</span><select onchange="setf('${d.source_id}','human_dataset',this.value)">${opt(["","primary","same_class_group","mixed_products","exclude"], s.human_dataset||"")}</select>
+      <span>Object id</span><input type="text" placeholder="e.g. apple_01" value="${esc(s.human_object_id)}" onchange="setf('${d.source_id}','human_object_id',this.value.trim())">
+      <span>Series id</span><input type="text" placeholder="e.g. apple_01_s01" value="${esc(s.human_series_id)}" onchange="setf('${d.source_id}','human_series_id',this.value.trim())">
+      <span>Notes</span><input type="text" value="${esc(s.human_notes)}" onchange="setf('${d.source_id}','human_notes',this.value)">
+    </div>
+    <div class="bar" style="margin-top:4px">
+      <button onclick="copyAi(['${d.source_id}'])">Copy AI suggestion</button>
+      <label class="note"><input type="checkbox" ${s.human_reshoot?"checked":""} onchange="setf('${d.source_id}','human_reshoot',this.checked)"> re-shoot</label>
+    </div>
+    <label class="confirm"><input type="checkbox" ${s.human_confirmed?"checked":""} onchange="confirmOne('${d.source_id}',this.checked)"> Confirmed by me</label>
+  </div>`;
+}
+function setf(id, f, v) { st(id)[f] = v; save(); }
+function aiDataset(d) {
+  return d.ai_proposed_dataset.startsWith("primary") ? "primary" :
+         d.ai_proposed_dataset === "stress_same_class_group" ? "same_class_group" :
+         d.ai_proposed_dataset === "stress_mixed_products" ? "mixed_products" : "";
+}
+function copyAi(ids) {                                   // fills fields only; never confirms
+  for (const id of ids) {
+    const d = byId[id], s = st(id);
+    s.human_label = d.ai_suggested_label; s.human_lighting = d.ai_suggested_lighting === "uncertain" ? "" : d.ai_suggested_lighting;
+    s.human_packaging = d.ai_suggested_packaging === "uncertain" ? "" : d.ai_suggested_packaging;
+    s.human_dataset = aiDataset(d); s.human_series_id = s.human_series_id || "";
+  }
+  save(); render();
+}
+function confirmOne(id, on) {
+  const s = st(id);
+  if (on && !s.human_label) { alert(id + ": choose a label first"); render(); return; }
+  s.human_confirmed = on; s.human_confirmed_at = on ? new Date().toISOString() : ""; save();
+  document.getElementById("c_" + id).classList.toggle("confirmed", on);
+}
+function confirmGroup(ids) {
+  const notViewed = ids.filter(id => !st(id).viewed), noLabel = ids.filter(id => !st(id).human_label);
+  if (notViewed.length) { alert("Enlarge these photos first: " + notViewed.join(", ")); return; }
+  if (noLabel.length) { alert("Choose a label first for: " + noLabel.join(", ")); return; }
+  if (!confirm(`Confirm all ${ids.length} photos of this group as checked by you?`)) return;
+  const t = new Date().toISOString();
+  ids.forEach(id => { st(id).human_confirmed = true; st(id).human_confirmed_at = t; });
+  save(); render();
+}
+function zoom(id) {
+  st(id).viewed = true; save();
+  document.getElementById("c_" + id)?.classList.add("viewed");
+  document.getElementById("big").src = "thumbs/" + id + ".jpg";
+  const d = byId[id];
+  document.getElementById("bigcap").textContent = `${id}  #${d.capture_order}  ${d.original_filename}  AI: ${d.ai_suggested_label}, ${d.ai_suggested_lighting}/${d.ai_suggested_packaging}`;
+  document.getElementById("modal").style.display = "flex";
+}
+function groupHead(title, ids) {
+  const k = JSON.stringify(ids).replace(/"/g, "&quot;");
+  return `<h2>${esc(title)} <span class="note">${ids.length} photos</span>
+    <button onclick="copyAi(${k})">Copy AI suggestions to group</button>
+    <button class="primary" onclick="confirmGroup(${k})">Confirm group</button></h2>`;
+}
+function render() {
+  tabs();
+  const f = SECTIONS[tab][1], rows = DATA.filter(f), m = document.getElementById("main");
+  if (tab === "classes") {
+    m.innerHTML = CLASSES.map(c => {
+      const rs = rows.filter(d => d.ai_suggested_label === c);
+      const lane = (code, title) => `<div class="lane"><h3>${title} (${rs.filter(d => d.ai_suggested_condition === code).length})</h3>
+        <div class="cards">${rs.filter(d => d.ai_suggested_condition === code).map(card).join("")}</div></div>`;
+      const unc = rs.filter(d => d.ai_suggested_condition === "uncertain");
+      return `<section class="group">${groupHead(c.toUpperCase(), rs.map(d => d.source_id))}
+        <div class="lanes">${lane("A","A · normal, no bag")}${lane("B","B · normal, bag")}${lane("C","C · low, no bag")}${lane("D","D · low, bag")}</div>
+        ${unc.length ? `<h3>Condition unclear (${unc.length}) - please set lighting</h3><div class="cards">${unc.map(card).join("")}</div>` : ""}
+      </section>`;
+    }).join("");
+  } else {
+    m.innerHTML = `<section class="group">${groupHead(SECTIONS[tab][0], rows.map(d => d.source_id))}<div class="cards">${rows.map(card).join("")}</div></section>`;
+  }
+  progress();
+}
+function progress() {
+  const n = DATA.length, c = DATA.filter(d => st(d.source_id).human_confirmed).length, v = DATA.filter(d => st(d.source_id).viewed).length;
+  document.getElementById("progress").textContent = `Confirmed by you: ${c}/${n} · enlarged: ${v}/${n}`;
+}
+function csvCell(v) { v = String(v ?? ""); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function exportCsv() {
+  const lines = [["source_id"].concat(FIELDS).join(",")];
+  for (const d of DATA) { const s = st(d.source_id); lines.push([d.source_id].concat(FIELDS.map(f => f === "human_confirmed" || f === "human_reshoot" ? (s[f] ? "true" : "false") : s[f])).map(csvCell).join(",")); }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([lines.join("\n") + "\n"], {type: "text/csv"}));
+  a.download = "human_confirmation_export.csv"; a.click();
+}
+function parseCsv(text) {
+  const rows = []; let row = [], cur = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"' && text[i+1] === '"') { cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; }
+    else if (ch === '"') q = true; else if (ch === ",") { row.push(cur); cur = ""; }
+    else if (ch === "\n") { row.push(cur); rows.push(row); row = []; cur = ""; } else if (ch !== "\r") cur += ch;
+  }
+  if (cur || row.length) { row.push(cur); rows.push(row); }
+  return rows;
+}
+function importCsv(file) {
+  if (!file) return;
+  file.text().then(t => {
+    const [head, ...rows] = parseCsv(t); let n = 0;
+    for (const r of rows) {
+      const o = Object.fromEntries(head.map((h, i) => [h, r[i] ?? ""]));
+      if (!byId[o.source_id]) continue;
+      const s = st(o.source_id);
+      FIELDS.forEach(f => s[f] = (f === "human_confirmed" || f === "human_reshoot") ? o[f] === "true" : o[f]);
+      n++;
+    }
+    save(); render(); alert(`Restored ${n} rows`);
+  });
+}
+render();
+</script>
+</body>
+</html>

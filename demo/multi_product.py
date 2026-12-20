@@ -182,3 +182,30 @@ def classify_regions(predictor, image: Image.Image, regions: list[Region], paddi
         res.update(region_id=i, box=r.box, source=r.source)
         out.append(res)
     return out
+
+
+# ------------------------------------------------------------------ diagnostics: whole frame vs one crop
+def top_k(probabilities: dict, k: int = 3) -> list[tuple[str, float]]:
+    """The k most probable classes, highest first."""
+    return sorted(probabilities.items(), key=lambda kv: kv[1], reverse=True)[:k]
+
+
+def frame_vs_crop(predictor, image: Image.Image, box: tuple[int, int, int, int]) -> dict:
+    """Run ONE model on the whole frame and on one rectangle (image pixels) of the same frame.
+
+    Purely diagnostic: nothing is stored, nothing is written to disk, no transaction changes.
+    The selected product is never passed to the model.
+    """
+    w, h = image.size
+    x0, y0, x1, y1 = (int(v) for v in box)
+    if not (0 <= x0 < x1 <= w and 0 <= y0 < y1 <= h):
+        raise ValueError(f"box {box} is outside the {w}×{h} image")
+    crop = image.crop((x0, y0, x1, y1))
+    out = {}
+    for name, img in (("frame", image), ("crop", crop)):
+        p = predictor.predict(img)
+        out[name] = {"image": img, "size": img.size, "predicted": p["predicted_product"],
+                     "raw_confidence": p["raw_confidence"], "calibrated_confidence": p["calibrated_confidence"],
+                     "top3": top_k(p["probabilities"]), "latency_ms": p["latency_ms"]}
+    out["box"] = (x0, y0, x1, y1)
+    return out

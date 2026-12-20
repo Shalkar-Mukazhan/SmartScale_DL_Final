@@ -23,6 +23,10 @@ CALIBRATION_FILE = HERE / "local" / "trackpad_calibration.json"     # device-spe
 
 TRACKPAD, MANUAL, UNAVAILABLE = "TRACKPAD", "MANUAL", "UNAVAILABLE"
 
+# What the weight display shows (one state at a time; grams only when calibrated)
+NO_SENSOR, NO_CONTACT, RAW, LIVE, LOCKED = "NO SENSOR", "NO CONTACT", "RAW", "LIVE", "LOCKED"
+MANUAL_EMPTY, MANUAL_SET = "MANUAL", "MANUAL"
+
 
 # ------------------------------------------------------------------ calibration
 @dataclass
@@ -110,6 +114,7 @@ class ScaleModel:
         self.manual_g: float | None = None
         self.zeroed = False
         self.tare_g = 0.0                              # grams to subtract (container), trackpad only
+        self.mode = "manual"                           # weight source chosen by the user
 
     # ---- input
     def feed(self, frame: dict) -> None:
@@ -175,9 +180,38 @@ class ScaleModel:
     def set_manual(self, grams: float) -> None:
         self.manual_g, self.locked_g = grams, None
 
+    def clear_manual(self) -> None:
+        """The typed value is being edited: the previously applied value is no longer valid."""
+        self.manual_g = None
+
     def reset_weight(self) -> None:
         self.locked_g = self.manual_g = None
         self.tare_g = 0.0
+
+    def set_mode(self, mode: str) -> bool:
+        """Switch between 'manual' and 'trackpad'. A REAL change drops the manual and the locked
+        weight (and the container tare), so no old value is priced. Calibration is kept."""
+        if mode not in ("manual", "trackpad"):
+            raise ValueError(f"unknown weight source {mode!r}")
+        if mode == self.mode:
+            return False
+        self.mode = mode
+        self.reset_weight()
+        return True
+
+    def display_state(self) -> str:
+        """One of MANUAL / NO SENSOR / NO CONTACT / RAW / LIVE / LOCKED (see the module constants)."""
+        if self.mode == "manual":
+            return MANUAL_SET
+        if self.locked_g is not None:
+            return LOCKED
+        if not (self.sensor_enabled and self.sensor_connected):
+            return NO_SENSOR
+        if self.touches == 0 or self.raw is None:
+            return NO_CONTACT
+        if self.live_grams() is None:
+            return RAW                                 # uncalibrated: a raw number, never grams
+        return LIVE
 
     # ---- readout
     def sensor_grams(self, include_tare: bool = True) -> float | None:
@@ -188,24 +222,25 @@ class ScaleModel:
 
     @property
     def source(self) -> str:
-        if self.manual_g is not None:
-            return MANUAL
+        if self.mode == "manual":
+            return MANUAL if self.manual_g is not None else UNAVAILABLE
         if self.locked_g is not None:
             return TRACKPAD
         return TRACKPAD if (self.sensor_enabled and self.sensor_connected) else UNAVAILABLE
 
     @property
     def weight_g(self) -> float | None:
-        """The weight used for pricing: manual value, locked trackpad value, else None."""
-        return self.manual_g if self.manual_g is not None else self.locked_g
+        """The weight used for pricing: the applied manual value in manual mode, the locked value
+        in trackpad mode, else None (a live reading is never priced)."""
+        return self.manual_g if self.mode == "manual" else self.locked_g
 
     def live_grams(self) -> float | None:
         g = self.sensor_grams()
         return None if g is None else max(0.0, g)
 
     def status(self) -> str:
-        if self.manual_g is not None:
-            return "Manual input"
+        if self.mode == "manual":
+            return "Manual input" if self.manual_g is not None else "Manual input - no weight applied"
         if self.locked_g is not None:
             return "Locked"
         if not self.sensor_enabled:

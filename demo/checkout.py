@@ -22,21 +22,30 @@ ZERO_DECIMAL_CURRENCIES = {"KZT", "JPY"}            # tenge has no everyday mino
 
 # ------------------------------------------------------------------ weight and money
 def parse_weight_g(text) -> float:
-    """User text -> grams. Accepts '125', '12.5' and '12,5'; rejects everything else."""
+    """User text -> grams (> 0). Accepts '125', '12.5' and '12,5' (decimal comma).
+
+    Rejects empty input, text, '25%', 0, negative numbers, NaN and infinity.
+    """
+    if isinstance(text, bool):
+        raise ValueError("Enter a weight in grams.")
     if isinstance(text, (int, float)):
         value = float(text)
     else:
-        cleaned = str(text).strip().replace(",", ".")
+        cleaned = str(text).strip().replace(" ", "")
         if not cleaned:
             raise ValueError("Enter a weight in grams.")
+        if cleaned.count(",") == 1 and "." not in cleaned:
+            cleaned = cleaned.replace(",", ".")              # decimal comma: 12,5 -> 12.5
         try:
             value = float(cleaned)
         except ValueError:
-            raise ValueError(f"'{text}' is not a number.") from None
+            raise ValueError(f"'{str(text).strip()}' is not a number of grams.") from None
     if not math.isfinite(value):
         raise ValueError("Weight must be a finite number (not NaN or infinity).")
     if value < 0:
         raise ValueError("Weight cannot be negative.")
+    if value == 0:
+        raise ValueError("Weight must be greater than 0 g.")
     return value
 
 
@@ -52,6 +61,17 @@ def round_money(value: float, currency: str) -> Decimal:
 def money(value: float | None, currency: str, label: str | None = None) -> str:
     """Rounded amount; `currency` decides the decimals, `label` (e.g. DEMO) is what is displayed."""
     return "—" if value is None else f"{round_money(value, currency):,} {label or currency}"
+
+
+def money_difference(value: float | None, currency: str, label: str | None = None) -> str:
+    """Absolute difference; a non-zero amount that rounds to 0 is shown as '< 0.01' (never as 0)."""
+    if value is None:
+        return "—"
+    amount = abs(value)
+    if amount > 1e-12 and round_money(amount, currency) == 0:
+        unit = "1" if currency.upper() in ZERO_DECIMAL_CURRENCIES else "0.01"
+        return f"< {unit} {label or currency}"
+    return money(amount, currency, label)
 
 
 class PriceBook:
@@ -123,8 +143,10 @@ def decide(selected: str | None, results: list[RegionResult], weight_g: float | 
     group = f"SAME PRODUCT GROUP ({len(results)} regions of {product})" if len(results) > 1 else ""
     status = verify(selected, product, min(r.calibrated_confidence for r in results),
                     max(r.threshold for r in results))
-    msg = {APPROVED: "Selected product matches the recognition result.",
-           MISMATCH: "Product mismatch. Please verify the selected product.",
+    msg = {APPROVED: "The model agrees with the selected product. This is a model estimate, "
+                     "not a guarantee that the product is correct.",
+           MISMATCH: "The model recognised a different product. Please check the product "
+                     "on the scale and the selected button.",
            REVIEW: "Insufficient confidence. A staff member should check."}[status]
     return Decision(status, msg, detail=group, predicted=names)
 

@@ -77,6 +77,8 @@ demo/trackpad/build/
 /human_confirmation_v2.csv
 /review_v2.html
 review*.html
+# the source template of the review page contains no data and stays in Git
+!scripts/review_template.html
 human_confirmation*.csv
 
 # Local configuration, logs and build artifacts

@@ -15,13 +15,14 @@ MANUAL REVIEW) reduce potential losses?
 | `scripts/` | data pipeline (`prepare_data`, `download_images`, `quality_control`, `review_history`, `sheets`, `deduplicate`, `create_splits`, `dataset_report`) | yes |
 | `src/` | `data`, `models`, `train`, `metrics`, `evaluate`, `calibration`, `selective`, `bootstrap`, `business`, `preflight`, `utils` | yes |
 | `tests/` | software unit tests on synthetic data (`python -m unittest discover -s tests -t .`) | yes |
+| `demo/` | optional desktop demo (Tkinter + OpenCV); `demo/local/` (calibration, exports) is git-ignored | yes |
 | `docs/` | data sources, QC rubric v2, pilot report, preparation log, label noise, class imbalance | yes |
 | `data/splits/` | candidates, reviews, duplicates, groups, splits, manifest, class mapping | yes |
 | `data/test_public/` | anonymised smartphone test set (frozen before training) | yes |
 | `data/stress_test/` | optional mixed-product photos | yes |
 | `data/raw/`, `data/processed/` | downloaded photos and crops (rebuilt by scripts) | **no** |
 | `data/private/` | original iPhone photos with EXIF/GPS | **no** |
-| `results/` | tables and charts (later predictions and logs) | yes |
+| `results/` | tables, figures, run logs, saved predictions, frozen evaluation settings | yes |
 | `results/figures/{contact_sheets,final_review,label_noise_examples,dataset_samples}/` | review galleries with third-party photos | **no** (local only) |
 | `weights/` | model weights (external links only) | **no** |
 
@@ -80,34 +81,107 @@ python scripts/human_audit.py        # 100-image human audit sample (does not ov
 ```
 Test data: our own smartphone photographs only.
 
-## Phases 6–8.1: models, training and evaluation framework (implemented, not executed)
+## Smartphone test set (frozen before training)
 
-* Architectures: `docs/model_architecture.md` (SmallCNN 390,181 parameters; ResNet-18 11,179,077).
-* Training protocol, experiment log, exit codes: `docs/training_protocol.md`.
-* Test-set validator, GitHub preflight, evaluation outputs, simulated business rule: `docs/evaluation_protocol.md`.
-* iPhone photo workflow (import, labelling, anonymised export): `docs/capture_protocol.md`.
-* Before making the repository public: `docs/github_publication_checklist.md`.
-* Line-by-line guide for the defence: `docs/code_walkthrough.md`.
-* Hypotheses fixed before training: `docs/analysis_plan.md`.
+225 photographs taken by the author with an iPhone in a home setting, five classes
+(apple 49, banana 43, orange 44, tomato 48, cucumber 41), plus a separate 17-photo
+mixed-product stress test (not used for the main metrics). Photos are anonymised JPEGs
+(no EXIF/GPS, max side 1600 px). Labels: `data/test_public/test_manifest.csv`.
 
-Training is **blocked** until the smartphone test set is frozen and publicly committed
-(`python -m src.preflight`). Then:
+| column | meaning | example |
+|---|---|---|
+| `true_label` | the one product class in the photo | `apple` |
+| `composition` | one item, or several items of the SAME class | `single_instance`, `multiple_same_class` |
+| `lighting` | `normal`, `low` or `unknown` | `normal` |
+| `packaging` | `none`, `transparent` bag, `other` container, `unknown` | `transparent` |
+| `background`, `angle` | descriptive scene metadata | `light_table`, `top` |
+| `object_id`, `series_id` | physical object identity (unknown here, so no object-level bootstrap) | `unknown`, empty |
+| `human_confirmed` | the author's confirmation exported from the review page | `true` |
+
+Example rows: `apple_001` = one apple, normal light, no bag (condition A);
+`apple_008` = several apples in a transparent bag (B). Stress test example:
+`mixed_01` = `apple;tomato`, 2 products (`data/stress_test/stress_manifest.csv`).
+
+**Freeze history.**
+1. [`884fbfb`](https://github.com/Shalkar-Mukazhan/smartscale-ai/commit/884fbfbdffe49629b61ca2ace971478d9d6b6c6d)
+   (2026-12-20 21:35 +05): test photos, manifest, `FREEZE.json` and `docs/analysis_plan.md`, before any training.
+2. `76d0503`: training/evaluation code; `configs/test_freeze.yaml` points to the freeze commit;
+   `python -m src.preflight` passed before training.
+3. `9122e33`: the real runs and the single final test evaluation.
+
+## Results (real runs, 3 seeds each, mean ± SD)
+
+All numbers below are copied from `results/tables/evaluation/` and can be regenerated from the
+saved predictions with `python -m src.evaluate report`.
+
+| Experiment | Validation macro-F1 | Test macro-F1 | Test accuracy | Domain drop, pp [95% CI] |
+|---|---|---|---|---|
+| E1 SmallCNN (scratch) | 0.743 ± 0.020 | 0.312 ± 0.046 | 0.361 ± 0.038 | 43.0 [35.7, 50.1] |
+| E2 ResNet-18 (ImageNet, fine-tuned) | 0.983 ± 0.007 | 0.708 ± 0.031 | 0.704 ± 0.035 | 27.5 [22.4, 33.2] |
+| E3 ResNet-18, weighted CE | 0.981 ± 0.004 | 0.706 ± 0.041 | 0.702 ± 0.035 | 27.5 [22.9, 32.6] |
+
+* Primary comparison E2 − E1 on the same test photos: +39.6 pp macro-F1, paired bootstrap 95% CI
+  [32.9, 46.2]. The object-level (cluster) bootstrap was **not performed** (object identity unknown).
+* Calibration (temperature fitted on validation only) made test calibration **worse**: ECE
+  E2 0.122 → 0.188, E3 0.134 → 0.181, E1 0.139 → 0.146 (10 bins); NLL also increased.
+* Selective prediction: the frozen validation rule gives threshold 0.00 for E2/E3, so the
+  coverage is 100% and nothing goes to manual review (selective accuracy = accuracy).
+  E1: threshold 0.77, coverage 6%.
+* Descriptive breakdowns (not causal): `test_metadata_breakdown_mean_std.csv` (lighting, packaging,
+  single vs several items of one class) and `test_conditions_mean_std.csv` (A–D).
+
+| Output | File |
+|---|---|
+| per-run and mean ± SD metrics, per-class precision/recall/F1 | `results/tables/evaluation/test_metrics_*.csv`, `validation_metrics_*.csv` |
+| confusion matrices | `results/figures/evaluation/test_confusion_E*.png` |
+| reliability diagrams, ECE bins | `results/figures/evaluation/test_reliability_E*.png`, `test_calibration_bins_E*.csv` |
+| coverage vs accuracy | `results/figures/evaluation/test_selective.png`, `test_coverage_accuracy_curves.csv` |
+| bootstrap intervals | `results/tables/evaluation/bootstrap_results.csv` |
+| training curves, experiment log | `results/figures/evaluation/training_curves_E*.png`, `results/runs/experiment_log.csv` |
+| frozen temperatures, thresholds, checkpoint SHA-256 | `results/frozen/evaluation_freeze.json`, `results/frozen/demo_selection.json` |
+| failure gallery (194 unique misclassified photos, grouped) | `results/error_gallery/` |
+| simulated business metrics (placeholder prices) | `results/tables/evaluation/business_SIMULATED_*.csv` |
+
+The error-gallery groups (similar appearance, transparent packaging, low lighting, …) are
+**hypotheses derived from metadata**, not confirmed causes; `error_interpretation_template.csv`
+is for the author's own review and is left empty on purpose.
+
+## Reproducing
 
 ```bash
 python scripts/run_experiments.py --dry-run      # plan and preflight status
-python scripts/run_experiments.py                # 9 runs: E1/E2 pairs by seed first, then E3; resumable,
-                                                 # prints the remaining time measured from real epochs
-python -m src.evaluate freeze                    # temperatures + thresholds from validation
-python -m src.evaluate test --i-confirm-final-evaluation   # once, deliberately
+python scripts/run_experiments.py                # 9 runs: E1/E2 pairs by seed first, then E3; resumable
+python -m src.evaluate freeze                    # temperatures + thresholds from validation (once)
+python -m src.evaluate test --i-confirm-final-evaluation   # the single final test run (already done)
 python -m src.evaluate report                    # all tables/figures from saved predictions
-python -m src.inference --run-id E2_resnet18_seed42 --image photo.jpg --selected banana   # offline
-python -m unittest discover -s tests -t . -v     # software tests (synthetic data only)
+python -m unittest discover -s tests -t .        # software tests (synthetic data only)
 ```
 
-## Phase 9: SmartScale AI desktop demo (experimental, separate from the study)
+Documentation: `docs/model_architecture.md`, `docs/training_protocol.md`, `docs/evaluation_protocol.md`,
+`docs/capture_protocol.md`, `docs/phone_photo_review.md`, `docs/analysis_plan.md`,
+`docs/code_walkthrough.md`, `docs/github_publication_checklist.md`.
 
-`python -m demo.app --preview` (works without trained models) or `python -m demo.app` (frozen
-models). Guide: `docs/demo_guide.md`; trackpad scale: `docs/trackpad_integration.md`.
+**Weights.** The checkpoints (`weights/*.pt`, 1.6 MB for E1, 45 MB for E2/E3) are not stored in Git
+and are **not published yet**; see `weights/README.md`. Inference with a local checkpoint:
+`python -m src.inference --checkpoint weights/E2_resnet18_seed123.pt --image photo.jpg --device cpu`.
+
+## Use of AI tools
+
+* **Claude AI (Anthropic)** wrote most of the code, documentation and tests under the author's
+  direction.
+* **ChatGPT (OpenAI)** gave an AI second opinion on training-data contact sheets
+  (`reviewer=chatgpt_ai_via_author`), produced the browser review page the author used to
+  confirm the smartphone labels, and reviewed exported code archives.
+* **The author** designed the study, took the photographs, and made the label decisions recorded
+  in the test manifest (`human_confirmed`). AI suggestions were never treated as ground truth.
+
+## SmartScale AI desktop demo (experimental, separate from the study)
+
+```bash
+.venv/bin/python -m demo.app             # real frozen models (E2 ResNet-18 seed 123 by default)
+.venv/bin/python -m demo.app --preview   # without AI predictions
+```
+Guide, comparisons and limitations: `docs/demo_guide.md`; trackpad scale: `docs/trackpad_integration.md`.
 Finder launchers: `Preview_SmartScale.command`, `Start_SmartScale.command`.
 The demo is **optional** and not needed to reproduce the study. It needs Tkinter (Tk 8.6+ or 9) and
 `opencv-python` (already in `requirements.txt`).
