@@ -13,8 +13,7 @@ from demo.camera import PERMISSION_HINT, bgr_to_rgb, load_image_file
 from demo.checkout import (MIXED, NO_PRODUCT, History, PredictionStore, PriceBook, RegionResult, decide,
                            grams_to_kg, money, money_difference, parse_weight_g, price_summary, round_money)
 from demo.engine import ModelRegistry
-from demo.multi_product import (DetectionParams, ViewGeometry, canvas_box_to_image_box, classify_regions,
-                                detect_regions, Region)
+from demo.multi_product import ViewGeometry, Region, canvas_box_to_image_box, classify_regions
 from demo.scale import Calibration, ScaleModel, StableDetector
 from src.business import APPROVED, MISMATCH, REVIEW
 
@@ -272,42 +271,6 @@ def scene(objects, size=(480, 640), bg=(235, 235, 235)):
 
 
 class TestRegions(unittest.TestCase):
-    def test_empty_scene_has_no_region(self):
-        d = detect_regions(scene([]))
-        self.assertEqual(d.regions, [])
-        self.assertTrue(d.reliable)
-
-    def test_two_objects_found_with_boxes(self):
-        d = detect_regions(scene([(60, 80, 220, 260, (200, 30, 30)), (380, 150, 560, 330, (40, 150, 60))]))
-        self.assertEqual(len(d.regions), 2)
-        boxes = sorted(r.box for r in d.regions)
-        self.assertTrue(abs(boxes[0][0] - 60) <= 6 and abs(boxes[1][2] - 560) <= 6)
-
-    def test_tiny_noise_ignored_and_min_area(self):
-        d = detect_regions(scene([(10, 10, 20, 20, (0, 0, 0)), (100, 100, 300, 300, (200, 30, 30))]))
-        self.assertEqual(len(d.regions), 1)
-
-    def test_background_reference(self):
-        bg = scene([(0, 0, 640, 240, (180, 160, 140))])                       # patterned background
-        img = bg.copy()
-        img[300:420, 200:360] = (200, 30, 30)
-        d = detect_regions(img, background=bg)
-        self.assertEqual(len(d.regions), 1)
-        with self.assertRaises(ValueError):
-            detect_regions(img, background=bg[:100])
-
-    def test_unreliable_when_everything_is_foreground(self):
-        img = scene([(0, 0, 640, 480, (30, 30, 30))], bg=(235, 235, 235))
-        img[:30], img[-30:], img[:, :30], img[:, -30:] = 235, 235, 235, 235     # border looks like background
-        d = detect_regions(img, DetectionParams(max_foreground_frac=0.5))
-        self.assertFalse(d.reliable)
-
-    def test_overlapping_duplicates_suppressed(self):
-        from demo.multi_product import suppress_duplicates
-        kept = suppress_duplicates([Region((0, 0, 100, 100), 10000), Region((5, 5, 95, 95), 8100),
-                                    Region((300, 300, 400, 400), 10000)], 0.5)
-        self.assertEqual(len(kept), 2)
-
     def test_manual_coordinate_conversion(self):
         g = ViewGeometry(img_w=1000, img_h=500, canvas_w=500, canvas_h=500)    # letterboxed: scale 0.5, offset y 125
         self.assertEqual(g.scale, 0.5)
@@ -426,14 +389,17 @@ class TestAppFlows(unittest.TestCase):
         a.reset_image()
         self.assertIsNone(a.image)
 
-    def test_auto_regions_and_manual_regions_in_preview(self):
+    def test_settings_and_automatic_regions_removed(self):
+        from demo.app import MODES, TABS
+        self.assertEqual(list(MODES), ["Single Product", "Manual Regions"])
+        self.assertEqual(TABS, ["Checkout", "Research", "History"])
+        for gone in ("tab_settings", "sens_var", "_auto_regions", "background"):
+            self.assertFalse(hasattr(self.app, gone), gone)
+        self.assertTrue(hasattr(self.app, "reader"))                # the trackpad scale is kept
+
+    def test_manual_regions_in_preview(self):
         a = self.app
         a.set_image(self.img)
-        a.mode_var.set("Automatic Multi-Product")
-        a.on_mode()
-        self.assertEqual(len(a._auto_regions), 2)
-        a.verify()
-        self.assertEqual(a.region_text.cget("text"), "2 region(s) extracted")
         a.mode_var.set("Manual Regions")
         a.on_mode()
         self.assertEqual(a.manual_regions, [])
@@ -539,7 +505,7 @@ class TestLayoutGeometry(unittest.TestCase):
             for c in w.winfo_children():
                 yield from walk(c)
         try:
-            for tab in ("Checkout", "Research", "History", "Settings"):
+            for tab in ("Checkout", "Research", "History"):
                 a.show_tab(tab)
                 for size in ("1000x640", "1200x760"):
                     _TK_ROOT.geometry(size)

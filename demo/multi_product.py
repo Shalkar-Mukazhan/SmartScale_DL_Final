@@ -1,124 +1,24 @@
-"""Experimental multi-product support: OpenCV region extraction + per-region classification.
+"""Manual product regions and per-region classification.
 
 IMPORTANT: our models are single-label five-class classifiers, not object detectors.
-Here every candidate region is cropped and classified SEPARATELY with the same frozen
-model, temperature and threshold. Nothing is trained. Heuristics (plain background,
-separated objects) can fail; the result is never part of the research Macro-F1.
+In Manual Regions mode the user draws rectangles; every rectangle is cropped and classified
+SEPARATELY with the same frozen model, temperature and threshold. Nothing is trained and the
+result is never part of the research Macro-F1.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
-import cv2
-import numpy as np
 from PIL import Image
 
 MIN_SIDE_PX = 24                          # manual boxes smaller than this are rejected
 
 
 @dataclass
-class DetectionParams:
-    sensitivity: float = 28.0             # min Lab colour distance from the background (0-255 scale)
-    min_area_frac: float = 0.015          # a region must cover >= 1.5 % of the image
-    padding_frac: float = 0.08            # crop margin around the box
-    max_regions: int = 8
-    split_touching: bool = False          # watershed split of touching objects
-    iou_suppress: float = 0.5
-    max_foreground_frac: float = 0.85     # more foreground than this = unreliable segmentation
-
-
-@dataclass
 class Region:
     box: tuple[int, int, int, int]        # x0, y0, x1, y1 in ORIGINAL image pixels
     area: int = 0
-    source: str = "auto"
-
-
-@dataclass
-class Detection:
-    regions: list[Region]
-    reliable: bool
-    reason: str = ""
-    mask: np.ndarray | None = field(default=None, repr=False)
-
-
-# ------------------------------------------------------------------ automatic detection
-def _lab(rgb: np.ndarray) -> np.ndarray:
-    return cv2.cvtColor(cv2.GaussianBlur(rgb, (7, 7), 0), cv2.COLOR_RGB2LAB).astype(np.float32)
-
-
-def foreground_mask(rgb: np.ndarray, params: DetectionParams, background: np.ndarray | None = None):
-    """Binary mask of pixels that differ from the background colour (or reference image)."""
-    lab = _lab(rgb)
-    if background is not None:
-        if background.shape != rgb.shape:
-            raise ValueError("background image must have the same size as the photograph")
-        dist = np.linalg.norm(lab - _lab(background), axis=2)
-    else:                                 # plain-surface assumption: the border is background
-        h, w = rgb.shape[:2]
-        b = max(2, min(h, w) // 20)
-        border = np.concatenate([lab[:b].reshape(-1, 3), lab[-b:].reshape(-1, 3),
-                                 lab[:, :b].reshape(-1, 3), lab[:, -b:].reshape(-1, 3)])
-        dist = np.linalg.norm(lab - np.median(border, axis=0), axis=2)
-    mask = (dist >= params.sensitivity).astype(np.uint8) * 255
-    k = max(3, min(rgb.shape[:2]) // 60) | 1
-    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
-    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, kernel)       # remove specks
-    return cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel)      # fill small holes
-
-
-def _split_watershed(mask: np.ndarray) -> np.ndarray:
-    dist = cv2.distanceTransform(mask, cv2.DIST_L2, 5)
-    _, peaks = cv2.threshold(dist, 0.5 * dist.max(), 255, 0) if dist.max() > 0 else (0, mask * 0)
-    n, markers = cv2.connectedComponents(peaks.astype(np.uint8))
-    markers = markers + 1
-    markers[(mask > 0) & (peaks == 0)] = 0                      # unknown area
-    markers[mask == 0] = 1                                      # background
-    cv2.watershed(cv2.cvtColor(mask, cv2.COLOR_GRAY2BGR), markers.astype(np.int32))
-    out = np.where(markers > 1, 255, 0).astype(np.uint8)
-    return out
-
-
-def iou(a, b) -> float:
-    ix = max(0, min(a[2], b[2]) - max(a[0], b[0]))
-    iy = max(0, min(a[3], b[3]) - max(a[1], b[1]))
-    inter = ix * iy
-    union = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter
-    return inter / union if union else 0.0
-
-
-def suppress_duplicates(regions: list[Region], thresh: float) -> list[Region]:
-    """Keep the larger box when two boxes overlap strongly or one contains the other."""
-    kept: list[Region] = []
-    for r in sorted(regions, key=lambda r: r.area, reverse=True):
-        def contained(a, b):                                    # a inside b
-            return a[0] >= b[0] and a[1] >= b[1] and a[2] <= b[2] and a[3] <= b[3]
-        if not any(iou(r.box, k.box) > thresh or contained(r.box, k.box) for k in kept):
-            kept.append(r)
-    return kept
-
-
-def detect_regions(rgb: np.ndarray, params: DetectionParams | None = None,
-                   background: np.ndarray | None = None) -> Detection:
-    params = params or DetectionParams()
-    h, w = rgb.shape[:2]
-    mask = foreground_mask(rgb, params, background)
-    if params.split_touching and mask.any():
-        mask = _split_watershed(mask)
-    frac = float((mask > 0).mean())
-    n, _, stats, _ = cv2.connectedComponentsWithStats(mask, connectivity=8)
-    regions = []
-    for i in range(1, n):
-        x, y, bw, bh, area = stats[i]
-        if area >= params.min_area_frac * h * w:
-            regions.append(Region((int(x), int(y), int(x + bw), int(y + bh)), int(area)))
-    regions = suppress_duplicates(regions, params.iou_suppress)[:params.max_regions]
-    reliable, reason = True, ""
-    if frac > params.max_foreground_frac:
-        reliable, reason = False, "almost the whole image is foreground (lighting change or no plain background)"
-    elif not regions:
-        reason = "no region above the minimum size"
-    return Detection(regions, reliable, reason, mask)
+    source: str = "manual"
 
 
 def pad_box(box, padding_frac: float, size: tuple[int, int]) -> tuple[int, int, int, int]:

@@ -25,7 +25,7 @@ Tkinter setup on macOS). On first camera use macOS asks for camera permission fo
 ## Layout
 
 The header shows the author and four status chips: Camera, Scale, Model (experiment and seed),
-Device. The tabs are Checkout, Research, History and Settings. The window is light even when
+Device. The tabs are Checkout, Research and History. The window is light even when
 macOS uses dark mode. Below the minimum size (1000×640) the page scrolls instead of squeezing
 the controls.
 
@@ -39,7 +39,6 @@ the controls.
   * Single Product: the whole frame, with a green outline. It is letterboxed to 224×224 and
     normalised exactly as in the research.
   * Manual Regions: each yellow rectangle.
-  * Automatic Multi-Product: each detected region, with its padding.
 
 **Right side: three steps and the pinned actions.**
 1. **Product (your selection).** The selected button is solid green. The AI result is a separate
@@ -128,22 +127,15 @@ It was added after a webcam episode with E2 seed 123: two frames of one orange g
   history.
 * The history is not the research log; the differences are not real losses.
 
-## Settings
-
-* **Sensitivity** (Lab ΔE), **Minimum region size** (% of image) and **Crop padding** (% of box)
-  show their current values and a short hint.
-* *Split touching objects*, *Capture Empty Background* and *Clear Background* control the region
-  detection.
-* *Mirror the live preview* is a display option only.
-
 ## Limitations
 
 * The study's test macro-F1 is about 0.71 for E2. The demo can be confidently wrong,
   especially with transparent bags, low light, hands, unusual angles and products outside
   the five classes.
 * The temperature fitted on validation made test calibration worse (see README).
-* Multi-product extraction is a heuristic on plain backgrounds, not an object detector.
-* The trackpad scale is experimental and needs per-device calibration with a real reference mass.
+* Manual Regions only crops what you draw; the models are classifiers, not object detectors.
+* The trackpad scale is experimental: it reports raw pressure, and grams appear only after a
+  calibration with a real object of known mass (see `docs/trackpad_integration.md`).
 
 ## Manual hardware checks (cannot be automated here)
 

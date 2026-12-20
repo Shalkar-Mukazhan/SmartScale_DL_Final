@@ -1,7 +1,7 @@
 """SmartScale AI - Intelligent Self-Checkout System (local desktop demo, DSSC5113).
 
     .venv/bin/python -m demo.app               # real frozen models E1/E2/E3 (weights/ + results/frozen/)
-    .venv/bin/python -m demo.app --preview     # no AI predictions (camera, weight, price, regions work)
+    .venv/bin/python -m demo.app --preview     # no AI predictions (camera, weight, price and regions work)
     .venv/bin/python -m demo.app --selftest    # open the window, process events for 1 s, close
 
 The customer's selected product never enters the neural network; it is compared with the
@@ -18,7 +18,6 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
-import numpy as np
 from PIL import Image, ImageTk
 
 from demo import ui_components as ui
@@ -26,18 +25,18 @@ from demo.camera import Camera, frame_to_pil, load_image_file
 from demo.checkout import (History, PredictionStore, PriceBook, RegionResult, decide, money, money_difference,
                            parse_weight_g, price_summary)
 from demo.engine import LABELS, ModelRegistry
-from demo.multi_product import (DetectionParams, Region, canvas_box_to_image_box, classify_regions,
-                                detect_regions, frame_vs_crop, pad_box)
+from demo.multi_product import Region, canvas_box_to_image_box, classify_regions, frame_vs_crop
 from demo.scale import (LIVE, LOCKED, NO_CONTACT, NO_SENSOR, RAW, Calibration, ScaleModel, TrackpadReader)
 from src.utils import CLASS_NAMES
 
 AUTHOR = "Shalkar Mukazhan"
 HISTORY_DIR = Path(__file__).resolve().parent / "local"          # git-ignored
-MODES = {"Single Product": "single", "Automatic Multi-Product": "auto", "Manual Regions": "manual"}
+MODES = {"Single Product": "single", "Manual Regions": "manual"}
 EXPERIMENTS = ["E1", "E2", "E3"]
-TABS = ["Checkout", "Research", "History", "Settings"]
+TABS = ["Checkout", "Research", "History"]
 MIN_W, MIN_H = 1000, 640
 SCALE_WARNING = "Experimental scale — not for commercial measurements."
+MIRROR_PREVIEW = True                   # the live preview is shown like a mirror; the model input never is
 INPUT_NOTE = "letterboxed to 224×224, ImageNet normalisation (same preprocessing as the research)"
 
 
@@ -63,14 +62,10 @@ class SmartScaleApp:
         self.frames: queue.Queue = queue.Queue()
         self.reader = TrackpadReader(self.frames.put)
         self.camera = Camera()
-        self.params = DetectionParams()
         self.image: Image.Image | None = None            # the exact (un-mirrored) image the model classifies
         self.image_source = ""                           # "camera" or "upload"
         self.live = False                                # showing the live preview (no frozen image)
-        self.background: np.ndarray | None = None
         self.manual_regions: list[tuple] = []
-        self._auto_regions: list[Region] = []
-        self._auto_ok = True
         self.selected: str | None = None
         self.verify_id = 0                               # one id per VERIFY press (history uses it)
         self.confirmed_id: int | None = None
@@ -140,14 +135,13 @@ class SmartScaleApp:
         self.content.columnconfigure(0, weight=1)
         self.content.rowconfigure(0, weight=1)
         self.tab_checkout, self.tab_research = tk.Frame(self.content, bg=ui.BG), tk.Frame(self.content, bg=ui.BG)
-        self.tab_history, self.tab_settings = tk.Frame(self.content, bg=ui.BG), tk.Frame(self.content, bg=ui.BG)
-        self.tab_frames = dict(zip(TABS, [self.tab_checkout, self.tab_research, self.tab_history, self.tab_settings]))
+        self.tab_history = tk.Frame(self.content, bg=ui.BG)
+        self.tab_frames = dict(zip(TABS, [self.tab_checkout, self.tab_research, self.tab_history]))
         for f in self.tab_frames.values():
             f.grid(row=0, column=0, sticky="nsew")
         self._build_checkout()
         self._build_research()
         self._build_history()
-        self._build_settings()
 
     def show_tab(self, name: str) -> None:
         for n, f in self.tab_frames.items():
@@ -230,7 +224,7 @@ class SmartScaleApp:
         wtop.grid(row=4, column=0, sticky="ew", pady=(4, 0))
         self.source_var = tk.StringVar(value="Manual")
         ui.Segmented(wtop, ["Manual", "Trackpad"], self.source_var, self.on_source).pack(side="left")
-        self.source_label = ui.Badge(wtop, "MANUAL", ui.ACCENT)
+        self.source_label = ui.Badge(wtop, "NO WEIGHT", ui.GRAY)
         self.source_label.pack(side="right")
         self.weight_label = self._label(body, "— g", 26, bold=True)
         self.weight_label.grid(row=5, column=0, sticky="w", pady=(4, 0))
@@ -408,63 +402,6 @@ class SmartScaleApp:
         self.export_label = self._label(row, "", 11, ui.MUTED)
         self.export_label.pack(side="left", padx=10)
 
-    # ------------------------------------------------------------------ Settings
-    def _build_settings(self) -> None:
-        sf = ui.ScrollFrame(self.tab_settings, bg=ui.BG)
-        sf.pack(fill="both", expand=True)
-        t = sf.body
-        t.columnconfigure(0, weight=1)
-        box = ui.Card(t, "Region extraction (Automatic Multi-Product)")
-        box.grid(row=0, column=0, sticky="ew", pady=(0, 8))
-        box.columnconfigure(1, weight=1)
-        self.sens_var = tk.DoubleVar(value=self.params.sensitivity)
-        self.area_var = tk.DoubleVar(value=100 * self.params.min_area_frac)
-        self.pad_var = tk.DoubleVar(value=100 * self.params.padding_frac)
-        self.split_var = tk.BooleanVar(value=False)
-        self.slider_values: dict[str, tk.Label] = {}
-        sliders = [("Sensitivity", self.sens_var, 8, 80, 1, "{:.0f} Lab ΔE",
-                    "Minimum colour difference from the background. Higher = fewer, cleaner regions."),
-                   ("Minimum region size", self.area_var, 0.5, 15, 0.5, "{:.1f} % of image",
-                    "Smaller blobs are ignored (noise, crumbs, reflections)."),
-                   ("Crop padding", self.pad_var, 0, 25, 1, "{:.0f} % of box",
-                    "Margin added around each region before it is classified.")]
-        for i, (name, var, lo, hi, res, fmt, hint) in enumerate(sliders):
-            r0 = 1 + 2 * i
-            self._label(box, name, 12, bold=True).grid(row=r0, column=0, sticky="w", pady=(8, 0))
-            val = self._label(box, fmt.format(var.get()), 12, ui.ACCENT, bold=True)
-            val.grid(row=r0, column=2, sticky="e", pady=(8, 0))
-            tk.Scale(box, variable=var, from_=lo, to=hi, resolution=res, orient="horizontal", showvalue=0,
-                     bg=ui.PANEL, troughcolor=ui.SECONDARY, activebackground=ui.ACCENT, highlightthickness=0,
-                     bd=0, sliderrelief="flat", command=lambda v, val=val, fmt=fmt: (
-                         val.config(text=fmt.format(float(v))), self.on_params())).grid(
-                row=r0, column=1, sticky="ew", padx=12, pady=(8, 0))
-            self._label(box, hint, 10, ui.MUTED).grid(row=r0 + 1, column=0, columnspan=3, sticky="w")
-            self.slider_values[name] = val
-        tk.Checkbutton(box, text="Split touching objects (watershed, experimental)", variable=self.split_var,
-                       bg=ui.PANEL, fg=ui.TEXT, selectcolor=ui.PANEL, activebackground=ui.PANEL,
-                       activeforeground=ui.TEXT, highlightthickness=0, font=(ui.FONT, 12),
-                       command=self.on_params).grid(row=7, column=0, columnspan=3, sticky="w", pady=(10, 0))
-        r = tk.Frame(box, bg=ui.PANEL)
-        r.grid(row=8, column=0, columnspan=3, sticky="w", pady=6)
-        ui.Btn(r, "Capture Empty Background", self.capture_background, font_size=11).pack(side="left", padx=(0, 6))
-        ui.Btn(r, "Clear Background", self.clear_background, font_size=11).pack(side="left")
-        self.bg_label = self._label(box, "No background reference: the image border is assumed to be plain background.",
-                                    11, ui.MUTED)
-        self.bg_label.grid(row=9, column=0, columnspan=3, sticky="ew")
-        ui.autowrap(self.bg_label, box, 30)
-        hint = self._label(box, "Capture the EMPTY scene, then place the products without moving the camera. "
-                           "Transparent bags, reflections, touching objects and hands can produce wrong regions.",
-                           10, ui.MUTED)
-        hint.grid(row=10, column=0, columnspan=3, sticky="ew", pady=4)
-        ui.autowrap(hint, box, 30)
-        box2 = ui.Card(t, "Display")
-        box2.grid(row=1, column=0, sticky="ew")
-        self.mirror_var = tk.BooleanVar(value=True)
-        tk.Checkbutton(box2, text="Mirror the live preview (captured images and the AI input are never mirrored)",
-                       variable=self.mirror_var, bg=ui.PANEL, fg=ui.TEXT, selectcolor=ui.PANEL,
-                       activebackground=ui.PANEL, activeforeground=ui.TEXT, highlightthickness=0,
-                       font=(ui.FONT, 12)).grid(row=1, column=0, sticky="w", pady=(6, 0))
-
     # ================================================================== state helpers
     @property
     def mode(self) -> str:
@@ -484,8 +421,6 @@ class SmartScaleApp:
     def _region_sig(self) -> tuple:
         if self.mode == "manual":
             return tuple(self.manual_regions)
-        if self.mode == "auto":
-            return tuple(r.box for r in self._auto_regions)
         return ()
 
     def _key(self) -> tuple:
@@ -493,10 +428,6 @@ class SmartScaleApp:
 
     def _model_ready(self, exp: str | None = None) -> bool:
         return (not self.preview) and (exp or self.exp) in self.registry.entries
-
-    def _params_sig(self) -> tuple:
-        p = self.params
-        return (p.sensitivity, p.min_area_frac, p.padding_frac, p.split_touching, id(self.background))
 
     # ================================================================== camera and images
     def toggle_camera(self) -> None:
@@ -522,7 +453,7 @@ class SmartScaleApp:
             frame = self.camera.latest()
             if frame is not None:
                 img = frame_to_pil(frame)
-                if self.mirror_var.get():
+                if MIRROR_PREVIEW:
                     img = img.transpose(Image.FLIP_LEFT_RIGHT)       # display only
                 self.canvas.show(img, guide=True, badge=("● LIVE", ui.RED),
                                  note="Live preview. Press Capture: the whole frame becomes the model input.")
@@ -557,7 +488,6 @@ class SmartScaleApp:
     def set_image(self, img: Image.Image, source: str = "upload") -> None:
         self.image, self.image_source, self.live = img, source, False
         self.manual_regions.clear()
-        self._auto_regions, self._auto_ok = [], True
         self.store.new_image()
         self._invalidate()
         self.camera_msg.config(text=f"Image ready ({img.width}×{img.height} px).", fg=ui.MUTED)
@@ -566,7 +496,6 @@ class SmartScaleApp:
     def reset_image(self) -> None:
         self.image, self.image_source = None, ""
         self.manual_regions.clear()
-        self._auto_regions = []
         self.store.new_image()
         self._invalidate()
         self.live = self.camera.running
@@ -585,56 +514,18 @@ class SmartScaleApp:
         if self.mode == "single":
             self.canvas.show(self.image, whole_input=True, badge=badge,
                              note=f"Model input: the whole image ({self.image.width}×{self.image.height}), {INPUT_NOTE}.")
-        elif self.mode == "manual":
+        else:
             n = len(self.manual_regions)
             self.canvas.show(self.image, boxes=self.manual_regions, badge=badge,
                              note=("Drag on the image to draw a rectangle." if n == 0 else
                                    f"Model input: {n} selected rectangle(s), each classified separately."))
-        else:
-            padded = [pad_box(r.box, self.params.padding_frac, self.image.size) for r in self._auto_regions]
-            self.canvas.show(self.image, boxes=padded, badge=badge,
-                             note=f"Model input: {len(padded)} detected region(s) with {100 * self.params.padding_frac:.0f} % padding.")
-
-    def capture_background(self) -> None:
-        frame = self.camera.latest() if self.camera.running else None
-        if frame is None:
-            messagebox.showinfo("Background", "Start the camera first, with the EMPTY scene in view.")
-            return
-        self.background = np.asarray(frame_to_pil(frame))
-        self.bg_label.config(text="Background reference captured. Keep the camera still.", fg=ui.GREEN)
-        self.on_params()
-
-    def clear_background(self) -> None:
-        self.background = None
-        self.bg_label.config(text="No background reference: the image border is assumed to be plain background.", fg=ui.MUTED)
-        self.on_params()
-
     # ================================================================== modes / regions
     def on_mode(self, clear: bool = True) -> None:
         notes = {"single": "Single Product: the whole image is classified as one product.",
-                 "auto": "Experimental: OpenCV finds regions on a plain background; each region is classified separately.",
                  "manual": "Manual Regions: drag rectangles on the captured image. Frame vs crop compares the whole "
                            "frame with ONE rectangle (diagnostic only)."}
         self.mode_note.config(text=notes[self.mode])
         (self.manual_row.grid() if self.mode == "manual" else self.manual_row.grid_remove())
-        if self.mode == "auto" and self.image is not None:
-            self.run_detection()
-        self._invalidate()
-        self.refresh_all()
-
-    def run_detection(self) -> None:
-        bg = self.background if (self.background is not None and self.image is not None
-                                 and self.background.shape[:2] == (self.image.height, self.image.width)) else None
-        det = detect_regions(np.asarray(self.image), self.params, bg)
-        self._auto_regions, self._auto_ok = det.regions, det.reliable
-        self.camera_msg.config(text=f"{len(det.regions)} region(s) found" + ("" if det.reliable else f" — unreliable: {det.reason}"),
-                               fg=ui.MUTED if det.reliable else ui.AMBER)
-
-    def on_params(self) -> None:
-        self.params = DetectionParams(sensitivity=self.sens_var.get(), min_area_frac=self.area_var.get() / 100,
-                                      padding_frac=self.pad_var.get() / 100, split_touching=self.split_var.get())
-        if self.mode == "auto" and self.image is not None:
-            self.run_detection()
         self._invalidate()
         self.refresh_all()
 
@@ -811,35 +702,30 @@ class SmartScaleApp:
         if self.image is None:
             self.banner.set(None, "No image. Capture or upload a photograph first.")
             return
-        if self.mode == "auto":
-            self.run_detection()
         regions = self._regions_for_mode()
         key = self._key()
         self.verify_id += 1
         self.confirmed_id = None
         if self._model_ready():
-            pad = self.params.padding_frac if self.mode == "auto" else 0.0
             self.banner.set(None, "Analysing…")
             self.root.update_idletasks()
             try:
-                preds = classify_regions(self.registry.predictor(self.exp), self.image, regions, pad)
+                preds = classify_regions(self.registry.predictor(self.exp), self.image, regions)
             except Exception as e:                                # noqa: BLE001
                 self.store.clear()
                 self.refresh_all()
                 self.banner.set(None, f"Model unavailable ({type(e).__name__}: {e}). No prediction is shown.")
                 return
-            self.store.put(key, {"preds": preds, "seg_ok": self._auto_ok if self.mode == "auto" else True,
+            self.store.put(key, {"preds": preds, "seg_ok": True,
                                  "verify_id": self.verify_id})
         else:
-            self.store.put(key, {"preds": None, "n_regions": len(regions), "seg_ok": self._auto_ok,
+            self.store.put(key, {"preds": None, "n_regions": len(regions), "seg_ok": True,
                                  "verify_id": self.verify_id})
         self.refresh_all()
 
     def _regions_for_mode(self) -> list[Region]:
         if self.mode == "single":
             return [Region((0, 0, self.image.width, self.image.height), source="whole image")]
-        if self.mode == "auto":
-            return self._auto_regions
         return [Region(b, source="manual") for b in self.manual_regions]
 
     def _input_description(self) -> str:
@@ -848,11 +734,8 @@ class SmartScaleApp:
         size = f"{self.image.width}×{self.image.height} px"
         if self.mode == "single":
             return f"Input: the whole frame ({size}) — {INPUT_NOTE}."
-        if self.mode == "manual":
-            boxes = "; ".join(f"#{i} ({b[0]},{b[1]})–({b[2]},{b[3]})" for i, b in enumerate(self.manual_regions, 1))
-            return f"Input: {len(self.manual_regions)} selected rectangle(s) of the {size} frame {boxes}".strip() + "."
-        return (f"Input: {len(self._auto_regions)} automatically detected region(s) of the {size} frame, "
-                f"{100 * self.params.padding_frac:.0f} % padding.")
+        boxes = "; ".join(f"#{i} ({b[0]},{b[1]})–({b[2]},{b[3]})" for i, b in enumerate(self.manual_regions, 1))
+        return f"Input: {len(self.manual_regions)} selected rectangle(s) of the {size} frame {boxes}".strip() + "."
 
     # ------------------------------------------------------------------ compare all models
     def _compare_input(self) -> tuple[Image.Image, str]:
@@ -862,7 +745,7 @@ class SmartScaleApp:
         return self.image, f"whole frame {self.image.width}×{self.image.height}"
 
     def _compare_sig(self) -> tuple:
-        return (self.store.image_version, self.mode, self._region_sig(), self._params_sig())
+        return (self.store.image_version, self.mode, self._region_sig())
 
     def compare_models(self) -> None:
         if self.image is None:
