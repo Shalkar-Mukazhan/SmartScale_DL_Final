@@ -1,0 +1,195 @@
+image_id,true_label,predicted_label,calibrated_confidence,model,seed,runs_wrong,lighting,packaging,background,angle,suggested_category
+apple_036,apple,tomato,0.9999958189454682,resnet18,123,E1_seed123;E1_seed2026;E1_seed42;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026;E3_seed42,normal,transparent,light_table,top,similar appearance
+banana_018,banana,tomato,0.9999875021732848,resnet18,123,E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026;E3_seed42,normal,transparent,light_table,top,transparent packaging
+cucumber_036,cucumber,banana,0.9998906566247476,resnet18,123,E1_seed2026;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026;E3_seed42,low,transparent,other,side,similar appearance
+apple_010,apple,tomato,0.9998118569974692,resnet18,123,E1_seed123;E1_seed2026;E1_seed42;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026;E3_seed42,normal,transparent,light_table,diagonal,similar appearance
+apple_020,apple,orange,0.9995475478367511,resnet18,123,E1_seed123;E1_seed2026;E1_seed42;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026;E3_seed42,unknown,transparent,dark_surface,top,similar appearance
+apple_030,apple,banana,0.9995371534100586,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E2_seed2026;E2_seed42;E3_seed2026;E3_seed42,normal,none,light_table,diagonal,other / uncertain
+cucumber_020,cucumber,tomato,0.9988672046349746,resnet18,123,E1_seed2026;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026,normal,transparent,light_table,top,transparent packaging
+banana_017,banana,tomato,0.9987513439968545,resnet18,123,E1_seed123;E1_seed42;E2_seed123;E2_seed2026;E2_seed42;E3_seed123,normal,transparent,light_table,top,transparent packaging
+banana_020,banana,tomato,0.9985573167976355,resnet18,123,E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026,normal,transparent,dark_surface,top,transparent packaging
+apple_012,apple,tomato,0.9982774479206766,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026,normal,transparent,light_table,top,similar appearance
+apple_009,apple,tomato,0.995820894625137,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026;E3_seed42,normal,transparent,light_table,top,similar appearance
+orange_014,orange,tomato,0.9951096648512454,resnet18,123,E1_seed123;E1_seed2026;E1_seed42;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026;E3_seed42,normal,transparent,light_table,diagonal,similar appearance
+cucumber_012,cucumber,tomato,0.9948517735023551,resnet18,123,E1_seed2026;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026,normal,transparent,light_table,top,transparent packaging
+cucumber_039,cucumber,tomato,0.993430586686009,resnet18,2026,E1_seed2026;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026,low,transparent,hand,side,low lighting + packaging
+apple_023,apple,banana,0.9913823213852963,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026;E3_seed42,unknown,transparent,dark_surface,top,transparent packaging
+apple_021,apple,tomato,0.9912559016876892,resnet18,2026,E1_seed123;E1_seed2026;E1_seed42;E2_seed2026;E2_seed42;E3_seed2026;E3_seed42,unknown,transparent,dark_surface,top,similar appearance
+cucumber_026,cucumber,apple,0.9900669169113359,resnet18,123,E2_seed123;E2_seed2026;E2_seed42;E3_seed123,low,none,dark_surface,side,low lighting
+cucumber_032,cucumber,tomato,0.9884392080010194,resnet18,2026,E1_seed2026;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026,low,transparent,other,top,low lighting + packaging
+cucumber_016,cucumber,tomato,0.9868738501590627,resnet18,2026,E1_seed2026;E1_seed42;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026,normal,transparent,light_table,top,transparent packaging
+cucumber_013,cucumber,tomato,0.985944379999144,resnet18,123,E1_seed123;E1_seed2026;E1_seed42;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026;E3_seed42,normal,transparent,light_table,top,transparent packaging
+tomato_036,tomato,apple,0.9809562195173872,resnet18,123,E1_seed123;E1_seed2026;E1_seed42;E2_seed123;E3_seed123;E3_seed2026;E3_seed42,normal,transparent,hand,side,similar appearance
+tomato_037,tomato,apple,0.9805333610141981,resnet18,123,E1_seed123;E1_seed2026;E1_seed42;E2_seed123;E3_seed123;E3_seed2026,unknown,transparent,other,top,similar appearance
+cucumber_028,cucumber,banana,0.9800158337173075,resnet18,42,E2_seed123;E2_seed2026;E2_seed42;E3_seed2026;E3_seed42,low,none,other,top,similar appearance
+banana_032,banana,tomato,0.9789904503012012,resnet18,123,E2_seed123;E2_seed2026;E3_seed123;E3_seed2026,unknown,transparent,dark_surface,side,transparent packaging
+apple_035,apple,banana,0.9779433850954409,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026;E3_seed42,normal,transparent,light_table,top,transparent packaging
+banana_019,banana,tomato,0.9767013627046406,resnet18,123,E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026,normal,transparent,light_table,top,transparent packaging
+apple_008,apple,tomato,0.9765002742483473,resnet18,42,E1_seed123;E1_seed2026;E2_seed2026;E2_seed42;E3_seed2026,normal,transparent,light_table,top,similar appearance
+cucumber_015,cucumber,tomato,0.9762272446932803,resnet18,2026,E1_seed2026;E1_seed42;E2_seed2026;E2_seed42;E3_seed2026,normal,transparent,light_table,top,transparent packaging
+cucumber_017,cucumber,tomato,0.9754470023127402,resnet18,2026,E1_seed2026;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026;E3_seed42,normal,transparent,light_table,top,transparent packaging
+cucumber_014,cucumber,tomato,0.9753874620161547,resnet18,123,E1_seed2026;E1_seed42;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026,normal,transparent,light_table,top,transparent packaging
+orange_039,orange,banana,0.974969173530277,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E2_seed2026;E2_seed42;E3_seed2026;E3_seed42,low,transparent,dark_surface,top,low lighting + packaging
+tomato_017,tomato,orange,0.9748650217190665,resnet18,2026,E1_seed123;E1_seed2026;E1_seed42;E2_seed2026;E3_seed123;E3_seed2026,low,none,dark_surface,top,similar appearance
+apple_037,apple,banana,0.9718918698205558,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E2_seed2026;E2_seed42;E3_seed2026;E3_seed42,normal,transparent,other,top,transparent packaging
+apple_041,apple,banana,0.9713946490520314,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026;E3_seed42,low,transparent,hand,side,low lighting + packaging
+apple_039,apple,banana,0.9707575349705666,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026;E3_seed42,low,transparent,dark_surface,side,low lighting + packaging
+apple_011,apple,banana,0.9691292316912159,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026;E3_seed42,unknown,transparent,dark_surface,side,transparent packaging
+orange_032,orange,banana,0.9666570494778725,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E2_seed42;E3_seed2026;E3_seed42,low,transparent,other,top,low lighting + packaging
+apple_013,apple,tomato,0.9638563912532525,resnet18,123,E1_seed123;E1_seed2026;E1_seed42;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026;E3_seed42,normal,transparent,other,side,similar appearance
+cucumber_021,cucumber,banana,0.9635113375943237,resnet18,2026,E1_seed2026;E3_seed2026;E3_seed42,low,none,other,top,similar appearance
+tomato_019,tomato,apple,0.9609911268703134,resnet18,123,E1_seed123;E1_seed2026;E1_seed42;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026,low,none,hand,side,similar appearance
+tomato_038,tomato,apple,0.9608410992701476,resnet18,123,E1_seed2026;E1_seed42;E3_seed123,unknown,transparent,hand,top,similar appearance
+apple_043,apple,banana,0.9603464137477659,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026;E3_seed42,low,transparent,hand,side,low lighting + packaging
+apple_040,apple,banana,0.9602827331711818,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E2_seed2026;E2_seed42;E3_seed2026;E3_seed42,low,transparent,dark_surface,side,low lighting + packaging
+banana_012,banana,tomato,0.9594279969634978,resnet18,123,E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026,normal,transparent,dark_surface,top,transparent packaging
+orange_038,orange,tomato,0.952005016242309,resnet18,2026,E1_seed123;E1_seed2026;E1_seed42;E2_seed2026;E2_seed42;E3_seed2026;E3_seed42,low,transparent,dark_surface,top,similar appearance
+tomato_045,tomato,banana,0.9515690659307685,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026;E3_seed42,low,transparent,other,side,low lighting + packaging
+orange_011,orange,tomato,0.9481811529977865,resnet18,2026,E1_seed123;E1_seed2026;E1_seed42;E2_seed2026;E2_seed42;E3_seed2026;E3_seed42,normal,transparent,light_table,top,similar appearance
+apple_047,apple,banana,0.9475261159145076,resnet18,2026,E1_seed123;E1_seed2026;E1_seed42;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026;E3_seed42,unknown,transparent,hand,side,transparent packaging
+orange_017,orange,tomato,0.9444264684480942,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E2_seed2026;E2_seed42;E3_seed2026;E3_seed42,normal,transparent,dark_surface,side,similar appearance
+orange_035,orange,banana,0.9436577880664383,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E3_seed42,low,transparent,other,top,low lighting + packaging
+tomato_031,tomato,apple,0.9407513476736704,resnet18,123,E1_seed123;E1_seed2026;E1_seed42;E2_seed123;E2_seed2026;E3_seed123,normal,transparent,light_table,diagonal,similar appearance
+banana_015,banana,tomato,0.9399787952820353,resnet18,123,E2_seed123;E2_seed2026;E2_seed42;E3_seed123,normal,transparent,light_table,top,transparent packaging
+apple_034,apple,orange,0.9372242857404535,resnet18,123,E1_seed123;E1_seed2026;E1_seed42;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026;E3_seed42,normal,transparent,light_table,top,similar appearance
+cucumber_034,cucumber,tomato,0.9355361180778521,resnet18,2026,E2_seed123;E2_seed2026;E3_seed123;E3_seed2026,low,transparent,other,top,low lighting + packaging
+cucumber_011,cucumber,banana,0.9268891414399263,resnet18,2026,E1_seed2026;E1_seed42;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026;E3_seed42,normal,transparent,light_table,top,similar appearance
+tomato_023,tomato,apple,0.9263372479522053,resnet18,123,E1_seed123;E1_seed2026;E1_seed42;E2_seed123;E2_seed2026;E3_seed123;E3_seed2026,low,none,other,top,similar appearance
+apple_033,apple,tomato,0.925015716228784,resnet18,123,E1_seed123;E1_seed2026;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026;E3_seed42,normal,transparent,hand,top,similar appearance
+cucumber_009,cucumber,banana,0.9249995705926476,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E2_seed42;E3_seed2026;E3_seed42,normal,none,dark_surface,side,similar appearance
+apple_001,apple,banana,0.9178683008412041,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E3_seed42,normal,none,light_table,top,other / uncertain
+orange_016,orange,tomato,0.9163248154305002,resnet18,2026,E1_seed123;E1_seed2026;E1_seed42;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026;E3_seed42,normal,transparent,light_table,side,similar appearance
+cucumber_025,cucumber,orange,0.905812182912577,resnet18,123,E2_seed123;E2_seed2026;E3_seed123;E3_seed2026;E3_seed42,low,none,dark_surface,side,low lighting
+tomato_024,tomato,apple,0.9049525780602947,resnet18,123,E1_seed123;E1_seed2026;E1_seed42;E2_seed123,low,none,other,top,similar appearance
+banana_040,banana,orange,0.9017258773179102,resnet18,123,E1_seed2026;E1_seed42;E2_seed123;E2_seed2026;E2_seed42;E3_seed123,low,transparent,dark_surface,side,low lighting + packaging
+banana_011,banana,tomato,0.8956335320889236,resnet18,123,E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026,normal,transparent,dark_surface,top,transparent packaging
+banana_038,banana,tomato,0.8865941751525241,resnet18,2026,E1_seed123;E1_seed42;E2_seed123;E2_seed2026;E3_seed123;E3_seed2026,low,transparent,hand,top,low lighting + packaging
+orange_013,orange,tomato,0.8865210219965481,resnet18,2026,E1_seed123;E1_seed2026;E1_seed42;E2_seed2026;E3_seed123;E3_seed2026;E3_seed42,normal,transparent,light_table,diagonal,similar appearance
+tomato_007,tomato,orange,0.8863428766560535,resnet18,2026,E1_seed123;E1_seed2026;E1_seed42;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026,low,other,dark_surface,top,similar appearance
+orange_036,orange,banana,0.879054315541801,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E2_seed42;E3_seed42,low,transparent,other,side,low lighting + packaging
+cucumber_019,cucumber,tomato,0.8768604072683192,resnet18,2026,E1_seed2026;E2_seed2026;E3_seed2026,normal,transparent,light_table,top,transparent packaging
+cucumber_035,cucumber,tomato,0.8747876902885537,resnet18,2026,E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026;E3_seed42,low,transparent,hand,side,low lighting + packaging
+cucumber_031,cucumber,tomato,0.868979061496315,resnet18,2026,E2_seed2026;E3_seed2026;E3_seed42,low,transparent,dark_surface,top,low lighting + packaging
+cucumber_030,cucumber,banana,0.8681232842249876,resnet18,42,E2_seed123;E2_seed2026;E2_seed42;E3_seed2026;E3_seed42,low,none,other,top,similar appearance
+tomato_008,tomato,banana,0.8562202655572592,resnet18,2026,E1_seed123;E1_seed2026;E1_seed42;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026;E3_seed42,low,transparent,other,side,low lighting + packaging
+cucumber_038,cucumber,tomato,0.8558124639492958,resnet18,2026,E1_seed2026;E2_seed123;E2_seed2026;E3_seed2026;E3_seed42,low,transparent,hand,side,low lighting + packaging
+orange_040,orange,banana,0.846275116253843,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E3_seed42,low,transparent,other,side,low lighting + packaging
+orange_043,orange,banana,0.8362442657907336,small_cnn,123,E1_seed123;E1_seed2026;E1_seed42,normal,none,light_table,top,other / uncertain
+banana_037,banana,orange,0.8249802161648513,resnet18,123,E1_seed42;E2_seed123;E2_seed42;E3_seed123;E3_seed42,low,transparent,other,side,low lighting + packaging
+cucumber_027,cucumber,banana,0.816942257257162,resnet18,2026,E2_seed123;E2_seed2026;E2_seed42;E3_seed2026;E3_seed42,low,none,other,top,similar appearance
+orange_009,orange,banana,0.8017836581031372,small_cnn,123,E1_seed123;E1_seed2026;E1_seed42,normal,none,dark_surface,diagonal,other / uncertain
+tomato_041,tomato,apple,0.7957765611167025,resnet18,123,E1_seed123;E1_seed2026;E1_seed42;E3_seed123;E3_seed42,low,transparent,hand,side,similar appearance
+orange_034,orange,tomato,0.7810161125695276,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E2_seed42;E3_seed2026;E3_seed42,low,transparent,other,top,similar appearance
+orange_010,orange,banana,0.7767966195905798,small_cnn,123,E1_seed123;E1_seed2026;E1_seed42,normal,none,dark_surface,diagonal,other / uncertain
+orange_018,orange,banana,0.7762542498256376,small_cnn,2026,E1_seed123;E1_seed2026;E1_seed42,normal,transparent,dark_surface,side,transparent packaging
+orange_042,orange,banana,0.7737861850138753,small_cnn,123,E1_seed123;E1_seed2026;E1_seed42,normal,none,light_table,top,other / uncertain
+orange_008,orange,banana,0.7735413232160531,small_cnn,123,E1_seed123;E1_seed2026;E1_seed42,normal,none,light_table,top,other / uncertain
+orange_021,orange,banana,0.7660594685393771,small_cnn,2026,E1_seed123;E1_seed2026;E1_seed42,unknown,none,other,top,other / uncertain
+orange_012,orange,banana,0.7617315920012195,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E3_seed42,normal,transparent,light_table,diagonal,transparent packaging
+banana_033,banana,tomato,0.7601169538978695,resnet18,2026,E2_seed2026,low,transparent,dark_surface,top,low lighting + packaging
+apple_002,apple,banana,0.7584465457014623,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E3_seed2026;E3_seed42,normal,none,light_table,diagonal,other / uncertain
+tomato_021,tomato,apple,0.7554366062762892,small_cnn,2026,E1_seed123;E1_seed2026;E1_seed42,low,none,hand,side,similar appearance
+orange_007,orange,banana,0.7514729030355161,small_cnn,123,E1_seed123;E1_seed2026;E1_seed42,normal,none,light_table,diagonal,other / uncertain
+orange_015,orange,tomato,0.7512823071300297,resnet18,2026,E1_seed123;E1_seed2026;E1_seed42;E2_seed2026;E2_seed42;E3_seed2026,normal,transparent,light_table,top,similar appearance
+orange_033,orange,banana,0.7468823142783165,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E3_seed42,low,transparent,other,top,low lighting + packaging
+apple_029,apple,banana,0.7443209198907529,small_cnn,2026,E1_seed123;E1_seed2026;E1_seed42,normal,none,light_table,diagonal,other / uncertain
+apple_019,apple,tomato,0.743032796256682,resnet18,42,E1_seed123;E1_seed42;E3_seed42,unknown,none,hand,top,similar appearance
+apple_028,apple,banana,0.7426399969241119,small_cnn,2026,E1_seed123;E1_seed2026;E1_seed42,normal,none,light_table,side,other / uncertain
+tomato_004,tomato,orange,0.7413406285191864,resnet18,123,E1_seed123;E1_seed2026;E1_seed42;E2_seed123;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026,low,none,light_table,side,similar appearance
+tomato_018,tomato,orange,0.7405764450343357,resnet18,123,E1_seed123;E1_seed2026;E1_seed42;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026,low,none,hand,side,similar appearance
+apple_045,apple,banana,0.7363060264094786,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E2_seed42;E3_seed42,low,transparent,dark_surface,top,low lighting + packaging
+orange_025,orange,banana,0.7164781239452,small_cnn,2026,E1_seed123;E1_seed2026;E1_seed42,low,none,hand,side,low lighting
+cucumber_008,cucumber,banana,0.7152010161682091,small_cnn,2026,E1_seed123;E1_seed2026;E1_seed42,normal,none,dark_surface,top,similar appearance
+cucumber_010,cucumber,banana,0.7074565721715872,small_cnn,2026,E1_seed2026;E1_seed42,normal,none,other,top,similar appearance
+orange_006,orange,banana,0.7071760880593531,small_cnn,123,E1_seed123;E1_seed2026;E1_seed42,normal,none,light_table,diagonal,other / uncertain
+orange_019,orange,banana,0.7016324580139348,small_cnn,2026,E1_seed123;E1_seed2026;E1_seed42;E2_seed42;E3_seed42,normal,transparent,hand,diagonal,transparent packaging
+tomato_005,tomato,apple,0.6986491459957326,resnet18,123,E2_seed123,normal,none,hand,top,similar appearance
+orange_020,orange,banana,0.6914119767876308,small_cnn,123,E1_seed123;E1_seed2026;E1_seed42;E3_seed42,normal,transparent,hand,side,transparent packaging
+banana_026,banana,orange,0.6864535020115524,resnet18,123,E1_seed123;E1_seed2026;E1_seed42;E2_seed123,low,none,other,top,low lighting
+orange_003,orange,banana,0.6775929718519009,small_cnn,2026,E1_seed123;E1_seed2026;E1_seed42,normal,none,light_table,top,other / uncertain
+orange_037,orange,banana,0.6756795156855867,small_cnn,123,E1_seed123;E1_seed2026;E1_seed42,low,transparent,other,top,low lighting + packaging
+cucumber_022,cucumber,banana,0.6754694712126114,resnet18,2026,E3_seed2026,low,none,other,top,similar appearance
+cucumber_001,cucumber,banana,0.6701452539972131,small_cnn,2026,E1_seed123;E1_seed2026;E1_seed42,normal,none,light_table,diagonal,similar appearance
+banana_023,banana,apple,0.665998770757043,resnet18,123,E1_seed123;E1_seed42;E2_seed123,low,none,hand,side,low lighting
+tomato_042,tomato,apple,0.6566484265747303,resnet18,123,E1_seed123;E1_seed2026;E1_seed42;E2_seed123;E3_seed123;E3_seed42,low,transparent,hand,side,similar appearance
+apple_042,apple,cucumber,0.6510604748001607,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E3_seed42,low,transparent,other,side,low lighting + packaging
+tomato_033,tomato,apple,0.6406785555058769,small_cnn,42,E1_seed123;E1_seed2026;E1_seed42,normal,transparent,hand,top,similar appearance
+tomato_043,tomato,apple,0.638104862912291,resnet18,123,E1_seed123;E1_seed2026;E1_seed42;E3_seed123,low,transparent,other,side,similar appearance
+orange_002,orange,banana,0.6342963414552816,small_cnn,123,E1_seed123;E1_seed2026;E1_seed42,normal,none,light_table,side,other / uncertain
+apple_007,apple,tomato,0.6267223617457429,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E3_seed42,low,none,light_table,side,similar appearance
+apple_014,apple,tomato,0.6246042143698379,resnet18,123,E1_seed123;E1_seed2026;E1_seed42;E3_seed123,normal,transparent,other,side,similar appearance
+cucumber_003,cucumber,banana,0.6117488126313875,small_cnn,2026,E1_seed2026;E1_seed42,normal,none,light_table,top,similar appearance
+orange_044,orange,banana,0.6105874729449198,small_cnn,123,E1_seed123,normal,none,light_table,side,other / uncertain
+orange_004,orange,banana,0.6060469213355302,small_cnn,2026,E1_seed123;E1_seed2026;E1_seed42,normal,none,light_table,diagonal,other / uncertain
+apple_044,apple,cucumber,0.598720097207949,resnet18,2026,E1_seed123;E1_seed2026;E1_seed42;E2_seed2026;E2_seed42;E3_seed123;E3_seed2026;E3_seed42,low,transparent,other,side,low lighting + packaging
+cucumber_002,cucumber,banana,0.596736074755051,small_cnn,2026,E1_seed2026;E1_seed42,normal,none,light_table,top,similar appearance
+orange_028,orange,banana,0.5966622804883673,small_cnn,123,E1_seed123;E1_seed2026;E1_seed42,unknown,none,hand,side,other / uncertain
+apple_031,apple,banana,0.5963739623717006,small_cnn,123,E1_seed123;E1_seed2026,normal,none,light_table,diagonal,other / uncertain
+tomato_016,tomato,apple,0.5948097321707629,small_cnn,2026,E1_seed123;E1_seed2026;E1_seed42,low,none,hand,side,similar appearance
+banana_014,banana,tomato,0.584744702564505,resnet18,2026,E2_seed123;E2_seed2026;E3_seed123,normal,transparent,light_table,top,transparent packaging
+orange_026,orange,banana,0.5805609506383009,small_cnn,2026,E1_seed123;E1_seed2026;E1_seed42,low,none,dark_surface,top,low lighting
+cucumber_018,cucumber,tomato,0.5788805264894838,resnet18,2026,E1_seed2026;E2_seed42;E3_seed2026,normal,transparent,light_table,top,transparent packaging
+orange_029,orange,cucumber,0.5745320331979944,small_cnn,123,E1_seed123;E1_seed2026;E1_seed42,low,none,other,top,low lighting
+banana_031,banana,orange,0.5730718987778405,resnet18,123,E1_seed123;E1_seed42;E2_seed42;E3_seed123,low,transparent,other,top,low lighting + packaging
+cucumber_041,cucumber,banana,0.5694291995479567,small_cnn,2026,E1_seed2026;E1_seed42,normal,none,other,top,similar appearance
+orange_041,orange,banana,0.5689244964193225,small_cnn,2026,E1_seed123;E1_seed2026;E1_seed42,low,transparent,hand,side,low lighting + packaging
+banana_029,banana,apple,0.5683140265719385,resnet18,2026,E2_seed2026,low,none,hand,other,low lighting
+apple_032,apple,banana,0.5658385301886227,small_cnn,2026,E1_seed123;E1_seed2026,normal,none,hand,top,other / uncertain
+cucumber_040,cucumber,banana,0.5648298712814204,small_cnn,2026,E1_seed2026;E1_seed42,normal,none,light_table,top,similar appearance
+tomato_032,tomato,apple,0.5590756143953348,small_cnn,42,E1_seed123;E1_seed2026;E1_seed42,normal,transparent,light_table,diagonal,similar appearance
+orange_027,orange,banana,0.552174127375444,small_cnn,2026,E1_seed123;E1_seed2026;E1_seed42,low,none,dark_surface,top,low lighting
+apple_003,apple,banana,0.551089501870973,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E3_seed42,low,none,light_table,side,low lighting
+apple_005,apple,banana,0.5502480533499818,small_cnn,2026,E1_seed123;E1_seed2026,normal,none,light_table,diagonal,other / uncertain
+orange_001,orange,banana,0.5404744929770381,small_cnn,123,E1_seed123;E1_seed2026,normal,none,light_table,side,other / uncertain
+tomato_030,tomato,banana,0.5402118440351811,small_cnn,2026,E1_seed123;E1_seed2026;E1_seed42,normal,transparent,light_table,top,transparent packaging
+orange_030,orange,cucumber,0.5374955963488847,small_cnn,123,E1_seed123;E1_seed2026;E1_seed42,low,none,other,top,low lighting
+cucumber_004,cucumber,banana,0.5328209175590728,small_cnn,2026,E1_seed2026;E1_seed42,normal,none,light_table,top,similar appearance
+cucumber_033,cucumber,banana,0.5128709716561426,resnet18,2026,E3_seed2026,low,transparent,other,top,similar appearance
+apple_016,apple,tomato,0.5102478214668225,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E2_seed42,normal,transparent,other,side,similar appearance
+apple_017,apple,tomato,0.5097249652719031,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E2_seed42,normal,transparent,light_table,top,similar appearance
+tomato_035,tomato,banana,0.5093461196688341,small_cnn,2026,E1_seed123;E1_seed2026;E1_seed42,normal,transparent,other,top,transparent packaging
+apple_048,apple,banana,0.5044285071355812,small_cnn,123,E1_seed123,normal,none,light_table,top,other / uncertain
+tomato_022,tomato,apple,0.5021811101216537,small_cnn,2026,E1_seed123;E1_seed2026;E1_seed42,low,none,hand,side,similar appearance
+cucumber_023,cucumber,banana,0.49428709483862204,resnet18,2026,E3_seed2026,low,none,other,top,similar appearance
+cucumber_005,cucumber,banana,0.4857029758742506,small_cnn,2026,E1_seed2026,normal,none,light_table,top,similar appearance
+cucumber_006,cucumber,banana,0.48113168669272943,small_cnn,2026,E1_seed2026,normal,none,light_table,top,similar appearance
+banana_036,banana,cucumber,0.4781964465585188,small_cnn,123,E1_seed123,low,transparent,other,side,similar appearance
+tomato_001,tomato,cucumber,0.4635642785653704,small_cnn,123,E1_seed123;E1_seed2026;E1_seed42,normal,none,light_table,top,other / uncertain
+apple_015,apple,tomato,0.4601855301558706,small_cnn,42,E1_seed123;E1_seed2026;E1_seed42,normal,none,hand,side,similar appearance
+cucumber_007,cucumber,banana,0.4581441972683524,small_cnn,2026,E1_seed2026,normal,none,dark_surface,diagonal,similar appearance
+tomato_010,tomato,cucumber,0.4562171542776881,small_cnn,123,E1_seed123,normal,none,other,top,other / uncertain
+apple_027,apple,banana,0.453827140219973,small_cnn,2026,E1_seed123;E1_seed2026;E1_seed42,normal,none,hand,side,other / uncertain
+apple_049,apple,banana,0.4504420740883396,small_cnn,123,E1_seed123,normal,none,light_table,top,other / uncertain
+orange_024,orange,banana,0.4490711910316013,small_cnn,2026,E1_seed123;E1_seed2026;E1_seed42,low,none,hand,top,low lighting
+apple_026,apple,banana,0.4476115696885009,small_cnn,2026,E1_seed123;E1_seed2026;E1_seed42,normal,none,hand,side,other / uncertain
+apple_004,apple,banana,0.4416394644775449,small_cnn,2026,E1_seed123;E1_seed2026,normal,none,light_table,top,other / uncertain
+tomato_028,tomato,cucumber,0.4415933594556318,small_cnn,123,E1_seed123;E1_seed2026;E1_seed42,normal,transparent,dark_surface,top,transparent packaging
+orange_005,orange,banana,0.4381134032144222,small_cnn,123,E1_seed123,normal,none,light_table,side,other / uncertain
+tomato_020,tomato,apple,0.43611286861953236,small_cnn,2026,E1_seed123;E1_seed2026;E1_seed42,low,none,dark_surface,top,similar appearance
+tomato_014,tomato,apple,0.42878887018607365,small_cnn,2026,E1_seed2026,normal,none,hand,top,similar appearance
+tomato_025,tomato,apple,0.4248476947046978,small_cnn,42,E1_seed123;E1_seed2026;E1_seed42,normal,transparent,dark_surface,top,similar appearance
+tomato_044,tomato,cucumber,0.4187446077864797,small_cnn,42,E1_seed123;E1_seed2026;E1_seed42,normal,transparent,other,top,transparent packaging
+tomato_002,tomato,cucumber,0.4071787936389938,small_cnn,123,E1_seed123;E1_seed2026,normal,none,light_table,top,other / uncertain
+tomato_029,tomato,cucumber,0.40639876189573715,small_cnn,123,E1_seed123;E1_seed2026;E1_seed42,normal,transparent,dark_surface,top,transparent packaging
+tomato_027,tomato,apple,0.4026286411045425,small_cnn,42,E1_seed123;E1_seed2026;E1_seed42,normal,transparent,dark_surface,top,similar appearance
+apple_018,apple,banana,0.40068082992904314,small_cnn,123,E1_seed123;E1_seed2026;E1_seed42,unknown,none,hand,top,other / uncertain
+banana_025,banana,cucumber,0.39834196703491814,small_cnn,2026,E1_seed123;E1_seed2026;E1_seed42,low,none,other,top,similar appearance
+apple_006,apple,tomato,0.39561741916057985,resnet18,42,E1_seed123;E1_seed2026;E1_seed42;E3_seed42,low,none,light_table,side,similar appearance
+banana_022,banana,cucumber,0.3906492431394077,small_cnn,123,E1_seed123;E1_seed42,low,none,other,top,similar appearance
+tomato_034,tomato,banana,0.38720505476283035,small_cnn,2026,E1_seed123;E1_seed2026;E1_seed42,normal,transparent,hand,top,transparent packaging
+orange_031,orange,banana,0.38668124138973103,small_cnn,123,E1_seed123;E1_seed2026;E1_seed42,low,none,other,top,low lighting
+cucumber_037,cucumber,tomato,0.3799401762451844,resnet18,2026,E2_seed2026;E3_seed2026,low,transparent,other,top,low lighting + packaging
+banana_028,banana,cucumber,0.3786295575216693,small_cnn,42,E1_seed42,low,none,hand,side,similar appearance
+banana_021,banana,cucumber,0.3766337262648235,small_cnn,123,E1_seed123,low,none,other,top,similar appearance
+banana_034,banana,cucumber,0.37659102257181526,small_cnn,123,E1_seed123;E1_seed2026,low,transparent,dark_surface,top,similar appearance
+tomato_026,tomato,apple,0.3758869497422757,small_cnn,42,E1_seed123;E1_seed2026;E1_seed42,normal,transparent,dark_surface,top,similar appearance
+tomato_048,tomato,apple,0.3689289506539333,small_cnn,2026,E1_seed2026,normal,none,dark_surface,top,similar appearance
+apple_022,apple,cucumber,0.3635342536786418,small_cnn,123,E1_seed123;E1_seed2026,normal,transparent,other,side,transparent packaging
+orange_023,orange,banana,0.35775494234169264,small_cnn,123,E1_seed123;E1_seed2026;E1_seed42,low,none,other,top,low lighting
+tomato_015,tomato,banana,0.34768960630554835,small_cnn,123,E1_seed123;E1_seed2026;E1_seed42,low,none,hand,top,low lighting
+apple_046,apple,banana,0.32437890576310796,small_cnn,123,E1_seed123;E1_seed42,low,transparent,dark_surface,side,low lighting + packaging
+orange_022,orange,banana,0.32155768706729976,small_cnn,42,E1_seed123;E1_seed2026;E1_seed42,low,none,other,top,low lighting
+tomato_039,tomato,banana,0.30717088332691384,small_cnn,2026,E1_seed123;E1_seed2026,normal,transparent,hand,top,transparent packaging
+tomato_040,tomato,cucumber,0.3018071273367553,small_cnn,123,E1_seed123;E1_seed2026;E1_seed42,unknown,transparent,hand,side,transparent packaging
+tomato_047,tomato,cucumber,0.2942017886117626,small_cnn,123,E1_seed123,normal,none,light_table,top,other / uncertain
+apple_038,apple,banana,0.27182075442344733,small_cnn,123,E1_seed123,low,none,hand,side,low lighting

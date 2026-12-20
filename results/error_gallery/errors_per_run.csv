@@ -1,0 +1,10 @@
+,n_errors
+E1_small_cnn_seed123,142
+E1_small_cnn_seed2026,153
+E1_small_cnn_seed42,136
+E2_resnet18_seed123,58
+E2_resnet18_seed2026,73
+E2_resnet18_seed42,69
+E3_resnet18_seed123,62
+E3_resnet18_seed2026,76
+E3_resnet18_seed42,63

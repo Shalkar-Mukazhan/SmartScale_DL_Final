@@ -1,0 +1,516 @@
+{
+  "created_at": "2026-12-20T21:56:53",
+  "ece_bins": 10,
+  "threshold_rule": {
+    "min_selective_accuracy": 0.9,
+    "min_accepted": 30,
+    "grid_step": 0.01,
+    "fallback_threshold": 0.8
+  },
+  "evaluation_config_sha256": "81ddd4da77a1ca96bb3cefa61faac9ad4aa6bb77ac9ad745b2658352cba637a7",
+  "class_names": [
+    "apple",
+    "banana",
+    "orange",
+    "tomato",
+    "cucumber"
+  ],
+  "test_manifest_sha256": "29e7c5327caab8aa984b7342615e9362cf5183fc9c9223edb2e574773c66b69a",
+  "runs": {
+    "E1_small_cnn_seed42": {
+      "experiment_id": "E1",
+      "model": "small_cnn",
+      "seed": 42,
+      "config": {
+        "experiment_id": "E1",
+        "description": "Custom CNN from scratch, standard cross-entropy (primary comparison)",
+        "seeds": [
+          42,
+          123,
+          2026
+        ],
+        "model": {
+          "name": "small_cnn",
+          "pretrained": false,
+          "dropout": 0.3
+        },
+        "data": {
+          "image_size": 224,
+          "normalization": "imagenet",
+          "num_workers": 0
+        },
+        "augmentation": {
+          "hflip_p": 0.5,
+          "rotation_deg": 10,
+          "translate": 0.05,
+          "scale_min": 0.9,
+          "scale_max": 1.1,
+          "brightness": 0.2,
+          "contrast": 0.2
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "batch_size": 32,
+          "max_epochs": 20,
+          "patience": 5,
+          "monitor": "val_macro_f1",
+          "loss": "cross_entropy",
+          "device": "auto"
+        }
+      },
+      "checkpoint": "weights/E1_small_cnn_seed42.pt",
+      "checkpoint_sha256": "2657886c3c60559312d3108283686ac009636c368b62bdb045c7ce2476f7b4e1",
+      "temperature": 0.953038651868447,
+      "threshold": 0.77,
+      "threshold_target_achieved": true,
+      "val_coverage": 0.453125,
+      "val_selective_accuracy": 0.9051724137931034,
+      "val_nll_before": 0.7104753177292067,
+      "val_nll_after": 0.7098554664505987,
+      "val_ece_before": 0.04732872860142839,
+      "val_ece_after": 0.04727724128847168
+    },
+    "E1_small_cnn_seed123": {
+      "experiment_id": "E1",
+      "model": "small_cnn",
+      "seed": 123,
+      "config": {
+        "experiment_id": "E1",
+        "description": "Custom CNN from scratch, standard cross-entropy (primary comparison)",
+        "seeds": [
+          42,
+          123,
+          2026
+        ],
+        "model": {
+          "name": "small_cnn",
+          "pretrained": false,
+          "dropout": 0.3
+        },
+        "data": {
+          "image_size": 224,
+          "normalization": "imagenet",
+          "num_workers": 0
+        },
+        "augmentation": {
+          "hflip_p": 0.5,
+          "rotation_deg": 10,
+          "translate": 0.05,
+          "scale_min": 0.9,
+          "scale_max": 1.1,
+          "brightness": 0.2,
+          "contrast": 0.2
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "batch_size": 32,
+          "max_epochs": 20,
+          "patience": 5,
+          "monitor": "val_macro_f1",
+          "loss": "cross_entropy",
+          "device": "auto"
+        }
+      },
+      "checkpoint": "weights/E1_small_cnn_seed123.pt",
+      "checkpoint_sha256": "b4b36c6b8c5b77a7f8c032ee67de5a98bb6beeb255707f6a16ee1aeee871526b",
+      "temperature": 1.0496867951204751,
+      "threshold": 0.81,
+      "threshold_target_achieved": true,
+      "val_coverage": 0.32421875,
+      "val_selective_accuracy": 0.9156626506024096,
+      "val_nll_before": 0.776239148554366,
+      "val_nll_after": 0.7755279154081371,
+      "val_ece_before": 0.060571229712224,
+      "val_ece_after": 0.06484403799186414
+    },
+    "E1_small_cnn_seed2026": {
+      "experiment_id": "E1",
+      "model": "small_cnn",
+      "seed": 2026,
+      "config": {
+        "experiment_id": "E1",
+        "description": "Custom CNN from scratch, standard cross-entropy (primary comparison)",
+        "seeds": [
+          42,
+          123,
+          2026
+        ],
+        "model": {
+          "name": "small_cnn",
+          "pretrained": false,
+          "dropout": 0.3
+        },
+        "data": {
+          "image_size": 224,
+          "normalization": "imagenet",
+          "num_workers": 0
+        },
+        "augmentation": {
+          "hflip_p": 0.5,
+          "rotation_deg": 10,
+          "translate": 0.05,
+          "scale_min": 0.9,
+          "scale_max": 1.1,
+          "brightness": 0.2,
+          "contrast": 0.2
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "batch_size": 32,
+          "max_epochs": 20,
+          "patience": 5,
+          "monitor": "val_macro_f1",
+          "loss": "cross_entropy",
+          "device": "auto"
+        }
+      },
+      "checkpoint": "weights/E1_small_cnn_seed2026.pt",
+      "checkpoint_sha256": "28f01cc29cbc1bee999bf0de1dad59004d807a311d93b802a405a156fb866ad3",
+      "temperature": 0.9333661721235352,
+      "threshold": 0.72,
+      "threshold_target_achieved": true,
+      "val_coverage": 0.55859375,
+      "val_selective_accuracy": 0.9020979020979021,
+      "val_nll_before": 0.635453963382038,
+      "val_nll_after": 0.6341812765820171,
+      "val_ece_before": 0.04831177658501362,
+      "val_ece_after": 0.04476948514373639
+    },
+    "E2_resnet18_seed42": {
+      "experiment_id": "E2",
+      "model": "resnet18",
+      "seed": 42,
+      "config": {
+        "experiment_id": "E2",
+        "description": "Pretrained ResNet-18, full fine-tuning, standard cross-entropy (primary comparison)",
+        "seeds": [
+          42,
+          123,
+          2026
+        ],
+        "model": {
+          "name": "resnet18",
+          "pretrained": true,
+          "dropout": 0.3
+        },
+        "data": {
+          "image_size": 224,
+          "normalization": "imagenet",
+          "num_workers": 0
+        },
+        "augmentation": {
+          "hflip_p": 0.5,
+          "rotation_deg": 10,
+          "translate": 0.05,
+          "scale_min": 0.9,
+          "scale_max": 1.1,
+          "brightness": 0.2,
+          "contrast": 0.2
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.0001,
+          "weight_decay": 0.0001,
+          "batch_size": 32,
+          "max_epochs": 20,
+          "patience": 5,
+          "monitor": "val_macro_f1",
+          "loss": "cross_entropy",
+          "device": "auto"
+        }
+      },
+      "checkpoint": "weights/E2_resnet18_seed42.pt",
+      "checkpoint_sha256": "e4ada05bf972e9f588986d607e7e6e4c606df06cc88b2bdd7e75f336aa9c5396",
+      "temperature": 0.7222791500050194,
+      "threshold": 0.0,
+      "threshold_target_achieved": true,
+      "val_coverage": 1.0,
+      "val_selective_accuracy": 0.97265625,
+      "val_nll_before": 0.09081911233470849,
+      "val_nll_after": 0.0813484352447669,
+      "val_ece_before": 0.026632229218854508,
+      "val_ece_after": 0.00819605847241672
+    },
+    "E2_resnet18_seed123": {
+      "experiment_id": "E2",
+      "model": "resnet18",
+      "seed": 123,
+      "config": {
+        "experiment_id": "E2",
+        "description": "Pretrained ResNet-18, full fine-tuning, standard cross-entropy (primary comparison)",
+        "seeds": [
+          42,
+          123,
+          2026
+        ],
+        "model": {
+          "name": "resnet18",
+          "pretrained": true,
+          "dropout": 0.3
+        },
+        "data": {
+          "image_size": 224,
+          "normalization": "imagenet",
+          "num_workers": 0
+        },
+        "augmentation": {
+          "hflip_p": 0.5,
+          "rotation_deg": 10,
+          "translate": 0.05,
+          "scale_min": 0.9,
+          "scale_max": 1.1,
+          "brightness": 0.2,
+          "contrast": 0.2
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.0001,
+          "weight_decay": 0.0001,
+          "batch_size": 32,
+          "max_epochs": 20,
+          "patience": 5,
+          "monitor": "val_macro_f1",
+          "loss": "cross_entropy",
+          "device": "auto"
+        }
+      },
+      "checkpoint": "weights/E2_resnet18_seed123.pt",
+      "checkpoint_sha256": "97c441667ccf13617644d2ed843c3f78217f16fe46b181f50cb0712e3a088478",
+      "temperature": 0.4419597756912484,
+      "threshold": 0.0,
+      "threshold_target_achieved": true,
+      "val_coverage": 1.0,
+      "val_selective_accuracy": 0.98828125,
+      "val_nll_before": 0.04175558262614798,
+      "val_nll_after": 0.030130282276194804,
+      "val_ece_before": 0.019086682135532246,
+      "val_ece_after": 0.007586629606517854
+    },
+    "E2_resnet18_seed2026": {
+      "experiment_id": "E2",
+      "model": "resnet18",
+      "seed": 2026,
+      "config": {
+        "experiment_id": "E2",
+        "description": "Pretrained ResNet-18, full fine-tuning, standard cross-entropy (primary comparison)",
+        "seeds": [
+          42,
+          123,
+          2026
+        ],
+        "model": {
+          "name": "resnet18",
+          "pretrained": true,
+          "dropout": 0.3
+        },
+        "data": {
+          "image_size": 224,
+          "normalization": "imagenet",
+          "num_workers": 0
+        },
+        "augmentation": {
+          "hflip_p": 0.5,
+          "rotation_deg": 10,
+          "translate": 0.05,
+          "scale_min": 0.9,
+          "scale_max": 1.1,
+          "brightness": 0.2,
+          "contrast": 0.2
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.0001,
+          "weight_decay": 0.0001,
+          "batch_size": 32,
+          "max_epochs": 20,
+          "patience": 5,
+          "monitor": "val_macro_f1",
+          "loss": "cross_entropy",
+          "device": "auto"
+        }
+      },
+      "checkpoint": "weights/E2_resnet18_seed2026.pt",
+      "checkpoint_sha256": "a67087e4f3dad3eed9e2535531ba3ffbe5344f121ef1b1c880288482ede24791",
+      "temperature": 0.8180550570847595,
+      "threshold": 0.0,
+      "threshold_target_achieved": true,
+      "val_coverage": 1.0,
+      "val_selective_accuracy": 0.98046875,
+      "val_nll_before": 0.0532617652796985,
+      "val_nll_after": 0.05110643909169799,
+      "val_ece_before": 0.015952430161806214,
+      "val_ece_after": 0.01176811748527589
+    },
+    "E3_resnet18_seed42": {
+      "experiment_id": "E3",
+      "model": "resnet18",
+      "seed": 42,
+      "config": {
+        "experiment_id": "E3",
+        "description": "Pretrained ResNet-18, full fine-tuning, class-weighted cross-entropy (supplementary imbalance experiment)",
+        "seeds": [
+          42,
+          123,
+          2026
+        ],
+        "model": {
+          "name": "resnet18",
+          "pretrained": true,
+          "dropout": 0.3
+        },
+        "data": {
+          "image_size": 224,
+          "normalization": "imagenet",
+          "num_workers": 0
+        },
+        "augmentation": {
+          "hflip_p": 0.5,
+          "rotation_deg": 10,
+          "translate": 0.05,
+          "scale_min": 0.9,
+          "scale_max": 1.1,
+          "brightness": 0.2,
+          "contrast": 0.2
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.0001,
+          "weight_decay": 0.0001,
+          "batch_size": 32,
+          "max_epochs": 20,
+          "patience": 5,
+          "monitor": "val_macro_f1",
+          "loss": "weighted_cross_entropy",
+          "device": "auto"
+        }
+      },
+      "checkpoint": "weights/E3_resnet18_seed42.pt",
+      "checkpoint_sha256": "576c7c22c06a0c305242103d829ec0bfbab31229930dd1acbf0e8515579f7305",
+      "temperature": 0.5549105223854186,
+      "threshold": 0.0,
+      "threshold_target_achieved": true,
+      "val_coverage": 1.0,
+      "val_selective_accuracy": 0.97265625,
+      "val_nll_before": 0.1420189682756159,
+      "val_nll_after": 0.11224946468877664,
+      "val_ece_before": 0.05982744112277675,
+      "val_ece_after": 0.03291602930004627
+    },
+    "E3_resnet18_seed123": {
+      "experiment_id": "E3",
+      "model": "resnet18",
+      "seed": 123,
+      "config": {
+        "experiment_id": "E3",
+        "description": "Pretrained ResNet-18, full fine-tuning, class-weighted cross-entropy (supplementary imbalance experiment)",
+        "seeds": [
+          42,
+          123,
+          2026
+        ],
+        "model": {
+          "name": "resnet18",
+          "pretrained": true,
+          "dropout": 0.3
+        },
+        "data": {
+          "image_size": 224,
+          "normalization": "imagenet",
+          "num_workers": 0
+        },
+        "augmentation": {
+          "hflip_p": 0.5,
+          "rotation_deg": 10,
+          "translate": 0.05,
+          "scale_min": 0.9,
+          "scale_max": 1.1,
+          "brightness": 0.2,
+          "contrast": 0.2
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.0001,
+          "weight_decay": 0.0001,
+          "batch_size": 32,
+          "max_epochs": 20,
+          "patience": 5,
+          "monitor": "val_macro_f1",
+          "loss": "weighted_cross_entropy",
+          "device": "auto"
+        }
+      },
+      "checkpoint": "weights/E3_resnet18_seed123.pt",
+      "checkpoint_sha256": "362a18e98a304d27ef6833ace534e3b801c5f7e3a0c87853f23ccaf130a2b097",
+      "temperature": 0.7036431437307085,
+      "threshold": 0.0,
+      "threshold_target_achieved": true,
+      "val_coverage": 1.0,
+      "val_selective_accuracy": 0.98046875,
+      "val_nll_before": 0.047989165552557084,
+      "val_nll_after": 0.04345923019557532,
+      "val_ece_before": 0.017653978114919793,
+      "val_ece_after": 0.013011455970412915
+    },
+    "E3_resnet18_seed2026": {
+      "experiment_id": "E3",
+      "model": "resnet18",
+      "seed": 2026,
+      "config": {
+        "experiment_id": "E3",
+        "description": "Pretrained ResNet-18, full fine-tuning, class-weighted cross-entropy (supplementary imbalance experiment)",
+        "seeds": [
+          42,
+          123,
+          2026
+        ],
+        "model": {
+          "name": "resnet18",
+          "pretrained": true,
+          "dropout": 0.3
+        },
+        "data": {
+          "image_size": 224,
+          "normalization": "imagenet",
+          "num_workers": 0
+        },
+        "augmentation": {
+          "hflip_p": 0.5,
+          "rotation_deg": 10,
+          "translate": 0.05,
+          "scale_min": 0.9,
+          "scale_max": 1.1,
+          "brightness": 0.2,
+          "contrast": 0.2
+        },
+        "training": {
+          "optimizer": "adamw",
+          "learning_rate": 0.0001,
+          "weight_decay": 0.0001,
+          "batch_size": 32,
+          "max_epochs": 20,
+          "patience": 5,
+          "monitor": "val_macro_f1",
+          "loss": "weighted_cross_entropy",
+          "device": "auto"
+        }
+      },
+      "checkpoint": "weights/E3_resnet18_seed2026.pt",
+      "checkpoint_sha256": "20b10557866c8f380516900b98f50046a6c56994d416a294e3fa5ca99430395e",
+      "temperature": 0.9271461456599657,
+      "threshold": 0.0,
+      "threshold_target_achieved": true,
+      "val_coverage": 1.0,
+      "val_selective_accuracy": 0.98046875,
+      "val_nll_before": 0.07148268030034235,
+      "val_nll_after": 0.07107066321998741,
+      "val_ece_before": 0.017611715040947433,
+      "val_ece_after": 0.016506562813247853
+    }
+  }
+}
