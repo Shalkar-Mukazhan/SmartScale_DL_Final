@@ -1,0 +1,6 @@
+class_name,class_id,n_train,weight,formula
+apple,0,240,0.8525,"N_train/(K*N_c) with N_train=1023, K=5"
+banana,1,240,0.8525,"N_train/(K*N_c) with N_train=1023, K=5"
+orange,2,221,0.9258,"N_train/(K*N_c) with N_train=1023, K=5"
+tomato,3,240,0.8525,"N_train/(K*N_c) with N_train=1023, K=5"
+cucumber,4,82,2.4951,"N_train/(K*N_c) with N_train=1023, K=5"

@@ -1,0 +1,31 @@
+step,class_name,boxes,unique_images
+0 all boxes,apple,4433,1299
+0 all boxes,banana,1805,817
+0 all boxes,orange,7287,1192
+0 all boxes,tomato,8103,1672
+0 all boxes,cucumber,1722,644
+1 valid coordinates,apple,4433,1299
+1 valid coordinates,banana,1805,817
+1 valid coordinates,orange,7287,1192
+1 valid coordinates,tomato,8103,1672
+1 valid coordinates,cucumber,1722,644
+2 IsDepiction != 1,apple,4151,1176
+2 IsDepiction != 1,banana,1766,809
+2 IsDepiction != 1,orange,7238,1183
+2 IsDepiction != 1,tomato,7915,1619
+2 IsDepiction != 1,cucumber,1722,644
+3 IsInside != 1,apple,3883,1153
+3 IsInside != 1,banana,1761,807
+3 IsInside != 1,orange,7183,1173
+3 IsInside != 1,tomato,7855,1616
+3 IsInside != 1,cucumber,1721,644
+4 one target class per photo,apple,3642,1077
+4 one target class per photo,banana,1633,759
+4 one target class per photo,orange,6830,1100
+4 one target class per photo,tomato,7470,1531
+4 one target class per photo,cucumber,1564,579
+"5 box w,h >= 10%",apple,2230,1022
+"5 box w,h >= 10%",banana,1285,730
+"5 box w,h >= 10%",orange,2889,964
+"5 box w,h >= 10%",tomato,4722,1436
+"5 box w,h >= 10%",cucumber,1256,569

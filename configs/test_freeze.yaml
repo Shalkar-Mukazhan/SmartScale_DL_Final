@@ -1,0 +1,10 @@
+# Filled in AFTER the smartphone test set has been committed AND pushed to GitHub.
+# The training preflight (python -m src.preflight) checks that:
+#   - origin points to github.com/<github_repo>,
+#   - freeze_commit contains data/test_public (manifest, FREEZE.json, every photo),
+#   - data/test_public is unchanged since this commit,
+#   - the commit is on a branch that is currently on GitHub (live `git ls-remote`),
+#   - the commit is publicly visible via the GitHub API without authentication.
+# Never put tokens or passwords here.
+freeze_commit: "884fbfbdffe49629b61ca2ace971478d9d6b6c6d"   # https://github.com/Shalkar-Mukazhan/smartscale-ai/commit/884fbfbdffe49629b61ca2ace971478d9d6b6c6d
+github_repo: "Shalkar-Mukazhan/smartscale-ai"

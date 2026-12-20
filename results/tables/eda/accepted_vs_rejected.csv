@@ -1,0 +1,6 @@
+class_name,ACCEPT,REJECT,UNREVIEWED,acceptance_rate_of_reviewed_%
+apple,320,174,464,64.8
+banana,315,153,224,67.3
+orange,276,587,0,32.0
+tomato,324,291,667,52.7
+cucumber,103,432,0,19.3

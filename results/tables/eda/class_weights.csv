@@ -1,0 +1,6 @@
+class_name,training_count,class_%,weight
+apple,240,23.46,0.8525
+banana,240,23.46,0.8525
+orange,221,21.6,0.9258
+tomato,240,23.46,0.8525
+cucumber,82,8.02,2.4951

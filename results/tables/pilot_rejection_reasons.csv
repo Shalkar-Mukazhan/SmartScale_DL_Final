@@ -1,0 +1,6 @@
+class_name,cooked,depiction,prepared_dish,processed_product,salad,sliced,too_small_px,wrong_label
+apple,0,0,1,2,0,2,6,4
+banana,2,1,1,0,0,3,2,0
+orange,0,2,1,0,0,13,8,1
+tomato,0,0,6,0,7,4,5,0
+cucumber,1,0,2,6,4,18,1,0

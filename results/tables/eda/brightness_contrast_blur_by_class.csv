@@ -1,0 +1,8 @@
+,brightness,brightness,contrast,contrast,blur_laplacian_var,blur_laplacian_var
+,mean,median,mean,median,mean,median
+class_name,,,,,,
+apple,108.3,108.7,53.4,53.1,430.3,178.9
+banana,120.4,121.3,54.3,53.8,588.0,366.7
+orange,118.4,118.8,44.8,43.7,198.3,116.4
+tomato,102.2,100.9,46.7,45.7,326.8,169.6
+cucumber,106.2,106.4,52.1,54.2,518.8,452.0

@@ -1,0 +1,715 @@
+sheet_id,position,image_id,class_name,visual_status,rejection_reason,notes,reviewer,review_method,review_date
+pilot_apple_001,1,016b6237ac3ceaf2,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_001,2,05d91f69787c2df5,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_001,3,0832353857d358d1,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_001,4,091edb8eb47e1375,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_001,5,187a8ec5b4cda064,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_001,6,1a8a09212b9a87da,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_001,7,22efd13f244984ba,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_001,8,273295af917ab30c,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_001,9,2ec0a7d75406b894,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_001,10,2fd8bf1378e19c23,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_001,11,3e8aeef2c948329c,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_001,12,3f7cb87f97a1ed83,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_002,1,41e2356b97f775c4,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_002,2,576a9033c0dfb828,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_002,3,5f3d754e388390ee,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_002,4,5f7f58b3cc39e973,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_002,5,6210a76fd0d0965d,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_002,6,68b0707fd67bee68,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_002,7,719cb4c28168d96b,apple,REVIEW,,"looks like a peach (fuzzy skin), photo with apricots and cherries",claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_002,8,78e893f3ee0e1b92,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_002,9,7b48a9a35bd6d138,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_002,10,82ae941415b35213,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_002,11,83d90403a2284f1d,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_002,12,87442371e423bef2,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_003,1,87c07e58650eb13f,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_003,2,8ce6d8afb2779d20,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_003,3,966b308fe3c010e6,apple,REJECT,wrong_label,peaches in baskets,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_003,4,9711141e8b25c880,apple,REJECT,processed_product,caramel/candy apples,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_003,5,97eae0a664d67c00,apple,REJECT,wrong_label,pear,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_003,6,9823c06df5c43392,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_003,7,9863043e7dc50e10,apple,ACCEPT,,apples with two pears (<1/3 of crop),claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_003,8,a1d51d3864baa758,apple,REJECT,sliced,sliced fruit wedges,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_003,9,a642ee560dd86743,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_003,10,a935ff785a004c36,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_003,11,b3e9352cb0ef77d2,apple,REJECT,processed_product,candy apples on sticks,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_003,12,c0b2f8deb89b1743,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_004,1,c2b41eda50d53424,apple,REJECT,sliced,bitten apple with paper band,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_004,2,c67dc18751bb9cb0,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_004,3,cf365ebd6e695ce7,apple,REJECT,prepared_dish,sliced apples in tart,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_004,4,d0dcfccec7091d4b,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_004,5,d490b9299927a6e2,apple,REJECT,wrong_label,peach ('Life is Peachy'),claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_004,6,f6725f485ee2c959,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_004,7,f75d1b754fdc3233,apple,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_apple_004,8,fa79954aa31eb32a,apple,REJECT,wrong_label,pile of peaches,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_001,1,02a8b5e8dfdb2476,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_001,2,031b15ab26ce3cdd,banana,REJECT,sliced,banana slices,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_001,3,04ded7b2261939b8,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_001,4,08dd20abfc77befa,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_001,5,1533197d441eca0c,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_001,6,1a92faf3eacc5729,banana,REVIEW,,banana with strawberries and grapes (~30% other fruit),claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_001,7,1c570f526f61adb3,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_001,8,1c6d454460d1f469,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_001,9,1f9212dccc4a85d2,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_001,10,20aed0110df54daa,banana,REJECT,depiction,illustration / repeated pattern,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_001,11,259a287a9f625df9,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_001,12,27d4b3f273ee822d,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_002,1,3c5fcb2087b29b73,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_002,2,3f1f25754abd7e6b,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_002,3,4b6056735793cea1,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_002,4,4bfe93da7a763143,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_002,5,4d8e945bfb323abe,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_002,6,500830b08c9618b6,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_002,7,52733befa1e1d3b3,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_002,8,566f903b8ccb0074,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_002,9,5cf78c17caa9236e,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_002,10,626b7fd953d89d15,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_002,11,6895c78bddfc8025,banana,REJECT,cooked,fried/caramelized banana halves,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_002,12,6d912b7f9a4a6be1,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_003,1,6ee1d3f3b596e120,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_003,2,746a50b5315c307d,banana,REJECT,cooked,grilled bananas,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_003,3,74a44994e3d6b962,banana,REJECT,prepared_dish,banana slices on pancakes,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_003,4,818adfd0817c675e,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_003,5,839a08e17cdbd22b,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_003,6,899cef068844ac12,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_003,7,8c3e59aae143360e,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_003,8,94e96f54aecc9505,banana,REVIEW,,banana with large zucchini in crop (mixed_content?),claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_003,9,9849379cdfd2a54b,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_003,10,9f9f0e8911b0c242,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_003,11,a29b18de7a9bc67c,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_003,12,a8850660be8e3d6e,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_004,1,a908c401d28b086d,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_004,2,aa4b88b1f645dfc1,banana,REVIEW,,"wall of identical small bananas, possibly composite image",claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_004,3,aea6f6ca61b08dbb,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_004,4,b86de5be0f0a0d21,banana,REJECT,sliced,cut/peeled banana,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_004,5,c460c977d7620fc1,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_004,6,c682818fe22eb309,banana,REJECT,sliced,banana slices on plate,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_004,7,c93a0979b7a28e6a,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_004,8,ca1fb6b7daeae8bf,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_004,9,de03f770cd9c2f08,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_004,10,e048783653813751,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_004,11,ea253b194255032a,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_banana_004,12,f653a0752bb70160,banana,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_001,1,001172cb8dbdb0d6,orange,REJECT,sliced,cut blood orange,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_001,2,003d3be546fe8fc2,orange,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_001,3,0115f8f796b52e3d,orange,REJECT,sliced,cut orange half,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_001,4,015567caba222a5d,orange,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_001,5,01918ed451cb9a4f,orange,REJECT,prepared_dish,orange slices on cake,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_001,6,02ac8e007a385d32,orange,REJECT,sliced,peeled segment being cut,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_001,7,0d558ed6959e3007,orange,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_001,8,138c4698f334e5ff,orange,REVIEW,,extreme close-up of peel,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_001,9,13cb6dfffd29f7cf,orange,REVIEW,,"yellow citrus, possibly lemon",claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_001,10,18ad4143967a8fef,orange,REVIEW,,"green citrus, possibly pomelo",claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_001,11,1afd1de3b7a5f13f,orange,REJECT,sliced,orange slices in bowl,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_001,12,1d5304d0daa58813,orange,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_002,1,1d84e793b7feee65,orange,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_002,2,1ebaaaf789e7cb7a,orange,REJECT,sliced,peeled segments (blurry),claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_002,3,1f0242924b3be5ed,orange,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_002,4,1f3724452eb0e14f,orange,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_002,5,1fa0ae90596712d3,orange,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_002,6,2026785eec354d9f,orange,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_002,7,27f047378f01e09c,orange,REJECT,sliced,mandarin segments,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_002,8,2bdd74695f11ed53,orange,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_002,9,3121d67d26e778f4,orange,REJECT,sliced,half of crop is a cut orange,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_002,10,31a2bb20fdaa24a9,orange,REJECT,wrong_label,lemon,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_002,11,31bc6b4798e5fbd2,orange,ACCEPT,,oranges in red net bag (packaging OK),claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_002,12,59bc584bb13972c2,orange,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_003,1,5fdd61ae7a962cc7,orange,REJECT,sliced,orange wedge,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_003,2,6471373a0dd4ba4b,orange,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_003,3,6c575166603ecf61,orange,REJECT,sliced,carved orange face,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_003,4,75654590136e4b4f,orange,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_003,5,793956db1c128a07,orange,REJECT,sliced,orange slices,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_003,6,85662ade490303a4,orange,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_003,7,8b02fcb86e03838d,orange,REVIEW,,"large yellow citrus in net, possibly pomelo",claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_003,8,8b918837d1c830d8,orange,REVIEW,,"yellow citrus on tree, possibly lemon",claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_003,9,8c7d69610416a787,orange,REJECT,sliced,cut orange half,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_003,10,8e54e54447787f18,orange,REJECT,depiction,software icon,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_003,11,8fa06d925cd13a74,orange,REJECT,sliced,orange slice close-up,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_003,12,b2de6dab260e17b0,orange,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_004,1,b3bd76d50711d872,orange,REVIEW,,"yellow citrus, possibly grapefruit",claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_004,2,c677e152e32aa4ff,orange,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_004,3,d1513688d5d4f160,orange,REVIEW,,"green/yellow citrus on tree, possibly lemon",claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_004,4,e2567dd988ce6fff,orange,REJECT,sliced,orange cross-section,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_004,5,e7597fedbd91b6a7,orange,REJECT,depiction,photo inside printed poster,claude_ai,ai_contact_sheet,2026-12-19
+pilot_orange_004,6,ec65ba7556943948,orange,REVIEW,,strong blur,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_001,1,017fd1fb009322fe,tomato,REJECT,sliced,sliced tomato on breakfast plate,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_001,2,01a1785f068dc09d,tomato,REJECT,salad,tomato salad,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_001,3,01ce2cd44f89588e,tomato,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_001,4,02be50e8462ac75a,tomato,REJECT,sliced,tomato slice,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_001,5,0d738818c94fe839,tomato,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_001,6,0e68bd3b55c4fdf9,tomato,REJECT,prepared_dish,tomato in plated dish,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_001,7,10734534b7deffd7,tomato,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_001,8,107c499dc12a8bd1,tomato,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_001,9,11e572b8ffed243a,tomato,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_001,10,1215c03fe5f70df6,tomato,ACCEPT,,green + red tomatoes (natural variety),claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_001,11,12eca021ad894e88,tomato,REJECT,salad,caprese with burrata,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_001,12,13a57fd8cee6d764,tomato,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_002,1,15218e33ee6fb5bd,tomato,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_002,2,16b6a7e8efae820e,tomato,REVIEW,,"backlit, blurry tomato on vine",claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_002,3,183015ae5961c3b7,tomato,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_002,4,19995e354c2e87d8,tomato,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_002,5,1cef173b46d792f7,tomato,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_002,6,288effe6eb7f5ea7,tomato,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_002,7,2eb7da62c2e5d133,tomato,REJECT,salad,tomato and avocado chunks,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_002,8,3b9acab3d81bf5c1,tomato,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_002,9,3f4973402b89a877,tomato,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_002,10,4dcf2e274671a67d,tomato,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_002,11,515c3c70801c5647,tomato,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_002,12,5549dbd6e32b8691,tomato,REJECT,sliced,chopped tomatoes in pot,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_003,1,64a7da22f0cd5697,tomato,REJECT,prepared_dish,tomato in burger,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_003,2,71bfbebba6a65b66,tomato,REJECT,prepared_dish,tomatoes on pizza/quiche,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_003,3,818e0b8f966f2d20,tomato,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_003,4,84053742fe304d74,tomato,REJECT,sliced,tomato cross-section,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_003,5,870fafc0362fe94e,tomato,REJECT,prepared_dish,tomato slices in sandwich,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_003,6,8b76b8fe3ac83f43,tomato,REJECT,salad,bread salad,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_003,7,8d7959d741362302,tomato,REJECT,salad,tomato salad,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_003,8,8daa37b38f2bc633,tomato,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_003,9,8efe1df054425634,tomato,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_003,10,9237651ed182576a,tomato,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_003,11,95a2a199d19b1178,tomato,REVIEW,,"blurry, barely visible in market crate",claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_003,12,98632f766f87d1d2,tomato,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_004,1,9fd1c62cacd5adb8,tomato,REJECT,salad,caprese salad,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_004,2,a5f56f7a99fdb394,tomato,REJECT,salad,cut tomato in salad,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_004,3,a7764d775577ad20,tomato,REVIEW,,whole cherry tomato on a party platter,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_004,4,be7fd15277d82639,tomato,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_004,5,ccaa909b4db692ba,tomato,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_004,6,d1e99e4601d921f9,tomato,ACCEPT,,tomatoes in plastic punnets (packaging OK),claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_004,7,d37ff165b467afc7,tomato,REVIEW,,"tiny red fruit on stem, blurry (currant tomato?)",claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_004,8,d6e255c84be01f80,tomato,REJECT,prepared_dish,sandwich,claude_ai,ai_contact_sheet,2026-12-19
+pilot_tomato_004,9,fa10fe54c7f5acc8,tomato,REJECT,prepared_dish,bruschetta,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_001,1,009bfd2738d8543d,cucumber,REJECT,sliced,cucumber slices in drink,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_001,2,02e5a63815b6e479,cucumber,REJECT,sliced,cucumber sticks on platter,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_001,3,0543b7b11c8eaa94,cucumber,REJECT,sliced,chopped cucumber,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_001,4,067d9be41a41aaf5,cucumber,REJECT,sliced,cut cucumber,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_001,5,06bcd93f0cf2f003,cucumber,REJECT,processed_product,pickles in jar,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_001,6,06e83bda7dd99c96,cucumber,REJECT,processed_product,pickles in bucket,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_001,7,0946c0abf211773d,cucumber,REJECT,cooked,grilled green pepper with meat,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_001,8,0cc693a91adc6e52,cucumber,REJECT,sliced,cucumber slices,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_001,9,0efed58c7c16bfe3,cucumber,REJECT,sliced,stacked cucumber slices,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_001,10,1463176572369680,cucumber,ACCEPT,,white cucumber variety,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_001,11,1b676026f2ec99a4,cucumber,REJECT,processed_product,pickle on platter,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_001,12,1d8714eb7fef97ee,cucumber,REJECT,sliced,slices with shrimp,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_002,1,1d94746ddb8d65f9,cucumber,REJECT,processed_product,pickles in brine,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_002,2,1de83fe85bbb04d8,cucumber,REJECT,sliced,fanned slices,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_002,3,2406df385f602b9b,cucumber,REJECT,sliced,cut piece on plate,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_002,4,329fcb07fa61c7e2,cucumber,REVIEW,,"narrow crop, cucumber vs zucchini unclear",claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_002,5,3d0d706eb31e025b,cucumber,REJECT,sliced,sliced zucchini/cucumber dish,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_002,6,40ee853cce28a2c2,cucumber,REVIEW,,"striped squash, cucumber vs zucchini unclear",claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_002,7,4101ba500c281eb8,cucumber,REJECT,salad,cucumber salad,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_002,8,449854c5a27d423e,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_002,9,48519c2e46d774d1,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_002,10,4e6fb086fde3720e,cucumber,ACCEPT,,striped snake/armenian cucumber,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_002,11,52e045b44eda499e,cucumber,REJECT,prepared_dish,thin slices with pistachios,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_002,12,550e39f737084241,cucumber,REJECT,salad,slices in salad,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_003,1,5c7267419287a3ab,cucumber,REJECT,processed_product,pickling jar with ad text,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_003,2,60f0a45af2632c05,cucumber,REJECT,sliced,cucumber spears,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_003,3,617d55931556e852,cucumber,REVIEW,,overripe orange cucumbers (unusual),claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_003,4,69fc97d3a4a091ad,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_003,5,7639be794e7c4264,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_003,6,7a76ae1642ce410f,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_003,7,7b4bc5db3fff7fc7,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_003,8,81303291b41e898d,cucumber,REJECT,sliced,slices with sausage,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_003,9,90086f2527a9421f,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_003,10,97d2acdc81d43861,cucumber,REJECT,sliced,slices with eggs,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_003,11,a182a89fa3ef25e4,cucumber,REJECT,sliced,cut cucumber in dish,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_003,12,b04f7462d226b020,cucumber,ACCEPT,,cucumbers in plastic container,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_004,1,b22f56393732ea1c,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_004,2,baa2aa3405fc8aa0,cucumber,REJECT,prepared_dish,slices on bread,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_004,3,bc251ef5251efd03,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_004,4,bd4ab54d94d26c84,cucumber,REJECT,sliced,slices on board,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_004,5,bddab3d82d41e0cb,cucumber,REJECT,salad,greek salad,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_004,6,c332da5094b0fe19,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_004,7,c5538eaa3320850f,cucumber,REJECT,sliced,garnish slice,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_004,8,ccdfd56db901493a,cucumber,REVIEW,,wrapped dark green object next to avocado,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_004,9,d5818606801fc035,cucumber,REJECT,sliced,slices on plate,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_004,10,df6ad528a87c9e50,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_004,11,e0e3ba96aaab9f03,cucumber,REJECT,salad,chopped salad,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_004,12,f03726a479b4ef33,cucumber,REJECT,sliced,halved lengthwise,claude_ai,ai_contact_sheet,2026-12-19
+pilot_cucumber_005,1,faa0453ecfeb8ade,cucumber,REJECT,processed_product,pickles in jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,1,2a4b11811dcd0ceb,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,2,6aae9038a2cb47ad,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,3,8b5e428bace215e6,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,4,6b99c64bd1ead75b,cucumber,REJECT,sliced,sticks,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,5,df9576897e1a2962,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,6,3cb529518ca6fb2a,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,7,faa7cd151a6a2894,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,8,976248e0db7a0256,cucumber,REJECT,sliced,chopped,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,9,1816059bc7d41342,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,10,32460e46349ce9a3,cucumber,REJECT,processed_product,pickles in jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,11,0ecc604d2ca1f055,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,12,757eea9c315ea188,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,13,06510b7db01b5473,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,14,2daa3d73b75e6558,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,15,1a2d2ac11273a9b7,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,16,c97729ae3c211d0f,cucumber,REJECT,processed_product,pickle slices,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,17,4a0e5d72466d942e,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,18,9ef1fda32619b08e,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,19,3037fe2ef2b4b44f,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,20,f1f2b42f006435ac,cucumber,REVIEW,,"blurry close-up, identity unclear",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,21,e9cf51b3eb3af9f2,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,22,1bed069fede7771b,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,23,f63fde3d504189ae,cucumber,REJECT,prepared_dish,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,24,0bdfd58cbb47a053,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,25,fca143d953f3abea,cucumber,REJECT,wrong_label,jalapeno package,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,26,f250e8a9e1dd7db5,cucumber,REJECT,prepared_dish,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,27,556800cee20af8c7,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,28,a37c583bf4df4ab8,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,29,3441aa8c50df6992,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_001,30,903842563d036aaa,cucumber,REVIEW,,pale/peeled-looking cucumber,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,1,606388dee36ac499,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,2,4be34e13b806f360,cucumber,REJECT,prepared_dish,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,3,0821bf4e79c52159,cucumber,REJECT,sliced,halved,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,4,9c8fa379f6ca2f6d,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,5,34a8b0d347d198e2,cucumber,REJECT,processed_product,pickles jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,6,b5fd88202b337194,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,7,12a6aa7661096b0d,cucumber,REVIEW,,"yellow+green squash at market, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,8,570a9fe7fbd97048,cucumber,REJECT,sliced,cut pieces,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,9,ad5052bc0f4e1803,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,10,42e1353e4b252052,cucumber,REJECT,processed_product,pickles jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,11,496a97aae1d83b1a,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,12,d69d81d6a72289f0,cucumber,REJECT,sliced,with egg,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,13,f3cb8cd019e119dd,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,14,8e5632d35c91e78d,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,15,d6b00723b7b74992,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,16,d052db0f15a2d4be,cucumber,REVIEW,,"smooth dark, cut piece, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,17,15e9c56ed41c914b,cucumber,REVIEW,,"with yellow squash, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,18,3e603360675b2408,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,19,e38665f0b813b50e,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,20,c542d605c0024365,cucumber,REJECT,prepared_dish,dip with slices,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,21,13fca22f020899b5,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,22,f95de657ea65adba,cucumber,REVIEW,,"smooth dark, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,23,db032de5be882070,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,24,0a083a8992053347,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,25,2a5dd8d5ba19eb4c,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,26,580aa9d6fe714528,cucumber,REJECT,processed_product,pickle jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,27,729cb09b2648bf1b,cucumber,REJECT,mixed_content,"beans, radishes, eggplant",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,28,4cc7c5810868e840,cucumber,REVIEW,,"blurry, possibly cut",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,29,e68bb0e03f9eb5d9,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_002,30,8ba418ecf29f2ed4,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,1,e66ec66d797043b1,cucumber,REJECT,prepared_dish,with salami,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,2,9d766a4042bc5ad0,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,3,0ff046c6a49fa066,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,4,11d952af176a09d3,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,5,09bc7df68955ce5a,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,6,b70362f900451e98,cucumber,REJECT,processed_product,kimchi sticks,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,7,291de70257da0065,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,8,4ddcf7a0e61e7e24,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,9,87bb35507b10c37d,cucumber,REJECT,sliced,zucchini slices,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,10,4e837ea3bb68e666,cucumber,REJECT,prepared_dish,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,11,546a7dcb054556be,cucumber,REVIEW,,"smooth dark, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,12,d7ec17d3ad680975,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,13,5e2fb60a867187c0,cucumber,REJECT,processed_product,pickle jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,14,9fd48f6c81430a41,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,15,7811e7c00598f0fc,cucumber,REJECT,prepared_dish,on bread,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,16,ffd3ee74971bda07,cucumber,REVIEW,,"on plant, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,17,391630df1320cd7e,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,18,149eb70671c08604,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,19,1e8430f0141e096c,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,20,4d239fcf45c54085,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,21,c2e3e24b39884c53,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,22,f47492981d294a4a,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,23,c3d45ce73c5622f9,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,24,0a43a4461c29dcda,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,25,c4c79328a8227e04,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,26,02411066fff6347c,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,27,cc4fa8efc5e911be,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,28,1f3542ae9f5362ea,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,29,7b9e6318ebffa6b1,cucumber,REVIEW,,"large textured green, identity unclear",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_003,30,0c8c4ec3de85009a,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,1,0bdcffbb5344f319,cucumber,REJECT,sliced,chopped,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,2,9d52ebe792288a33,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,3,07d4da9ff4908e0b,cucumber,REVIEW,,"whole on grill grate, cooked?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,4,94ff3cf87648b7a9,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,5,16e3ad1d0df81565,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,6,a618816323b87a71,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,7,19a029399e911cf0,cucumber,REJECT,processed_product,pickle jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,8,e54d0d632d6269f8,cucumber,REJECT,prepared_dish,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,9,750acf9f9303d5a3,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,10,c09abd76c09a1ac2,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,11,8910093dd750bda8,cucumber,REVIEW,,"dark smooth, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,12,1514c151a8b6dc46,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,13,57c35df1faca63ce,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,14,398ac79ec12439d6,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,15,21c4ea545cc662f1,cucumber,REJECT,sliced,halved,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,16,07aba0947486a4da,cucumber,REJECT,sliced,halved,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,17,00dd63a6da037b22,cucumber,REJECT,sliced,with egg,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,18,4ca679bcbde50144,cucumber,REJECT,processed_product,pickle jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,19,4df9dc09efc766c3,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,20,86ff24754039c325,cucumber,REJECT,sliced,spears,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,21,5cb08b06f3c8ae83,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,22,b2f9851aa77c1a5c,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,23,361eeb2166097a3c,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,24,004a9ec75eca5910,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,25,1919ae1a71670d66,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,26,b95bef21244d90d6,cucumber,REJECT,wrong_label,watermelons,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,27,eae87af40580de2c,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,28,21bc896e6bbfe51a,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,29,b4442e94dd8062cd,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_004,30,56343129aff654b0,cucumber,REJECT,sliced,cut end,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,1,3a84e9820d1b3888,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,2,fb521af86846f209,cucumber,REJECT,sliced,peel strip,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,3,546bef454860c4b3,cucumber,REVIEW,,"light-green squash, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,4,c2a32e81d46c3854,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,5,cf0818cf815c3c55,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,6,be9d80cd33c38001,cucumber,REJECT,prepared_dish,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,7,098414b740f4a9a8,cucumber,REJECT,processed_product,pickle jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,8,f6c5f644d5b8cfc4,cucumber,REVIEW,,"pale striped, zucchini/luffa?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,9,ef0ed47b702fbc67,cucumber,REJECT,processed_product,pickle jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,10,0bb1e137dabfbb76,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,11,aa0ffe5ed065b25b,cucumber,REVIEW,,"pale yellow small, squash?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,12,2d856132bafd7c78,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,13,61740a6756b6b589,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,14,1f5021cd70c15c41,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,15,66b34879b1e95bac,cucumber,REVIEW,,grey zucchini?,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,16,83dd32c2c9761a4e,cucumber,REVIEW,,"dark, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,17,2122434410a8ca57,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,18,b0ae8a766b4ef7ed,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,19,8e117079449b041f,cucumber,REJECT,sliced,halved,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,20,0e4f10d086dc9247,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,21,9d243fd3460e04fb,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,22,7165a3fc38272a39,cucumber,REJECT,processed_product,pickle jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,23,447b1a9c78dd6e8b,cucumber,REJECT,processed_product,pickle jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,24,f8a9890ff7ed72a6,cucumber,REJECT,mixed_content,pickle jar >1/2 of crop,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,25,398244a4f56198e0,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,26,9f2c91ea0d422a49,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,27,de9f7b539744e041,cucumber,REVIEW,,large zucchini?,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,28,97275cca7be6692a,cucumber,REVIEW,,"market, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,29,17f0ed29a0b548fc,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_005,30,c61f12c14a58abd8,cucumber,REVIEW,,light-green zucchini?,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,1,419d742a1169d5c4,cucumber,REJECT,wrong_label,zucchini with yellow squash,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,2,4d5ece82dead5c1a,cucumber,REJECT,wrong_label,zucchini (ridged stems),claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,3,c29261cc7d641928,cucumber,REJECT,sliced,spears,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,4,3943be5239c70de8,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,5,0fd5bdbb38b4814e,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,6,a42e23523cddc47f,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,7,592274add9d90a9f,cucumber,REJECT,processed_product,pickle jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,8,a0da2a07a9efca59,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,9,819cd5c367e55d96,cucumber,REJECT,sliced,halved,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,10,58502926ff03905a,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,11,05efa5912c4b0d53,cucumber,REJECT,processed_product,pickle jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,12,000f220c9a9533cc,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,13,dbad7310c9e1a3bc,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,14,7d0be6f40207186c,cucumber,REJECT,wrong_label,zucchini + yellow squash,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,15,40fbc3abe221f821,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,16,34d828ef01cea11c,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,17,8de3532d9a007595,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,18,8939ba625e8b64fc,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,19,06091846135f8f9c,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,20,ba7b066585e7b529,cucumber,REVIEW,,"dark striped, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,21,b89c980240c3f08c,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,22,10b09438620fd5b0,cucumber,REVIEW,,"on plant, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,23,273e7a2982607b95,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,24,c08ce37685d006ae,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,25,98d7df2f53f090a6,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,26,2b09c8b0dbe18c1b,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,27,23331e8ca8f38edf,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,28,f64fb0d80168ccfd,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,29,ea06580e4ddcfcc5,cucumber,REJECT,sliced,carved,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_006,30,0b6625f553d7cfcf,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,1,b506a0c37249b713,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,2,b8238211eda72d6f,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,3,c537723ff41d7214,cucumber,REJECT,cooked,grilled zucchini slices,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,4,86a06479431a587b,cucumber,REJECT,processed_product,pickling jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,5,758d529a0b5f5f38,cucumber,REJECT,processed_product,gherkins,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,6,7d58dba4d502780a,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,7,093b3a277c0c4e4d,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,8,1180e19ac02c5fc2,cucumber,REJECT,cooked,grilled slices,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,9,6d2ba86dca017213,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,10,348d773870fc5dff,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,11,02231dba7f5b2866,cucumber,REJECT,processed_product,pickle spear,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,12,159990163d5a90c8,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,13,9b6bb2baa93cedf7,cucumber,REJECT,prepared_dish,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,14,fded1ebef56608a4,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,15,c5d25ab40f804d2b,cucumber,REJECT,sliced,cut end,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,16,d0014e31371dc855,cucumber,REJECT,sliced,cut end,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,17,85c07d37e722c8f8,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,18,2376e65588a41cdd,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,19,39c5d03618ef40ea,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,20,55a0daa2c0c28178,cucumber,REJECT,sliced,blurry slice,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,21,49e2e51ee16d64d1,cucumber,REJECT,sliced,chopped,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,22,354d7a327bbcc152,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,23,0906830f03194534,cucumber,REJECT,mixed_content,"eggplant, peppers, squash",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,24,bc6bf248eb2f372f,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,25,04f1b18f2647c093,cucumber,REVIEW,,"large dark, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,26,c43f838c75a4d459,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,27,341535d9a1982edc,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,28,0394e9f22a816c33,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,29,81b659542cc1aa3a,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_007,30,18c5b372c067b579,cucumber,REJECT,processed_product,pickle jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,1,2bd53274d4363684,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,2,930bc4b179cd8452,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,3,43b9b8a3dc8602cf,cucumber,REVIEW,,"pale light-green, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,4,eaa6fb5511b2c2ae,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,5,7e8e19eadad3fd8e,cucumber,REJECT,sliced,blurry slice,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,6,2f7e3322f90e69e0,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,7,3699654bbf89fcf8,cucumber,REVIEW,,"dark striped, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,8,099a78fb2fe828cd,cucumber,REJECT,sliced,cut pieces in bag,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,9,18bcffd75cff2d03,cucumber,REJECT,sliced,cut end,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,10,10ac68fd34518992,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,11,1034d189c7b4d7b3,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,12,82b3045b7f3bad8b,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,13,7fffa0b23b1180ef,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,14,edb9696af07cafa1,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,15,1c8b62d6d9471c54,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,16,992c02971efd667e,cucumber,REJECT,sliced,halved,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,17,5c2ccfe6fdcacce0,cucumber,REJECT,prepared_dish,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,18,164800c3e0049465,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,19,66ffd1d51010421a,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,20,153e56e86931e922,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,21,c468aa9dd7883517,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,22,5a72bfb99e34cbde,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,23,3c0ce8938aa926a4,cucumber,REJECT,sliced,halved,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,24,12c7890f3a599bba,cucumber,REVIEW,,"stem end, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,25,04662f5ed5ed57f0,cucumber,REJECT,prepared_dish,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,26,1f53caf273953270,cucumber,REJECT,processed_product,pickling jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,27,e238009ba714c2f8,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,28,6f611c215f228129,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,29,4d17686b27bd13b5,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_008,30,a4a941eb4d2bef17,cucumber,REVIEW,,striped cocozelle zucchini?,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,1,7bfed969b62bf89f,cucumber,REVIEW,,"pale striped, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,2,8c139022154a44a8,cucumber,REJECT,sliced,ribbons,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,3,073724d5bc9110f4,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,4,84018eb0d8299b47,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,5,0148ed083755215c,cucumber,REVIEW,,"small bright green, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,6,45c383db65bca523,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,7,f0397d3b8484bc5f,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,8,006df68c88745213,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,9,21865e0774dbe0c1,cucumber,REJECT,mixed_content,"zucchini, yellow squash, turnip",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,10,2835f45913fcd61b,cucumber,REJECT,sliced,cut end,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,11,3d66494b17ca0169,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,12,5ebb123c7d4bede8,cucumber,REJECT,processed_product,pickling jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,13,bc33f3d4fd47dc3a,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,14,94a6a1a3345697f5,cucumber,REJECT,wrong_label,chopped celery,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,15,8801d3444647b7b3,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,16,f698f9fbf8c1951e,cucumber,REJECT,cooked,cooked zucchini slices,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,17,dc0e5caae0a13386,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,18,4d419f4bd0a0404e,cucumber,REJECT,prepared_dish,with cheese,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,19,3c56c796cabeb906,cucumber,ACCEPT,,lemon cucumbers with price card,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,20,b3cf6e29a2139b41,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,21,d73ee4d5e49dee3c,cucumber,ACCEPT,,white variety,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,22,e8ec02f099525121,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,23,3930cdae0598c2d8,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,24,84cb94933b36e2b2,cucumber,REJECT,prepared_dish,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,25,82b1319b2366845d,cucumber,REJECT,cooked,with meat,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,26,e6e60d2b4b0e0f6c,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,27,150031c4c55d6710,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,28,1a16c0ed6c089258,cucumber,REJECT,prepared_dish,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,29,e59c2fe7d20bd428,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_009,30,1e1d68a740c694da,cucumber,ACCEPT,,tomatoes <1/3,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,1,2700ad0d32e0402e,cucumber,REJECT,sliced,blurry,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,2,e47ae4da9bf7813f,cucumber,REJECT,wrong_label,zucchini + yellow squash,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,3,6bbb5d546179103d,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,4,2eae0598a2b8067c,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,5,3e2bab03b09e7d4b,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,6,ee0b70e034667537,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,7,8a7faffc477266d8,cucumber,REVIEW,,"olive-coloured, pickled?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,8,bb1ffea31f3e2e08,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,9,32b19e9c3ee37d11,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,10,56aeeedd9b18ffe5,cucumber,REJECT,sliced,halved,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,11,01dc72d4f485375e,cucumber,REJECT,sliced,peeler,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,12,68a27cc141a8fb30,cucumber,REJECT,processed_product,pickles tub,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,13,96636775efc5f3ea,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,14,129aea294e9aecbe,cucumber,REJECT,wrong_label,cabbage,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,15,466e378beff634ab,cucumber,REVIEW,,"ridged, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,16,1692bfbd67e65f90,cucumber,REVIEW,,"stem, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,17,60094b60d0aa6fbd,cucumber,REJECT,depiction,seed packet illustration,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,18,a633844ae3f4db09,cucumber,REJECT,processed_product,pickle jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,19,f656b31512e8ba05,cucumber,REJECT,prepared_dish,with shrimp,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,20,c1fa3110b1fb7100,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,21,8c4ed7d960e3299a,cucumber,REJECT,sliced,halved,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,22,17aec9329f538b94,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,23,c1fc5b4f5f75f945,cucumber,REVIEW,,"with carrots, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,24,a894e4e534f42a40,cucumber,REJECT,processed_product,pickle jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,25,9b5298d8ad4eb3c7,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,26,0833cdc20d9277d4,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,27,d3c7f84bfd96e473,cucumber,REJECT,prepared_dish,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,28,073003db0ab478e4,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,29,78d301f0e6085d13,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_010,30,25db401421bd90d6,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,1,54b66c2c931774f4,cucumber,REVIEW,,"small dark, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,2,25277fe784396369,cucumber,REVIEW,,"cut stem, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,3,ec3f5612e0fc2052,cucumber,REJECT,processed_product,pickle jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,4,e16a0e27fda16384,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,5,a5edddcadb24b3ed,cucumber,REJECT,processed_product,pickle jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,6,c50b5e3b5907dbde,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,7,2eda6508adc0470b,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,8,cfc18f8686bf20af,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,9,b67c471b21b444b1,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,10,02ae856e14dbff15,cucumber,REJECT,wrong_label,melon slices,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,11,32129227bd6a8817,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,12,7adbcce86509e35a,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,13,abc8bff6875dea51,cucumber,REJECT,processed_product,pickle jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,14,9da09e833317ec9e,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,15,cbc030ebe6c7b1df,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,16,509203c6ee65b32e,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,17,2f35c37e9176aad1,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,18,4008d3077e309fa1,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,19,41ba43fecd511d56,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,20,b7d17fe9cd40337a,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,21,dda90018c5454b07,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,22,728273b2f5de8c09,cucumber,REVIEW,,overripe yellow,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,23,021d93ed50abb1ea,cucumber,REVIEW,,possibly green chili peppers,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,24,e0be47bc4d40c546,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,25,d65e034cc5476957,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,26,726d317cc456e455,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,27,ee2cec3a8db2339e,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,28,332450a73647469d,cucumber,REVIEW,,"stem, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,29,c41e11d26ae3f66a,cucumber,REVIEW,,zucchini?,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_011,30,65bce8f438ef57fa,cucumber,REVIEW,,"ridged, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,1,1e95cb113f8e1c9e,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,2,821e3b730da5aa3f,cucumber,REJECT,prepared_dish,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,3,07e6ca03c01ebd0f,cucumber,REJECT,processed_product,pickle jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,4,1c1f37a952ea15fb,cucumber,REVIEW,,"stem, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,5,066054cae75ea053,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,6,1dcd52033ab6b285,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,7,ef85ec45a2d304e0,cucumber,ACCEPT,,yellow squash <1/3,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,8,91f1cb39baf6c4e7,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,9,486d21c5a6df0224,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,10,2041418c4e8970c8,cucumber,REJECT,sliced,chopped,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,11,dcea20e930d53164,cucumber,REJECT,cooked,ratatouille,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,12,f999a49b99192fa1,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,13,49f2e2c2526fe63a,cucumber,REJECT,processed_product,pickles,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,14,6f333c32b47d6172,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,15,1d0dc59f5dcb4ef2,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,16,2dd5a50774641474,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,17,9e290ae3e4ffd773,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,18,299ab4f5618495f5,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,19,89596e43c4a44939,cucumber,REJECT,processed_product,pickle jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,20,7f5933f27e601808,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,21,a6b1d8432bc669d8,cucumber,REJECT,processed_product,pickle jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,22,cf7ebad8e264d129,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,23,055b4d28607ffb84,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,24,4707605c6c856e46,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,25,008aa959e28d602b,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,26,1a333d4fb0d8e3d1,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,27,98f52c703cfb4354,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,28,b32e4a99ac9a4e9c,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,29,3ac896fe1e20d052,cucumber,REJECT,sliced,spears,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_012,30,ebadedb343bf3196,cucumber,REJECT,prepared_dish,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,1,36f076081a2d1093,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,2,15a3670cd09ed407,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,3,35662ba188f7a487,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,4,aad11952bebd15ef,cucumber,REJECT,prepared_dish,with shrimp,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,5,30057b5fb0067c7a,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,6,f9cf7ba8c64038bc,cucumber,REJECT,wrong_label,yellow squash,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,7,69e6e86eac2f98fd,cucumber,REJECT,wrong_label,apple slices,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,8,05264f0b15ef6573,cucumber,REJECT,mixed_content,round striped squash,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,9,9a2975e515a711c4,cucumber,REJECT,sliced,ribbons,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,10,6fe2a63bde4b22ac,cucumber,REJECT,processed_product,pickle jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,11,44a426340424657b,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,12,0733828232f0d999,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,13,31c57544f03d56e6,cucumber,REVIEW,,"stem, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,14,a5c5de8276f18c7d,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,15,b94260098af0b86d,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,16,4897b5244bb42ffd,cucumber,REJECT,processed_product,pickle jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,17,63801ea9e6ff6f48,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,18,f7a43c479263a73c,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,19,2a2883050d8210d3,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,20,fe9e754534197b41,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,21,ec9cac0957293288,cucumber,REJECT,processed_product,pickles,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,22,80b5d6f5cd2303a7,cucumber,REJECT,cooked,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,23,1323247979237dd4,cucumber,REJECT,wrong_label,zucchini + yellow squash,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,24,28ba1a3819fc7149,cucumber,REJECT,processed_product,pickle jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,25,61e67dad5ff2c968,cucumber,REJECT,sliced,cut zucchini,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,26,bdee7745d6757f6a,cucumber,REVIEW,,zucchini basket?,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,27,23ed4d7e825ebcc1,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,28,398f9d25ff80290b,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,29,1ccb0588c94e0eed,cucumber,REJECT,cooked,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_013,30,3b481f7bf1be9c11,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,1,b93eaf284dc71301,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,2,b8b6ac8652ea9bb8,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,3,77755041fbc6e5d6,cucumber,REJECT,sliced,halved zucchini,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,4,715c45790f79b5f8,cucumber,REJECT,processed_product,pickle jars,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,5,4bd1f4c277d343f8,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,6,eb1cb8f37bc352f7,cucumber,REJECT,processed_product,pickles,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,7,dcdd424743321b4d,cucumber,REJECT,sliced,with beets,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,8,d5f1a0a5c5109a9b,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,9,1c81e1f2fd86e025,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,10,893d742b579a4124,cucumber,REJECT,processed_product,pickle jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,11,1c4b37dc276ea673,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,12,18fc2c17549db0b3,cucumber,REVIEW,,"stems, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,13,d8546b515f008db7,cucumber,REJECT,mixed_content,zucchini + yellow squash,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,14,8ba370a734f7fe1c,cucumber,REJECT,processed_product,pickle,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,15,7b1eec52a7a1797b,cucumber,REJECT,sliced,chopped,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,16,1869b4ff60698f44,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,17,507c464ecd3a5182,cucumber,REJECT,prepared_dish,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,18,bda51c2f9b5e4660,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,19,39f2c57b6987f756,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,20,f1134c87183e878a,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,21,e435be1c6c7eb571,cucumber,REJECT,processed_product,pickle slice,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,22,07dcf6f487bb14a2,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,23,102b04d04ea51e1b,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,24,4dbe0d526f7f9bf0,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,25,38bc74d595410c20,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,26,b4974e94f12c493d,cucumber,REJECT,prepared_dish,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,27,11187e9739967b0c,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,28,045b70d9b74821a4,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,29,f7d38d020f1135bb,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_014,30,a69c6ba5c4f8f9fb,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,1,6697eb875bed7a36,cucumber,REVIEW,,grey zucchini?,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,2,73c7faae9d23b021,cucumber,REJECT,sliced,spears,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,3,6bcdcb9358d40bda,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,4,4a377108d6b8b4e0,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,5,23919ffbe578d8fb,cucumber,REJECT,processed_product,pickle jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,6,f1f793726a3fcc84,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,7,38f1ac96136d1d03,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,8,0ad854cdf72b4678,cucumber,REJECT,processed_product,marinated with chili,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,9,998031afd1dfc0bc,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,10,2e8f5ac58e2843cf,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,11,44051630ebc8594f,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,12,68feb83ad84c7c4d,cucumber,REJECT,processed_product,pickle jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,13,3873e5141344bdea,cucumber,REJECT,sliced,chopped,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,14,00b3999cddded683,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,15,e05d1a8077872d29,cucumber,REJECT,processed_product,pickle jar,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,16,95d0d9f02332d933,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,17,cd3b1b468bcd5232,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,18,2cfd6a878701c4e3,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,19,2a2ec5a3f171d9fc,cucumber,REJECT,wrong_label,kiwano (horned melon),claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,20,3b326bb5a08485ae,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,21,d1044580a9f92a54,cucumber,REJECT,sliced,spears,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,22,dee6f6e1a0c26bac,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,23,59cb224c1ce3a017,cucumber,REJECT,sliced,cut zucchini,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,24,db601dc791da0541,cucumber,REJECT,prepared_dish,rolls,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,25,3d158c034659311b,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,26,01d72e99379eadf9,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,27,623c4116e5315dfa,cucumber,REJECT,sliced,carved,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,28,2f79f33e5445bb65,cucumber,REJECT,mixed_content,green peppers,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,29,bdc52c1dd2a65681,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_015,30,e26ed26968359877,cucumber,REVIEW,,zucchini basket?,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,1,6b4cdbf933c62f09,cucumber,REVIEW,,"pale, possibly peeled",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,2,20e2a52f95bee2f6,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,3,280783f74d0679a3,cucumber,REVIEW,,"stem, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,4,ad7383677a7eef54,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,5,7facb441953761f3,cucumber,REVIEW,,overripe yellow,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,6,e8f2661f8538bb1d,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,7,287909df1719f47e,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,8,e0081af4f7accc75,cucumber,REJECT,sliced,zucchini slices,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,9,4c1851b9c9f93e5a,cucumber,REJECT,mixed_content,eggplant,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,10,07a3510f16522f0e,cucumber,REJECT,processed_product,pickles,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,11,bcdeac49ac6729e7,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,12,8ff589e6dcac313a,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,13,0ecdde8852071877,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,14,5fd71e11ac7b7264,cucumber,REJECT,sliced,ribbons,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,15,4d16689e6047b2cc,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,16,f075c8ad1bd79f0e,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,17,82fd973539542033,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,18,bf10a0adc11522d9,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,19,eb9e77f1925b7a73,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,20,2fc2e370b208e71d,cucumber,REJECT,sliced,"cut, avocado-like",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,21,edf6c6c284b0848a,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,22,81ff5220f6577252,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,23,a90fc4d78ad4028f,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,24,4707d3632e2f664a,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,25,fee9dc2df61f41b7,cucumber,REJECT,processed_product,pickled,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,26,11ccab5a6121dd46,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,27,1a017f097953a5e6,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,28,a8717320e37cfbed,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,29,2afaa8dca2a8f3d8,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_016,30,ded6435ffd74b6a8,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_017,1,2199fc08ccc2f0b9,cucumber,REJECT,prepared_dish,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_017,2,4c2048731308b6d8,cucumber,ACCEPT,,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_017,3,457a75ca812fe198,cucumber,REVIEW,,striped zucchini?,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_017,4,8618d12bef849fce,cucumber,REVIEW,,"dark glossy, zucchini?",claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_017,5,bce5b155d1acdbb6,cucumber,REJECT,sliced,,claude_ai,ai_contact_sheet,2026-12-19
+full_cucumber_017,6,d0f38dbea49b61a6,cucumber,REJECT,salad,,claude_ai,ai_contact_sheet,2026-12-19

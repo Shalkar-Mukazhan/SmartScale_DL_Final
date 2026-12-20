@@ -1,0 +1,79 @@
+# Data preparation configuration (Phase 3–4).
+# Every script reads its parameters from here so that the whole pipeline
+# is reproducible from a single file.
+
+seed: 42
+
+# Fixed class order: list index == class_id.
+# Do NOT rely on torchvision ImageFolder alphabetical order.
+classes: [apple, banana, orange, tomato, cucumber]
+
+openimages:
+  # Official Open Images MIDs (verified in Phase 3A against
+  # oidv7-class-descriptions-boxable.csv)
+  mids:
+    apple: /m/014j1m
+    banana: /m/09qck
+    orange: /m/0cyhj_        # official name: "Orange (fruit)"
+    tomato: /m/07j87
+    cucumber: /m/015x4r
+  class_descriptions_url: https://storage.googleapis.com/openimages/v7/oidv7-class-descriptions-boxable.csv
+  bbox_urls:
+    train: https://storage.googleapis.com/openimages/v6/oidv6-train-annotations-bbox.csv
+    validation: https://storage.googleapis.com/openimages/v5/validation-annotations-bbox.csv
+    test: https://storage.googleapis.com/openimages/v5/test-annotations-bbox.csv
+  image_meta_urls:
+    train: https://storage.googleapis.com/openimages/2018_04/train/train-images-boxable-with-rotation.csv
+    validation: https://storage.googleapis.com/openimages/2018_04/validation/validation-images-with-rotation.csv
+    test: https://storage.googleapis.com/openimages/2018_04/test/test-images-with-rotation.csv
+  # CVDF public mirror (images rescaled to <= 1024 px on the longest side)
+  image_url_template: https://open-images-dataset.s3.amazonaws.com/{split}/{image_id}.jpg
+
+filters:
+  min_box_frac: 0.10      # box width AND height >= 10% of image width/height
+  min_crop_px: 128        # shorter crop side in actual pixels (checked after download)
+
+orientation:
+  # Decided experimentally in Phase 3B (results/figures/pilot/rotation_check/):
+  # CVDF files carry no EXIF Orientation, and boxes align with the STORED pixels.
+  # Applying the Rotation column moves boxes off the product -> use raw pixels.
+  # One of: raw | exif | rotation_column
+  rule: raw
+
+pilot:
+  n_per_class: 50
+  n_rotation_check_nonzero: 15
+  n_rotation_check_nan: 15
+
+download:
+  workers: 8
+  max_retries: 5
+  backoff_seconds: 1.0    # wait = backoff * 2**attempt (+ jitter)
+  timeout_seconds: 30
+
+dedup:
+  phash_candidate_threshold: 10   # Hamming distance <= this -> candidate pair for visual check
+
+dataset:
+  target_per_class: 400   # Phase 3 plan (balanced 400) - superseded by cap_per_class
+  fallback_per_class: 300
+  cap_per_class: 300      # Phase 4 strategy D: min(cap, eligible ACCEPT) per class, no balancing down
+  extended_phash_threshold: {crop: 12, photo: 14}   # Phase 4 re-validation on the ACCEPT set
+  review_buffer: 1.10     # review until target * buffer accepted (dedup losses)
+  val_fraction: 0.20      # implemented as 1 fold out of 5 (StratifiedGroupKFold)
+  crop_jpeg_quality: 95
+
+paths:
+  oi_root: data/raw/web/openimages
+  oi_meta: data/raw/web/openimages/metadata
+  oi_images: data/raw/web/openimages/images
+  crops: data/processed/crops
+  train: data/processed/train
+  val: data/processed/val
+  splits: data/splits
+  pilot: data/splits/pilot
+  figures: results/figures
+  tables: results/tables
+
+# Directories that data scripts must never read or write.
+protected_dirs: [data/private, data/test_public, data/stress_test]

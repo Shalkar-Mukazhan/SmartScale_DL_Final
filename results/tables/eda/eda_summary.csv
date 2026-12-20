@@ -1,0 +1,14 @@
+,value
+selected images,1279
+training images,1023
+validation images,256
+imbalance ratio (train max/min),2.93
+smallest class,cucumber
+smallest class train / val,82 / 21
+visually reviewed photographs,2975
+wrong_label + unresolved_identity,388
+v1 ACCEPT decision revision rate (%),20.4
+crops smaller than 224 px on a side (%),21.7
+boxes flagged occluded (%),41.6
+boxes flagged group-of (%),38.7
+leakage checks passed,11 / 11

@@ -1,0 +1,251 @@
+image_id,class_name,updated_status,rejection_reason,confused_with,review_round,notes,previous_status
+000f220c9a9533cc,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+003d3be546fe8fc2,orange,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+004a9ec75eca5910,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+015567caba222a5d,orange,REJECT,wrong_label,kumquat,R4_ai_accept_recheck_v2,title 'Kumquats',ACCEPT
+016b6237ac3ceaf2,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+01ce2cd44f89588e,tomato,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+02a8b5e8dfdb2476,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+045b70d9b74821a4,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+04ded7b2261939b8,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+05d91f69787c2df5,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+06091846135f8f9c,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+073003db0ab478e4,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+0832353857d358d1,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+08dd20abfc77befa,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+091edb8eb47e1375,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+0a083a8992053347,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+0a43a4461c29dcda,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+0b6625f553d7cfcf,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+0bb1e137dabfbb76,cucumber,REJECT,unresolved_identity,zucchini,R4_ai_accept_recheck_v2,smooth dark fruit without visible spines; cucumber vs zucchini undecidable,ACCEPT
+0bdfd58cbb47a053,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+0d558ed6959e3007,orange,REJECT,severe_blur,,R4_ai_accept_recheck_v2,blurred low-resolution orange blob,ACCEPT
+0d738818c94fe839,tomato,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+102b04d04ea51e1b,cucumber,REJECT,processed_product,,R4_ai_accept_recheck_v2,"gherkins in salt, being pickled",ACCEPT
+10734534b7deffd7,tomato,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+107c499dc12a8bd1,tomato,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+11ccab5a6121dd46,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+11e572b8ffed243a,tomato,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+1215c03fe5f70df6,tomato,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+13a57fd8cee6d764,tomato,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+13fca22f020899b5,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+1463176572369680,cucumber,REJECT,unresolved_identity,other,R4_ai_accept_recheck_v2,pale yellow-white spotted fruits; identity not certain,ACCEPT
+149eb70671c08604,cucumber,REJECT,wrong_label,summer_squash,R4_ai_accept_recheck_v2,pale Lebanese-type squash next to bitter melon,ACCEPT
+15218e33ee6fb5bd,tomato,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+1533197d441eca0c,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+159990163d5a90c8,cucumber,REJECT,wrong_label,zucchini,R4_ai_accept_recheck_v2,zucchini on plant with squash bugs,ACCEPT
+17aec9329f538b94,cucumber,REJECT,sliced,,R4_ai_accept_recheck_v2,cut piece with exposed flesh,ACCEPT
+183015ae5961c3b7,tomato,REJECT,unresolved_identity,red_pepper,R4_ai_accept_recheck_v2,smooth red close-up without stem or calyx; tomato vs red pepper undecidable,ACCEPT
+1869b4ff60698f44,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+187a8ec5b4cda064,apple,REJECT,wrong_label,nectarine,R4_ai_accept_recheck_v2,title 'Nectarines',ACCEPT
+19995e354c2e87d8,tomato,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+1a2d2ac11273a9b7,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+1a8a09212b9a87da,apple,REJECT,unresolved_identity,other,R4_ai_accept_recheck_v2,"shiny pink-red fruit, low quality webcam image; apple not certain",ACCEPT
+1bed069fede7771b,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+1c570f526f61adb3,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+1c6d454460d1f469,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+1c8b62d6d9471c54,cucumber,REJECT,wrong_label,zucchini,R4_ai_accept_recheck_v2,speckled zucchini; title 'Zucchini',ACCEPT
+1cef173b46d792f7,tomato,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+1d0dc59f5dcb4ef2,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+1d5304d0daa58813,orange,REJECT,unresolved_identity,mandarin,R4_ai_accept_recheck_v2,"small citrus on tree, orange vs mandarin/calamondin undecidable",ACCEPT
+1d84e793b7feee65,orange,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+1dcd52033ab6b285,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+1e1d68a740c694da,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+1e95cb113f8e1c9e,cucumber,REJECT,processed_product,,R4_ai_accept_recheck_v2,pickled cucumber in crop; title 'Pickles',ACCEPT
+1f0242924b3be5ed,orange,REJECT,wrong_label,mandarin,R4_ai_accept_recheck_v2,flat mandarins; title 'Mandarini',ACCEPT
+1f3542ae9f5362ea,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+1f3724452eb0e14f,orange,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+1f9212dccc4a85d2,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+1fa0ae90596712d3,orange,REJECT,wrong_label,mandarin,R4_ai_accept_recheck_v2,title 'Clementines',ACCEPT
+2026785eec354d9f,orange,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+2122434410a8ca57,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,russeted cucumber with spines; yellow squash only in background,ACCEPT
+22efd13f244984ba,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+23331e8ca8f38edf,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,striped bumpy South-Asian cucumbers in crate,ACCEPT
+2376e65588a41cdd,cucumber,REJECT,unresolved_identity,other,R4_ai_accept_recheck_v2,flat elongated green object; not identifiable,ACCEPT
+259a287a9f625df9,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+273295af917ab30c,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+27d4b3f273ee822d,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+287909df1719f47e,cucumber,REJECT,wrong_label,zucchini,R4_ai_accept_recheck_v2,ribbed zucchini; title says zucchini,ACCEPT
+288effe6eb7f5ea7,tomato,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+299ab4f5618495f5,cucumber,REJECT,processed_product,,R4_ai_accept_recheck_v2,kosher pickles in brine,ACCEPT
+2a5dd8d5ba19eb4c,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+2afaa8dca2a8f3d8,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+2bd53274d4363684,cucumber,REJECT,prepared_dish,,R4_ai_accept_recheck_v2,cucumber on a burger with tomato slice,ACCEPT
+2bdd74695f11ed53,orange,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+2eae0598a2b8067c,cucumber,REJECT,wrong_label,zucchini,R4_ai_accept_recheck_v2,title 'Carbassons' (Catalan: zucchini),ACCEPT
+2ec0a7d75406b894,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+2eda6508adc0470b,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+2f7e3322f90e69e0,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+2fd8bf1378e19c23,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+3037fe2ef2b4b44f,cucumber,REJECT,processed_product,,R4_ai_accept_recheck_v2,pickles in the crop,ACCEPT
+31bc6b4798e5fbd2,orange,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+32129227bd6a8817,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+32b19e9c3ee37d11,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+35662ba188f7a487,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+361eeb2166097a3c,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+36f076081a2d1093,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+3930cdae0598c2d8,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+398244a4f56198e0,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+39f2c57b6987f756,cucumber,REJECT,wrong_label,zucchini,R4_ai_accept_recheck_v2,smooth pale fruit; title 'CARBASSO' (Catalan: zucchini),ACCEPT
+3b9acab3d81bf5c1,tomato,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+3c56c796cabeb906,cucumber,REJECT,unresolved_identity,other,R4_ai_accept_recheck_v2,sign says lemon cucumbers but fruits look like Armenian cucumbers (Cucumis melo),ACCEPT
+3c5fcb2087b29b73,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+3d66494b17ca0169,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+3e2bab03b09e7d4b,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+3e8aeef2c948329c,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+3f1f25754abd7e6b,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+3f4973402b89a877,tomato,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+3f7cb87f97a1ed83,apple,REJECT,unresolved_identity,peach,R4_ai_accept_recheck_v2,blurred red-orange skin; apple vs peach undecidable,ACCEPT
+41ba43fecd511d56,cucumber,REJECT,wrong_label,zucchini,R4_ai_accept_recheck_v2,title 'Marrow',ACCEPT
+41e2356b97f775c4,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+449854c5a27d423e,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+48519c2e46d774d1,cucumber,REJECT,processed_product,,R4_ai_accept_recheck_v2,deli pickle on a plate,ACCEPT
+4b6056735793cea1,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+4bfe93da7a763143,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+4c2048731308b6d8,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+4d8e945bfb323abe,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+4dbe0d526f7f9bf0,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+4dcf2e274671a67d,tomato,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+4df9dc09efc766c3,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+4e6fb086fde3720e,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+500830b08c9618b6,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+515c3c70801c5647,tomato,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+52733befa1e1d3b3,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+556800cee20af8c7,cucumber,REJECT,depiction,,R4_ai_accept_recheck_v2,printed photo on a seed packet,ACCEPT
+566f903b8ccb0074,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+576a9033c0dfb828,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+57c35df1faca63ce,cucumber,REJECT,wrong_label,zucchini,R4_ai_accept_recheck_v2,striped grey-green zucchini next to pattypan squash,ACCEPT
+58502926ff03905a,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+59bc584bb13972c2,orange,REJECT,unresolved_identity,other,R4_ai_accept_recheck_v2,"very rough bumpy citrus, not a typical orange",ACCEPT
+5a72bfb99e34cbde,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+5cb08b06f3c8ae83,cucumber,REJECT,mixed_content,zucchini,R4_ai_accept_recheck_v2,striped zucchini covers a large part of the crop,ACCEPT
+5cf78c17caa9236e,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+5f3d754e388390ee,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+5f7f58b3cc39e973,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+606388dee36ac499,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,"spiny cucumber held in hand, cucumber leaves behind",ACCEPT
+61740a6756b6b589,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+6210a76fd0d0965d,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+626b7fd953d89d15,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+6471373a0dd4ba4b,orange,REJECT,unresolved_identity,lemon,R4_ai_accept_recheck_v2,"yellow pointed citrus mixed in, orange vs lemon undecidable",ACCEPT
+66ffd1d51010421a,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+68b0707fd67bee68,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+69fc97d3a4a091ad,cucumber,REJECT,wrong_label,zucchini,R4_ai_accept_recheck_v2,title 'Zucchini',ACCEPT
+6aae9038a2cb47ad,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+6bcdcb9358d40bda,cucumber,REJECT,wrong_label,zucchini,R4_ai_accept_recheck_v2,title 'Courgettes!',ACCEPT
+6d2ba86dca017213,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+6d912b7f9a4a6be1,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+6ee1d3f3b596e120,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+6f333c32b47d6172,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+726d317cc456e455,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+75654590136e4b4f,orange,REJECT,unresolved_identity,grapefruit,R4_ai_accept_recheck_v2,"large pinkish citrus, orange vs grapefruit undecidable",ACCEPT
+757eea9c315ea188,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+7639be794e7c4264,cucumber,REJECT,unresolved_identity,other,R4_ai_accept_recheck_v2,same object as 2376e655; not identifiable,ACCEPT
+78d301f0e6085d13,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+78e893f3ee0e1b92,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+7a76ae1642ce410f,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+7adbcce86509e35a,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+7b48a9a35bd6d138,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+7b4bc5db3fff7fc7,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+7fffa0b23b1180ef,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+818adfd0817c675e,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+818e0b8f966f2d20,tomato,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+81b659542cc1aa3a,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,long burpless cucumber with spines,ACCEPT
+81ff5220f6577252,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+82ae941415b35213,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+839a08e17cdbd22b,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+83d90403a2284f1d,apple,REJECT,wrong_label,plum,R4_ai_accept_recheck_v2,foreground = plums in punnets (sign 'Pruimen'); apples only behind,ACCEPT
+85662ade490303a4,orange,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+87442371e423bef2,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+87c07e58650eb13f,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+8801d3444647b7b3,cucumber,REJECT,processed_product,,R4_ai_accept_recheck_v2,pickle served with a burger,ACCEPT
+899cef068844ac12,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+8ba418ecf29f2ed4,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+8c3e59aae143360e,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+8ce6d8afb2779d20,apple,REJECT,wrong_label,nectarine,R4_ai_accept_recheck_v2,title 'Nectarine on wood',ACCEPT
+8daa37b38f2bc633,tomato,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+8efe1df054425634,tomato,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+90086f2527a9421f,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+9237651ed182576a,tomato,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+95d0d9f02332d933,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,mature cucumber with tubercles and blossom end,ACCEPT
+9823c06df5c43392,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+9849379cdfd2a54b,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+9863043e7dc50e10,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+98632f766f87d1d2,tomato,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+98d7df2f53f090a6,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+9c8fa379f6ca2f6d,cucumber,REJECT,mixed_content,,R4_ai_accept_recheck_v2,pale fruit mixed with oranges and bananas,ACCEPT
+9d52ebe792288a33,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+9e290ae3e4ffd773,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+9ef1fda32619b08e,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+9f2c91ea0d422a49,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+9f9f0e8911b0c242,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+a0da2a07a9efca59,cucumber,REJECT,wrong_label,zucchini,R4_ai_accept_recheck_v2,box covers two zucchini (cut stems),ACCEPT
+a29b18de7a9bc67c,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+a37c583bf4df4ab8,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+a618816323b87a71,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+a642ee560dd86743,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+a69c6ba5c4f8f9fb,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+a8850660be8e3d6e,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+a908c401d28b086d,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+a90fc4d78ad4028f,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+a935ff785a004c36,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+ad5052bc0f4e1803,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+ad7383677a7eef54,cucumber,REJECT,wrong_label,zucchini,R4_ai_accept_recheck_v2,title 'zucchini/courgette',ACCEPT
+aea6f6ca61b08dbb,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+b04f7462d226b020,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+b22f56393732ea1c,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+b2de6dab260e17b0,orange,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+b2f9851aa77c1a5c,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+b67c471b21b444b1,cucumber,REJECT,wrong_label,zucchini,R4_ai_accept_recheck_v2,thick zucchini stem,ACCEPT
+b8238211eda72d6f,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+bc251ef5251efd03,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+bcdeac49ac6729e7,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+be7fd15277d82639,tomato,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+bf10a0adc11522d9,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+c08ce37685d006ae,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+c0b2f8deb89b1743,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+c1fa3110b1fb7100,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+c332da5094b0fe19,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+c3d45ce73c5622f9,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+c460c977d7620fc1,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+c468aa9dd7883517,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+c677e152e32aa4ff,orange,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+c67dc18751bb9cb0,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+c93a0979b7a28e6a,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+ca1fb6b7daeae8bf,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+ccaa909b4db692ba,tomato,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+cf0818cf815c3c55,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+cf7ebad8e264d129,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+cfc18f8686bf20af,cucumber,REJECT,processed_product,,R4_ai_accept_recheck_v2,pickle-festival exhibit with cut-out outline,ACCEPT
+d0dcfccec7091d4b,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+d1e99e4601d921f9,tomato,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+d5f1a0a5c5109a9b,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+d6b00723b7b74992,cucumber,REJECT,processed_product,,R4_ai_accept_recheck_v2,pickle served with a sandwich,ACCEPT
+d73ee4d5e49dee3c,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,white cucumber variety with spines,ACCEPT
+d7ec17d3ad680975,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+dda90018c5454b07,cucumber,REJECT,prepared_dish,,R4_ai_accept_recheck_v2,cucumber/okra garnish on a meat dish,ACCEPT
+de03f770cd9c2f08,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+df6ad528a87c9e50,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+df9576897e1a2962,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+e048783653813751,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+e16a0e27fda16384,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+e38665f0b813b50e,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+e59c2fe7d20bd428,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+e68bb0e03f9eb5d9,cucumber,REJECT,wrong_label,papaya,R4_ai_accept_recheck_v2,papaya; title 'Papaya ringspot',ACCEPT
+e8ec02f099525121,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+ea253b194255032a,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+eaa6fb5511b2c2ae,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+eae87af40580de2c,cucumber,REJECT,unresolved_identity,other,R4_ai_accept_recheck_v2,low-res pale fruit among oranges and avocado,ACCEPT
+eb9e77f1925b7a73,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+edb9696af07cafa1,cucumber,REJECT,sliced,,R4_ai_accept_recheck_v2,carved cucumber (jack o' lantern),ACCEPT
+ee0b70e034667537,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+ef85ec45a2d304e0,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+f0397d3b8484bc5f,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+f075c8ad1bd79f0e,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+f1134c87183e878a,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+f3cb8cd019e119dd,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+f47492981d294a4a,cucumber,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+f64fb0d80168ccfd,cucumber,REJECT,unresolved_identity,zucchini,R4_ai_accept_recheck_v2,speckled skin; cucumber vs zucchini undecidable,ACCEPT
+f653a0752bb70160,banana,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+f6725f485ee2c959,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+f75d1b754fdc3233,apple,ACCEPT,,,R4_ai_accept_recheck_v2,,ACCEPT
+f7d38d020f1135bb,cucumber,REJECT,wrong_label,zucchini,R4_ai_accept_recheck_v2,title 'baby courgettes'; cut ends,ACCEPT

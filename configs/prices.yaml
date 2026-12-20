@@ -1,0 +1,14 @@
+# SIMULATED prices for the business simulation (src/business.py).
+# These are PLACEHOLDERS, not real prices. Replace them with prices from a real
+# receipt (price per kilogram) and record the store and date below.
+simulated: true
+currency: "EXAMPLE_UNITS"
+source: "placeholder values - replace with receipt prices"
+date: ""
+price_per_kg:
+  apple: 1.00
+  banana: 0.80
+  orange: 1.20
+  tomato: 1.50
+  cucumber: 1.10
+default_weight_kg: 1.0

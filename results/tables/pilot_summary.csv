@@ -1,0 +1,6 @@
+class_name,n,accept,reject,review,unreviewed,acceptance_rate,wilson_low,wilson_high,acceptance_rate_if_review_accepted,wilson_low_if_review_accepted,pool,est_usable,est_usable_low,est_usable_high
+apple,50,34,15,1,0,0.68,0.542,0.792,0.7,0.562,1022,695,553,809
+banana,50,38,9,3,0,0.76,0.626,0.857,0.82,0.692,730,555,456,625
+orange,50,17,25,8,0,0.34,0.224,0.478,0.5,0.366,964,328,216,461
+tomato,50,24,22,4,0,0.48,0.348,0.615,0.56,0.423,1436,689,499,882
+cucumber,50,14,32,4,0,0.28,0.175,0.417,0.36,0.241,569,159,99,237

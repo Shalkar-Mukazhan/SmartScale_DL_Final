@@ -1,0 +1,6 @@
+class_name,train,validation,total,train_%,validation_%,validation_share_of_class_%
+apple,240,60,300,23.46,23.44,20.0
+banana,240,60,300,23.46,23.44,20.0
+orange,221,55,276,21.6,21.48,19.9
+tomato,240,60,300,23.46,23.44,20.0
+cucumber,82,21,103,8.02,8.2,20.4

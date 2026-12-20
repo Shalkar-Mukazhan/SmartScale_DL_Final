@@ -1,0 +1,8 @@
+stage,images,removed_before_this_stage,reason_for_removal
+Candidates,4721,0,
+Technical PASS,4330,391,"technical failure, crop too small"
+Visually reviewed,2975,1355,"not reviewed, class quota reached"
+Accepted,1338,1637,visual rejection
+Selected,1279,59,duplicates + class cap
+Train,1023,0,
+Validation,256,0,

@@ -1,0 +1,7 @@
+class_name,candidates,technical_pass,ai_reviewed,accepted,rejected_visual,unreviewed,selected,train,validation
+apple,1022,958,494,320,174,464,300,240,60
+banana,730,692,468,315,153,224,300,240,60
+orange,964,863,863,276,587,0,276,221,55
+tomato,1436,1282,615,324,291,667,300,240,60
+cucumber,569,535,535,103,432,0,103,82,21
+total,4721,4330,2975,1338,1637,1355,1279,1023,256

@@ -1,0 +1,24 @@
+{
+  "class_to_id": {
+    "apple": 0,
+    "banana": 1,
+    "orange": 2,
+    "tomato": 3,
+    "cucumber": 4
+  },
+  "id_to_class": {
+    "0": "apple",
+    "1": "banana",
+    "2": "orange",
+    "3": "tomato",
+    "4": "cucumber"
+  },
+  "openimages_mid": {
+    "apple": "/m/014j1m",
+    "banana": "/m/09qck",
+    "orange": "/m/0cyhj_",
+    "tomato": "/m/07j87",
+    "cucumber": "/m/015x4r"
+  },
+  "note": "Fixed mapping. Do not use torchvision ImageFolder alphabetical order."
+}

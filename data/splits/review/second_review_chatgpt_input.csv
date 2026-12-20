@@ -1,0 +1,76 @@
+sheet_png,local_index,decision,reason_code,confused_with,note
+human_check_cucumber_REVIEW_001.png,1,EXCLUDE,wrong_label,zucchini,Flickr title 'Zucchini + sausages'
+human_check_cucumber_REVIEW_001.png,2,RECHECK,,,
+human_check_cucumber_REVIEW_001.png,3,EXCLUDE,wrong_label,zucchini,
+human_check_cucumber_REVIEW_001.png,4,EXCLUDE,wrong_label,zucchini,cut zucchini on a grill
+human_check_cucumber_REVIEW_001.png,5,EXCLUDE,wrong_label,zucchini,zucchini plant with blossom
+human_check_cucumber_REVIEW_001.png,6,EXCLUDE,wrong_label,zucchini,display with yellow squash
+human_check_cucumber_REVIEW_001.png,7,EXCLUDE,ambiguous_identity,zucchini,blurred; cucumber vs zucchini undecidable
+human_check_cucumber_REVIEW_001.png,8,EXCLUDE,wrong_label,zucchini,next to yellow squash
+human_check_cucumber_REVIEW_001.png,9,EXCLUDE,wrong_label,zucchini,
+human_check_cucumber_REVIEW_001.png,10,EXCLUDE,wrong_label,zucchini,
+human_check_cucumber_REVIEW_001.png,11,EXCLUDE,wrong_label,zucchini,
+human_check_cucumber_REVIEW_001.png,12,EXCLUDE,wrong_label,zucchini,
+human_check_cucumber_REVIEW_002.png,1,EXCLUDE,wrong_label,zucchini,
+human_check_cucumber_REVIEW_002.png,2,EXCLUDE,wrong_label,zucchini,striped zucchini
+human_check_cucumber_REVIEW_002.png,3,RECHECK,,,
+human_check_cucumber_REVIEW_002.png,4,EXCLUDE,wrong_label,zucchini,
+human_check_cucumber_REVIEW_002.png,5,EXCLUDE,wrong_label,zucchini,striped zucchini
+human_check_cucumber_REVIEW_002.png,6,EXCLUDE,wrong_label,zucchini,striped zucchini next to pattypan squash
+human_check_cucumber_REVIEW_002.png,7,RECHECK,,,
+human_check_cucumber_REVIEW_002.png,8,EXCLUDE,wrong_label,zucchini,pale striped zucchini
+human_check_cucumber_REVIEW_002.png,9,EXCLUDE,wrong_label,zucchini,
+human_check_cucumber_REVIEW_002.png,10,EXCLUDE,prepared_dish,,cucumber piece on a plated dish with ham
+human_check_cucumber_REVIEW_002.png,11,RECHECK,,,
+human_check_cucumber_REVIEW_002.png,12,EXCLUDE,wrong_label,zucchini,pale zucchini in crates next to yellow squash
+human_check_cucumber_REVIEW_003.png,1,RECHECK,,,
+human_check_cucumber_REVIEW_003.png,2,RECHECK,,,
+human_check_cucumber_REVIEW_003.png,3,EXCLUDE,wrong_label,zucchini,
+human_check_cucumber_REVIEW_003.png,4,EXCLUDE,wrong_label,zucchini,pale speckled zucchini
+human_check_cucumber_REVIEW_003.png,5,EXCLUDE,wrong_label,summer_squash,pale grey-green summer squash
+human_check_cucumber_REVIEW_003.png,6,EXCLUDE,prepared_dish,,cucumber stick on a plate with grilled chicken
+human_check_cucumber_REVIEW_003.png,7,RECHECK,,,
+human_check_cucumber_REVIEW_003.png,8,EXCLUDE,wrong_label,avocado,
+human_check_cucumber_REVIEW_003.png,9,EXCLUDE,wrong_label,summer_squash,pale striped squash in a garden
+human_check_cucumber_REVIEW_003.png,10,RECHECK,,,
+human_check_cucumber_REVIEW_003.png,11,EXCLUDE,wrong_label,zucchini,next to pattypan squash
+human_check_cucumber_REVIEW_003.png,12,RECHECK,,,
+human_check_cucumber_REVIEW_004.png,1,RECHECK,,,
+human_check_cucumber_REVIEW_004.png,2,EXCLUDE,processed_product,,pickled cucumber (gherkin) on a plate
+human_check_cucumber_REVIEW_004.png,3,EXCLUDE,sliced,,halved cucumber
+human_check_cucumber_REVIEW_004.png,4,EXCLUDE,wrong_label,zucchini,market crates with yellow squash; watermark
+human_check_cucumber_REVIEW_004.png,5,EXCLUDE,wrong_label,zucchini,large striped zucchini
+human_check_cucumber_REVIEW_004.png,6,EXCLUDE,wrong_label,summer_squash,pale squash at a market stall
+human_check_cucumber_REVIEW_004.png,7,EXCLUDE,wrong_label,zucchini,zucchini on plant
+human_check_cucumber_REVIEW_004.png,8,EXCLUDE,wrong_label,zucchini,pale zucchini in a basket
+human_check_cucumber_REVIEW_004.png,9,EXCLUDE,wrong_label,zucchini,next to acorn squash
+human_check_cucumber_REVIEW_004.png,10,RECHECK,,,
+human_check_cucumber_REVIEW_004.png,11,EXCLUDE,wrong_label,summer_squash,pale zucchini harvest with yellow squash
+human_check_cucumber_REVIEW_004.png,12,EXCLUDE,ambiguous_identity,,wrapped in plastic next to a cut avocado; identity not certain
+human_check_cucumber_REVIEW_005.png,1,EXCLUDE,wrong_label,zucchini,zucchini with cut slices
+human_check_cucumber_REVIEW_005.png,2,EXCLUDE,wrong_label,zucchini,
+human_check_cucumber_REVIEW_005.png,3,RECHECK,,,
+human_check_cucumber_REVIEW_005.png,4,EXCLUDE,wrong_label,gourd,warty gourd/squash
+human_check_cucumber_REVIEW_005.png,5,RECHECK,,,
+human_check_cucumber_REVIEW_005.png,6,EXCLUDE,wrong_label,zucchini,zucchini on plant
+human_check_cucumber_REVIEW_005.png,7,EXCLUDE,wrong_label,zucchini,zucchini on plant
+human_check_pilot_REVIEW_001.png,1,EXCLUDE,wrong_label,peach,flat/round peach labelled apple
+human_check_pilot_REVIEW_001.png,2,EXCLUDE,mixed_content,,fruit arrangement (bananas with strawberries/grapes)
+human_check_pilot_REVIEW_001.png,3,EXCLUDE,mixed_content,,banana partly visible next to a cucumber/zucchini
+human_check_pilot_REVIEW_001.png,4,EXCLUDE,depiction,,artificial repeated banana pattern
+human_check_pilot_REVIEW_001.png,5,EXCLUDE,texture_closeup,,only citrus peel texture visible
+human_check_pilot_REVIEW_001.png,6,RECHECK,,,
+human_check_pilot_REVIEW_001.png,7,RECHECK,,,
+human_check_pilot_REVIEW_001.png,8,RECHECK,,,
+human_check_pilot_REVIEW_001.png,9,RECHECK,,,
+human_check_pilot_REVIEW_001.png,10,RECHECK,,,
+human_check_pilot_REVIEW_001.png,11,RECHECK,,,
+human_check_pilot_REVIEW_001.png,12,EXCLUDE,severe_blur,,excessively blurred
+human_check_pilot_REVIEW_002.png,1,RECHECK,,,
+human_check_pilot_REVIEW_002.png,2,EXCLUDE,severe_blur,,out-of-focus tomatoes in background
+human_check_pilot_REVIEW_002.png,3,RECHECK,,,
+human_check_pilot_REVIEW_002.png,4,RECHECK,,,
+human_check_pilot_REVIEW_002.png,5,RECHECK,,,duplicate display of cucumber_REVIEW_002 #3
+human_check_pilot_REVIEW_002.png,6,EXCLUDE,wrong_label,zucchini,duplicate display of cucumber_REVIEW_002 #6
+human_check_pilot_REVIEW_002.png,7,RECHECK,,,duplicate display of cucumber_REVIEW_003 #2
+human_check_pilot_REVIEW_002.png,8,EXCLUDE,ambiguous_identity,,duplicate display of cucumber_REVIEW_004 #12

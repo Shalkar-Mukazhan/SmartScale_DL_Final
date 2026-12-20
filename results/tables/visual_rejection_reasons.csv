@@ -1,0 +1,16 @@
+rejection_reason,apple,banana,orange,tomato,cucumber,total
+sliced,46,42,303,83,193,667
+wrong_label,28,1,130,21,70,250
+unresolved_identity,25,3,75,24,11,138
+prepared_dish,2,3,2,69,30,106
+mixed_content,15,40,18,11,10,94
+depiction,25,27,34,3,2,91
+salad,1,0,0,37,45,83
+processed_product,8,0,4,3,61,76
+cooked,0,8,1,22,8,39
+severe_blur,10,3,16,6,0,35
+invalid_crop,4,11,0,2,0,17
+text_overlay,3,12,1,1,0,17
+texture_closeup,1,2,2,7,0,12
+barely_visible,6,1,1,2,0,10
+ambiguous_identity,0,0,0,0,2,2

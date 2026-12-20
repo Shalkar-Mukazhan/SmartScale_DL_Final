@@ -1,0 +1,3 @@
+image_id,class_name,split,reason
+8d136404de37a041,apple,train,part of a face behind the apple (noted in Phase 4 review)
+000f220c9a9533cc,cucumber,train,person visible next to the product (noted in Phase 4 review)

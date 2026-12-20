@@ -1,0 +1,6 @@
+class_name,class_id,train,train_pct,val,val_pct,total,train_ratio_to_smallest
+apple,0,240,23.46,60,23.44,300,2.927
+banana,1,240,23.46,60,23.44,300,2.927
+orange,2,221,21.6,55,21.48,276,2.695
+tomato,3,240,23.46,60,23.44,300,2.927
+cucumber,4,82,8.02,21,8.2,103,1.0

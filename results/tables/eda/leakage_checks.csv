@@ -1,0 +1,12 @@
+check,violations,result
+identical image_id in train and val,0,PASS
+identical crop file SHA-256 in train and val,0,PASS
+identical original photo SHA-256 in train and val,0,PASS
+near-duplicate groups present in both splits,0,PASS
+split groups (near-duplicates + author) in both splits,0,PASS
+Flickr authors present in both splits,0,PASS
+duplicate/related pairs (Phase 3) crossing splits,0,PASS
+non-'different' extended pairs (Phase 4) crossing splits,0,PASS
+missing class labels,0,PASS
+invalid class IDs,0,PASS
+class_id not matching class_name,0,PASS

@@ -1,0 +1,30 @@
+check,passed
+all files exist,True
+all files readable,True
+file hash matches manifest,True
+no extra files in processed/train|val,True
+class_id matches class_name,True
+no missing labels,True
+class_ids valid,True
+folder matches class,True
+folder matches split,True
+class_mapping.json matches config,True
+no image_id in both splits,True
+no exact duplicate file train/val,True
+no exact duplicate raw photo train/val,True
+no near-duplicate group crosses splits,True
+no split_group crosses splits,True
+no Flickr author in both splits,True
+no Phase 3 near-duplicate pair (not judged 'different') crosses splits; 1 'different' pairs do,True
+no Phase 4 extended near pair (not judged 'different') crosses splits; 17 'different' pairs do,True
+at most one image per confirmed-duplicate cluster,True
+provenance documented,True
+all selected visual_status ACCEPT (no REJECT/REVIEW/UNREVIEWED),True
+all selected technical PASS,True
+every selected image has a group,True
+selected + excluded = all candidates,True
+no image both selected and excluded,True
+no class above cap 300,True
+manifest contains no smartphone/protected paths,True
+"all dataset files under data/processed/{train,val}",True
+all dataset images from Open Images,True

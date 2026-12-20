@@ -1,0 +1,35 @@
+# E2: Pretrained ResNet-18, full fine-tuning, standard cross-entropy (primary comparison)
+# All settings except model / pretrained / loss / learning rate are identical in E1, E2, E3.
+experiment_id: E2
+description: "Pretrained ResNet-18, full fine-tuning, standard cross-entropy (primary comparison)"
+seeds: [42, 123, 2026]
+
+model:
+  name: resnet18              # small_cnn | resnet18
+  pretrained: true        # true = ImageNet weights (IMAGENET1K_V1), downloaded at first real training
+  dropout: 0.3          # used by small_cnn only
+
+data:
+  image_size: 224       # letterbox: longer side -> 224, pad to 224 x 224 (aspect ratio kept)
+  normalization: imagenet
+  num_workers: 0        # macOS-safe default
+
+augmentation:           # training images only; validation/test use deterministic preprocessing
+  hflip_p: 0.5
+  rotation_deg: 10
+  translate: 0.05       # max shift as a fraction of the image size
+  scale_min: 0.9
+  scale_max: 1.1
+  brightness: 0.2       # factor drawn from [0.8, 1.2]
+  contrast: 0.2         # factor drawn from [0.8, 1.2]; no hue / saturation change
+
+training:
+  optimizer: adamw
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  batch_size: 32
+  max_epochs: 20
+  patience: 5           # early stopping on validation macro-F1
+  monitor: val_macro_f1
+  loss: cross_entropy              # cross_entropy | weighted_cross_entropy (w_c = N / (K * N_c), train only)
+  device: auto          # mps -> cuda -> cpu

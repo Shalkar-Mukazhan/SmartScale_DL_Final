@@ -1,0 +1,21 @@
+# Evaluation settings (Phase 8). Fixed BEFORE any smartphone test evaluation.
+
+# Single source of the planned experiments (training, freeze, test and report all read
+# this list). Changing it requires a documented decision made BEFORE training
+# (docs/analysis_plan.md change log). E3 is supplementary but planned.
+experiments:
+  - configs/cnn_baseline.yaml
+  - configs/resnet18.yaml
+  - configs/resnet18_weighted.yaml
+ece_bins: 10                     # equal-width confidence bins (0,0.1], ..., (0.9,1.0]
+bootstrap:
+  iterations: 10000
+  seed: 2026
+  ci_level: 0.95                 # percentile interval
+threshold_rule:                  # selected on VALIDATION data only
+  min_selective_accuracy: 0.90
+  min_accepted: 30
+  grid_step: 0.01                # candidate thresholds 0.00, 0.01, ..., 0.99
+  fallback_threshold: 0.80       # used descriptively if the target is not achievable
+primary_comparison: [E1, E2]     # E2 minus E1
+supplementary: [E3]
