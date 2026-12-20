@@ -1,0 +1,91 @@
+# ---------------------------------------------------------------
+# Environment and OS files
+# ---------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# ---------------------------------------------------------------
+# Credentials (never commit)
+# ---------------------------------------------------------------
+.env
+kaggle.json
+.kaggle/
+*.key
+
+# ---------------------------------------------------------------
+# Data that must NOT be published
+#   data/raw/       downloaded public datasets (rebuild with scripts)
+#   data/private/   original iPhone photos with EXIF/GPS metadata
+#   data/processed/ crops and train/val copies (rebuild with scripts)
+# ---------------------------------------------------------------
+data/raw/
+data/private/
+data/processed/
+*.HEIC
+*.heic
+
+# ---------------------------------------------------------------
+# Non-anonymised review galleries (third-party Flickr photos, may
+# show people). Kept local only; rebuild with scripts/dataset_report.py
+# and scripts/review_history.py.
+# ---------------------------------------------------------------
+results/figures/contact_sheets/
+results/figures/final_review/
+results/figures/label_noise_examples/
+results/figures/dataset_samples/
+results/figures/pilot/rotation_check/
+
+# ---------------------------------------------------------------
+# Model weights (published via external links, see weights/README.md)
+# ---------------------------------------------------------------
+*.pt
+*.pth
+*.ckpt
+weights/*
+!weights/README.md
+
+# ---------------------------------------------------------------
+# Tracked on purpose (listed here as documentation only):
+#   data/test_public/  data/stress_test/  data/splits/
+#   results/  docs/  configs/  scripts/  src/
+# ---------------------------------------------------------------
+
+# Phase 5: human audit gallery (third-party photos, some show people) — local only
+results/figures/human_audit/
+
+# Phase 8.1 privacy: historical metadata backups (contain un-redacted third-party
+# author fields) and temporary files stay local
+data/splits/archive/
+*.tmp
+
+# Local working folders for the smartphone test (all under data/private/, already ignored):
+#   data/private/home/  data/private/mixed/  data/private/phone_work/  data/private/metadata_originals/
+
+# Phase 9 desktop demo: device-specific calibration, compiled helper, session CSV exports
+demo/local/
+demo/trackpad/build/
+
+# Phase 10: the author's ORIGINAL iPhone photographs (HEIC with EXIF/GPS) - private, never published.
+# Anchored to the project root so that tests/ and data/test_public/ are NOT affected.
+/test/
+
+# Phase 11: the author's private review page and decisions in the project root
+/human_confirmation_v2.csv
+/review_v2.html
+review*.html
+human_confirmation*.csv
+
+# Local configuration, logs and build artifacts
+.env.*
+*.local.*
+.claude/
+*.log
+*.so
+*.dylib
+*.o
+build/
+dist/

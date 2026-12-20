@@ -1,0 +1,39 @@
+{
+  "frozen_at": "2026-12-20T21:34:45",
+  "n_images": 225,
+  "manifest_sha256": "29e7c5327caab8aa984b7342615e9362cf5183fc9c9223edb2e574773c66b69a",
+  "images_with_unknown_object": 225,
+  "images_per_composition": {
+    "single_instance": 196,
+    "multiple_same_class": 29
+  },
+  "images_in_matched_series": 0,
+  "images_per_class": {
+    "apple": 49,
+    "banana": 43,
+    "orange": 44,
+    "tomato": 48,
+    "cucumber": 41
+  },
+  "objects_per_class": {
+    "apple": 0,
+    "banana": 0,
+    "orange": 0,
+    "tomato": 0,
+    "cucumber": 0
+  },
+  "classes_below_object_plan": [
+    "apple",
+    "banana",
+    "orange",
+    "tomato",
+    "cucumber"
+  ],
+  "images_per_condition": {
+    "A": 65,
+    "B": 58,
+    "C": 43,
+    "D": 41,
+    "unknown": 18
+  }
+}
